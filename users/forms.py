@@ -1,11 +1,45 @@
 import re
 
+from PIL import Image
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from core.models import CustomUser
+
+
+MAX_PROFILE_PHOTO_BYTES = 10 * 1024 * 1024
+MAX_PROFILE_PHOTO_PIXELS = 40_000_000
+PROFILE_PHOTO_FORMATS = {"JPEG", "PNG", "WEBP"}
+
+
+class ProfilePhotoField(forms.ImageField):
+    default_error_messages = {
+        **forms.ImageField.default_error_messages,
+        "invalid_image": _("Choose a valid JPG, PNG, or WebP image."),
+        "file_too_large": _("Profile photo must be 10 MB or smaller."),
+        "image_too_large": _("This image is too large. Choose an image smaller than 40 megapixels."),
+    }
+
+    def to_python(self, data):
+        if getattr(data, "size", 0) > MAX_PROFILE_PHOTO_BYTES:
+            raise ValidationError(self.error_messages["file_too_large"], code="file_too_large")
+        image_file = super().to_python(data)
+        if image_file is None:
+            return image_file
+        try:
+            with Image.open(image_file) as image:
+                if image.format not in PROFILE_PHOTO_FORMATS:
+                    raise ValidationError(self.error_messages["invalid_image"], code="invalid_image")
+                if image.width * image.height > MAX_PROFILE_PHOTO_PIXELS:
+                    raise ValidationError(self.error_messages["image_too_large"], code="image_too_large")
+                image.verify()
+        except (OSError, ValueError, Image.DecompressionBombError):
+            raise ValidationError(self.error_messages["invalid_image"], code="invalid_image")
+        image_file.seek(0)
+        return image_file
 
 
 def validate_phone_number(value):
@@ -48,7 +82,7 @@ class CustomRegistrationForm(UserCreationForm):
         ),
     )
     role = forms.ChoiceField(choices=ROLE_CHOICES, label=_("I want to join as"))
-    profile_pic = forms.ImageField(required=False, label=_("Profile photo"))
+    profile_pic = ProfilePhotoField(required=False, label=_("Profile photo"))
 
     class Meta:
         model = CustomUser
@@ -76,7 +110,7 @@ class CustomRegistrationForm(UserCreationForm):
 
     def clean_phone_number(self):
         value = self.cleaned_data.get("phone_number", "")
-        return validate_phone_number(value.strip()) if value else ""
+        return validate_phone_number(value.strip()) if value else None
 
     def save(self, commit=True):
         user = super().save(commit=False)
@@ -109,6 +143,7 @@ class CustomLoginForm(forms.Form):
 
 
 class ProfileUpdateForm(forms.ModelForm):
+    profile_pic = ProfilePhotoField(required=False, label=_("Profile photo"))
     remove_profile_pic = forms.BooleanField(required=False, label=_("Remove profile photo"))
 
     class Meta:
@@ -134,7 +169,7 @@ class ProfileUpdateForm(forms.ModelForm):
 
     def clean_phone_number(self):
         value = self.cleaned_data.get("phone_number", "")
-        return validate_phone_number(value.strip()) if value else ""
+        return validate_phone_number(value.strip()) if value else None
 
     def save(self, commit=True):
         user = super().save(commit=False)
