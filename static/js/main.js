@@ -51,7 +51,7 @@
     }
 
     const menuCloseTimers = new WeakMap();
-    const animatedMenuSelector = '.nav-dropdown, .account-menu';
+    const animatedMenuSelector = '.nav-dropdown, .account-menu, .theme-menu';
 
     function isAnimatedMenu(menu) {
         return Boolean(menu && menu.matches(animatedMenuSelector));
@@ -193,7 +193,7 @@
     document.querySelectorAll('[data-theme-value]').forEach(function (button) {
         button.addEventListener('click', function () {
             window.setThemeMode(button.dataset.themeValue);
-            if (themeMenu) themeMenu.removeAttribute('open');
+            if (themeMenu) closeAnimatedMenu(themeMenu);
         });
     });
 
@@ -577,51 +577,411 @@
         });
     });
 
+    function fileSizeLabel(bytes) {
+        const size = bytes / 1024;
+        return size > 1024
+            ? interpolate(gettext('%(size)s MB'), { size: (size / 1024).toFixed(1) })
+            : interpolate(gettext('%(size)s KB'), { size: Math.max(1, Math.round(size)) });
+    }
+
+    function updateFileLabel(input, name, detail) {
+        const upload = input.closest('.file-upload');
+        if (!upload) return;
+        const nameElement = upload.querySelector('strong');
+        const detailElement = upload.querySelector('small');
+        if (nameElement && name) nameElement.textContent = name;
+        if (detailElement && detail) detailElement.textContent = detail;
+    }
+
+    function showImagePreview(input, file) {
+        const preview = document.getElementById(input.dataset.preview);
+        const placeholder = document.getElementById(input.dataset.placeholder);
+        if (!preview) return;
+        if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+        if (!('originalSrc' in preview.dataset)) {
+            preview.dataset.originalSrc = preview.getAttribute('src') || '';
+        }
+        const originalSrc = preview.dataset.originalSrc;
+        const url = URL.createObjectURL(file);
+        preview.dataset.objectUrl = url;
+        preview.src = url;
+        preview.classList.remove('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+        preview.onload = function () {
+            URL.revokeObjectURL(url);
+            delete preview.dataset.objectUrl;
+        };
+        preview.onerror = function () {
+            URL.revokeObjectURL(url);
+            delete preview.dataset.objectUrl;
+            if (originalSrc) {
+                preview.src = originalSrc;
+            } else {
+                preview.removeAttribute('src');
+                preview.classList.add('hidden');
+                if (placeholder) placeholder.classList.remove('hidden');
+            }
+            updateFileLabel(input, null, gettext('Could not preview this image. Choose a valid image file.'));
+        };
+    }
+
+    const cropInput = document.querySelector('input[type="file"][data-profile-crop]');
+    const cropDialog = document.getElementById('profilePhotoCropper');
+    const cropCanvas = document.getElementById('profilePhotoCropCanvas');
+    const cropContext = cropCanvas ? cropCanvas.getContext('2d') : null;
+    const canCropProfilePhoto = Boolean(
+        cropInput && cropDialog && cropCanvas && cropContext && typeof cropDialog.showModal === 'function'
+    );
+
     document.querySelectorAll('input[type="file"][data-preview]').forEach(function (input) {
+        if (canCropProfilePhoto && input.hasAttribute('data-profile-crop')) return;
         input.addEventListener('change', function () {
-            const preview = document.getElementById(input.dataset.preview);
-            const placeholder = document.getElementById(input.dataset.placeholder);
-            const upload = input.closest('.file-upload');
             if (!input.files || !input.files[0]) return;
-            if (upload) {
-                const name = upload.querySelector('strong');
-                const detail = upload.querySelector('small');
-                const size = input.files[0].size / 1024;
-                if (name) name.textContent = input.files[0].name;
-                if (detail) detail.textContent = size > 1024
-                    ? interpolate(gettext('%(size)s MB · selected'), { size: (size / 1024).toFixed(1) })
-                    : interpolate(gettext('%(size)s KB · selected'), { size: Math.max(1, Math.round(size)) });
-            }
-            if (!preview) return;
-            if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
-            if (!('originalSrc' in preview.dataset)) {
-                preview.dataset.originalSrc = preview.getAttribute('src') || '';
-            }
-            const originalSrc = preview.dataset.originalSrc;
-            const url = URL.createObjectURL(input.files[0]);
-            preview.dataset.objectUrl = url;
-            preview.src = url;
-            preview.classList.remove('hidden');
-            if (placeholder) placeholder.classList.add('hidden');
-            preview.onload = function () {
-                URL.revokeObjectURL(url);
-                delete preview.dataset.objectUrl;
-            };
-            preview.onerror = function () {
-                URL.revokeObjectURL(url);
-                delete preview.dataset.objectUrl;
-                if (originalSrc) {
-                    preview.src = originalSrc;
-                } else {
-                    preview.removeAttribute('src');
-                    preview.classList.add('hidden');
-                    if (placeholder) placeholder.classList.remove('hidden');
-                }
-                const detail = upload ? upload.querySelector('small') : null;
-                if (detail) detail.textContent = gettext('Could not preview this image. Choose a valid image file.');
-            };
+            const file = input.files[0];
+            updateFileLabel(
+                input,
+                file.name,
+                interpolate(gettext('%(size)s · selected'), { size: fileSizeLabel(file.size) })
+            );
+            showImagePreview(input, file);
         });
     });
+
+    if (canCropProfilePhoto) {
+        const CROP_SIZE = 512;
+        const MAX_CROP_FILE_BYTES = 10 * 1024 * 1024;
+        const MAX_CROP_PIXELS = 40_000_000;
+        const allowedCropTypes = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+        const zoomInput = cropDialog.querySelector('[data-crop-zoom]');
+        const zoomOutput = cropDialog.querySelector('[data-crop-zoom-value]');
+        const zoomOutButton = cropDialog.querySelector('[data-crop-zoom-out]');
+        const zoomInButton = cropDialog.querySelector('[data-crop-zoom-in]');
+        const cropError = cropDialog.querySelector('[data-crop-error]');
+        const applyButton = cropDialog.querySelector('[data-crop-apply]');
+        const originalButton = cropDialog.querySelector('[data-crop-original]');
+        const originalApplyText = applyButton.textContent;
+        const cropNameElement = cropInput.closest('.file-upload')?.querySelector('strong');
+        const originalCropName = cropNameElement ? cropNameElement.textContent : '';
+        const state = {
+            image: null,
+            sourceFile: null,
+            objectUrl: null,
+            zoom: 1,
+            rotation: 0,
+            offsetX: 0,
+            offsetY: 0,
+            pointerId: null,
+            lastPointerX: 0,
+            lastPointerY: 0,
+            busy: false
+        };
+
+        function setCropError(message) {
+            cropError.textContent = message || '';
+            cropError.classList.toggle('hidden', !message);
+        }
+
+        function updateZoomLabel() {
+            const label = localizeDigits(Math.round(state.zoom * 100) + '%');
+            const min = Number(zoomInput.min) || 1;
+            const max = Number(zoomInput.max) || 3;
+            const progress = max > min ? ((state.zoom - min) / (max - min)) * 100 : 0;
+            zoomInput.style.setProperty('--zoom-progress', progress + '%');
+            zoomOutput.textContent = label;
+            zoomInput.setAttribute('aria-valuetext', label);
+            if (zoomOutButton) zoomOutButton.disabled = state.zoom <= min;
+            if (zoomInButton) zoomInButton.disabled = state.zoom >= max;
+        }
+
+        function rotatedCropSize() {
+            const radians = state.rotation * Math.PI / 180;
+            return {
+                width: Math.abs(state.image.naturalWidth * Math.cos(radians))
+                    + Math.abs(state.image.naturalHeight * Math.sin(radians)),
+                height: Math.abs(state.image.naturalWidth * Math.sin(radians))
+                    + Math.abs(state.image.naturalHeight * Math.cos(radians))
+            };
+        }
+
+        function cropScale() {
+            if (!state.image) return 1;
+            const size = rotatedCropSize();
+            const baseScale = Math.max(CROP_SIZE / size.width, CROP_SIZE / size.height);
+            return baseScale * state.zoom;
+        }
+
+        function clampCropOffsets() {
+            if (!state.image) return;
+            const size = rotatedCropSize();
+            const scale = cropScale();
+            const maxX = Math.max(0, (size.width * scale - CROP_SIZE) / 2);
+            const maxY = Math.max(0, (size.height * scale - CROP_SIZE) / 2);
+            state.offsetX = Math.max(-maxX, Math.min(maxX, state.offsetX));
+            state.offsetY = Math.max(-maxY, Math.min(maxY, state.offsetY));
+        }
+
+        function drawCrop() {
+            if (!state.image) return;
+            clampCropOffsets();
+            cropContext.clearRect(0, 0, CROP_SIZE, CROP_SIZE);
+            cropContext.save();
+            cropContext.translate(CROP_SIZE / 2 + state.offsetX, CROP_SIZE / 2 + state.offsetY);
+            cropContext.rotate(state.rotation * Math.PI / 180);
+            cropContext.scale(cropScale(), cropScale());
+            cropContext.drawImage(
+                state.image,
+                -state.image.naturalWidth / 2,
+                -state.image.naturalHeight / 2
+            );
+            cropContext.restore();
+        }
+
+        function setCropZoom(value) {
+            const zoom = Math.max(1, Math.min(3, Number(value) || 1));
+            state.zoom = Math.round(zoom * 100) / 100;
+            zoomInput.value = String(state.zoom);
+            updateZoomLabel();
+            drawCrop();
+        }
+
+        function resetCrop() {
+            state.zoom = 1;
+            state.rotation = 0;
+            state.offsetX = 0;
+            state.offsetY = 0;
+            zoomInput.value = '1';
+            updateZoomLabel();
+            setCropError('');
+            drawCrop();
+        }
+
+        function releaseCropUrl() {
+            if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+            state.objectUrl = null;
+            state.image = null;
+            state.sourceFile = null;
+        }
+
+        function failCropSelection(message) {
+            releaseCropUrl();
+            state.busy = false;
+            cropInput.value = '';
+            cropInput.setCustomValidity('');
+            if (cropNameElement) cropNameElement.textContent = originalCropName;
+            updateFileLabel(cropInput, null, message);
+        }
+
+        function openCropper(file) {
+            const validType = allowedCropTypes.has(file.type)
+                || (!file.type && /\.(jpe?g|png|webp)$/i.test(file.name));
+            if (!validType) {
+                failCropSelection(gettext('Choose a valid JPG, PNG, or WebP image.'));
+                return;
+            }
+            if (file.size > MAX_CROP_FILE_BYTES) {
+                failCropSelection(gettext('Profile photo must be 10 MB or smaller.'));
+                return;
+            }
+
+            releaseCropUrl();
+            state.sourceFile = file;
+            state.busy = true;
+            setCropError('');
+            updateFileLabel(cropInput, file.name, gettext('Ready to crop'));
+            showImagePreview(cropInput, file);
+            const url = URL.createObjectURL(file);
+            state.objectUrl = url;
+            const image = new Image();
+            image.onload = function () {
+                if (state.objectUrl !== url) {
+                    URL.revokeObjectURL(url);
+                    return;
+                }
+                if (image.naturalWidth * image.naturalHeight > MAX_CROP_PIXELS) {
+                    failCropSelection(gettext('This image is too large. Choose an image smaller than 40 megapixels.'));
+                    return;
+                }
+                state.image = image;
+                state.busy = false;
+                resetCrop();
+                applyButton.disabled = false;
+                applyButton.textContent = originalApplyText;
+                cropDialog.showModal();
+                document.body.classList.add('photo-cropper-open');
+                cropCanvas.focus({ preventScroll: true });
+            };
+            image.onerror = function () {
+                if (state.objectUrl === url) {
+                    failCropSelection(gettext('Could not prepare this image. Please choose another file.'));
+                }
+            };
+            image.src = url;
+        }
+
+        function pointerPosition(event) {
+            const rect = cropCanvas.getBoundingClientRect();
+            return {
+                x: (event.clientX - rect.left) * CROP_SIZE / rect.width,
+                y: (event.clientY - rect.top) * CROP_SIZE / rect.height
+            };
+        }
+
+        cropCanvas.addEventListener('pointerdown', function (event) {
+            if (!state.image || state.busy || event.button > 0) return;
+            event.preventDefault();
+            const point = pointerPosition(event);
+            state.pointerId = event.pointerId;
+            state.lastPointerX = point.x;
+            state.lastPointerY = point.y;
+            cropCanvas.setPointerCapture(event.pointerId);
+            cropCanvas.classList.add('is-dragging');
+        });
+
+        cropCanvas.addEventListener('pointermove', function (event) {
+            if (state.pointerId !== event.pointerId || !state.image) return;
+            const point = pointerPosition(event);
+            state.offsetX += point.x - state.lastPointerX;
+            state.offsetY += point.y - state.lastPointerY;
+            state.lastPointerX = point.x;
+            state.lastPointerY = point.y;
+            drawCrop();
+        });
+
+        function endCropDrag(event) {
+            if (state.pointerId !== event.pointerId) return;
+            if (cropCanvas.hasPointerCapture(event.pointerId)) {
+                cropCanvas.releasePointerCapture(event.pointerId);
+            }
+            state.pointerId = null;
+            cropCanvas.classList.remove('is-dragging');
+        }
+        cropCanvas.addEventListener('pointerup', endCropDrag);
+        cropCanvas.addEventListener('pointercancel', endCropDrag);
+
+        cropCanvas.addEventListener('wheel', function (event) {
+            if (!state.image || !cropDialog.open) return;
+            event.preventDefault();
+            setCropZoom(state.zoom - event.deltaY * 0.001);
+        }, { passive: false });
+
+        cropCanvas.addEventListener('keydown', function (event) {
+            if (!state.image) return;
+            const step = event.shiftKey ? 2 : 12;
+            const movements = {
+                ArrowLeft: [-step, 0],
+                ArrowRight: [step, 0],
+                ArrowUp: [0, -step],
+                ArrowDown: [0, step]
+            };
+            if (movements[event.key]) {
+                event.preventDefault();
+                state.offsetX += movements[event.key][0];
+                state.offsetY += movements[event.key][1];
+                drawCrop();
+            } else if (event.key === '+' || event.key === '=') {
+                event.preventDefault();
+                setCropZoom(state.zoom + 0.1);
+            } else if (event.key === '-') {
+                event.preventDefault();
+                setCropZoom(state.zoom - 0.1);
+            } else if (event.key === 'Home') {
+                event.preventDefault();
+                resetCrop();
+            }
+        });
+
+        zoomInput.addEventListener('input', function () { setCropZoom(zoomInput.value); });
+        if (zoomOutButton) {
+            zoomOutButton.addEventListener('click', function () {
+                if (!state.image || state.busy) return;
+                setCropZoom(state.zoom - 0.1);
+            });
+        }
+        if (zoomInButton) {
+            zoomInButton.addEventListener('click', function () {
+                if (!state.image || state.busy) return;
+                setCropZoom(state.zoom + 0.1);
+            });
+        }
+        cropDialog.querySelectorAll('[data-crop-rotate]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                if (!state.image) return;
+                state.rotation = (state.rotation + Number(button.dataset.cropRotate)) % 360;
+                drawCrop();
+            });
+        });
+        cropDialog.querySelector('[data-crop-reset]').addEventListener('click', resetCrop);
+        cropDialog.querySelector('[data-crop-close]').addEventListener('click', function () { cropDialog.close(); });
+        originalButton.addEventListener('click', function () { cropDialog.close(); });
+
+        cropDialog.addEventListener('close', function () {
+            document.body.classList.remove('photo-cropper-open');
+            state.pointerId = null;
+            state.busy = false;
+            cropCanvas.classList.remove('is-dragging');
+            applyButton.disabled = false;
+            applyButton.textContent = originalApplyText;
+            releaseCropUrl();
+            cropInput.focus({ preventScroll: true });
+        });
+
+        applyButton.addEventListener('click', function () {
+            if (!state.image || state.busy) return;
+            state.busy = true;
+            applyButton.disabled = true;
+            applyButton.textContent = gettext('Preparing photo…');
+            setCropError('');
+            drawCrop();
+            cropCanvas.toBlob(function (blob) {
+                if (!state.sourceFile) return;
+                if (!blob) {
+                    state.busy = false;
+                    applyButton.disabled = false;
+                    applyButton.textContent = originalApplyText;
+                    setCropError(gettext('Could not crop this photo. Please try again.'));
+                    return;
+                }
+                const extension = blob.type === 'image/png' ? 'png' : 'webp';
+                const baseName = (state.sourceFile.name || 'profile-photo')
+                    .replace(/\.[^.]+$/, '')
+                    .replace(/[^a-zA-Z0-9_-]+/g, '-')
+                    .replace(/^-+|-+$/g, '')
+                    .slice(0, 60) || 'profile-photo';
+                const croppedFile = new File(
+                    [blob],
+                    baseName + '-cropped.' + extension,
+                    { type: blob.type || 'image/png', lastModified: Date.now() }
+                );
+                try {
+                    const transfer = new DataTransfer();
+                    transfer.items.add(croppedFile);
+                    cropInput.files = transfer.files;
+                } catch (error) {
+                    state.busy = false;
+                    applyButton.disabled = false;
+                    applyButton.textContent = originalApplyText;
+                    setCropError(gettext('Your browser cannot edit this photo. The original image will be used.'));
+                    return;
+                }
+                cropInput.dataset.cropApplied = 'true';
+                cropInput.setCustomValidity('');
+                updateFileLabel(
+                    cropInput,
+                    croppedFile.name,
+                    interpolate(gettext('Cropped · %(size)s'), { size: fileSizeLabel(croppedFile.size) })
+                );
+                showImagePreview(cropInput, croppedFile);
+                cropDialog.close();
+            }, 'image/webp', 0.9);
+        });
+
+        cropInput.addEventListener('change', function () {
+            cropInput.setCustomValidity('');
+            delete cropInput.dataset.cropApplied;
+            if (cropInput.files && cropInput.files[0]) openCropper(cropInput.files[0]);
+        });
+    }
+
 
     function showLocationError(message) {
         const status = document.getElementById('locationStatus');
@@ -643,6 +1003,10 @@
     window.detectLocation = function () {
         const button = document.getElementById('detectLocationBtn');
         const status = document.getElementById('locationStatus');
+        if (window.isSecureContext === false) {
+            showLocationError(gettext('Location requires HTTPS or localhost. Open the site securely or enter the address manually.'));
+            return;
+        }
         if (!navigator.geolocation) {
             showLocationError(gettext('Location is not supported by this browser. Enter your address manually.'));
             return;
@@ -659,9 +1023,9 @@
             if (lngInput) lngInput.value = longitude.toFixed(6);
             if (status) {
                 status.textContent = interpolate(
-                                    gettext('Location captured: %(latitude)s, %(longitude)s. Add a nearby landmark for volunteers.'),
-                                    { latitude: latitude.toFixed(5), longitude: longitude.toFixed(5) }
-                                );
+                    gettext('Location captured: %(latitude)s, %(longitude)s. Add a nearby landmark for volunteers.'),
+                    { latitude: latitude.toFixed(5), longitude: longitude.toFixed(5) }
+                );
                 status.className = 'location-coords';
             }
             setLocationButtonState(button, gettext('Use my location'), false);
@@ -672,6 +1036,11 @@
             showLocationError(gettext('Could not access your location. Allow location permission or enter the address manually.'));
         }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 });
     };
+
+    const detectLocationButton = document.getElementById('detectLocationBtn');
+    if (detectLocationButton) {
+        detectLocationButton.addEventListener('click', window.detectLocation);
+    }
 
     const protectedTextSelector = 'script, style, textarea, input';
     const localizableAttributes = ['title', 'alt', 'placeholder', 'aria-label', 'aria-valuetext'];
