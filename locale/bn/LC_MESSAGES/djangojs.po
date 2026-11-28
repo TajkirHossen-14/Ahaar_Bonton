@@ -31,13 +31,17 @@ msgstr[1] "%(count)s মিনিট"
 msgid "%(field)s: %(error)s"
 msgstr "%(field)s: %(error)s"
 
-#: static/js/main.js:539
-msgid "%(size)s KB · selected"
-msgstr "%(size)s KB · সিলেক্ট করা"
+#: static/js/main.js:583
+msgid "%(size)s KB"
+msgstr "%(size)s KB"
 
-#: static/js/main.js:538
-msgid "%(size)s MB · selected"
-msgstr "%(size)s MB · সিলেক্ট করা"
+#: static/js/main.js:583
+msgid "%(size)s MB"
+msgstr "%(size)s MB"
+
+#: static/js/main.js:644
+msgid "%(size)s · selected"
+msgstr "%(size)s · সিলেক্ট করা"
 
 #: static/js/main.js:493
 msgid "Accept delivery tasks and help food reach people safely."
@@ -51,7 +55,7 @@ msgstr "থিম বেছে নিন (বর্তমান: %(mode)s)"
 msgid "Close navigation"
 msgstr "মেনু বন্ধ করুন"
 
-#: static/js/main.js:618
+#: static/js/main.js:1036
 msgid ""
 "Could not access your location. Allow location permission or enter the "
 "address manually."
@@ -92,11 +96,11 @@ msgstr "পাসওয়ার্ড লুকান"
 msgid "Light"
 msgstr "লাইট"
 
-#: static/js/main.js:596
+#: static/js/main.js:1014
 msgid "Locating…"
 msgstr "লোকেশন খোঁজা হচ্ছে…"
 
-#: static/js/main.js:608
+#: static/js/main.js:1026
 msgid ""
 "Location captured: %(latitude)s, %(longitude)s. Add a nearby landmark for "
 "volunteers."
@@ -104,10 +108,14 @@ msgstr ""
 "লোকেশন পাওয়া গেছে: %(latitude)s, %(longitude)s। ভলান্টিয়ারদের জন্য কাছের"
 " ল্যান্ডমার্ক যোগ করুন।"
 
-#: static/js/main.js:593
+#: static/js/main.js:1011
 msgid ""
 "Location is not supported by this browser. Enter your address manually."
 msgstr "এই ব্রাউজারে লোকেশন জানানো যাচ্ছে না। ঠিকানা নিজে লিখুন।"
+
+#: static/js/main.js:1007
+msgid "Location requires HTTPS or localhost. Open the site securely or enter the address manually."
+msgstr "লোকেশন ব্যবহার করতে HTTPS বা লোকালহোস্টে সাইট খুলুন, নাহলে ঠিকানা নিজে লিখুন।"
 
 #: static/js/main.js:39 static/js/main.js:55
 msgid "Open navigation"
@@ -121,7 +129,7 @@ msgstr "চিহ্নিত ফিল্ডগুলো চেক করুন
 msgid "Please wait…"
 msgstr "একটু অপেক্ষা করুন…"
 
-#: static/js/main.js:597
+#: static/js/main.js:1015
 msgid "Requesting your location…"
 msgstr "আপনার লোকেশন খোঁজা হচ্ছে…"
 
@@ -141,6 +149,42 @@ msgstr "সিস্টেম"
 msgid "This field"
 msgstr "এই ফিল্ড"
 
-#: static/js/main.js:613 static/js/main.js:617
+#: static/js/main.js:1031 static/js/main.js:1035
 msgid "Use my location"
 msgstr "আমার লোকেশন ব্যবহার করুন"
+
+#: static/js/main.js:778
+msgid "Choose a valid JPG, PNG, or WebP image."
+msgstr "সঠিক JPG, PNG বা WebP ছবি বেছে নিন।"
+
+#: static/js/main.js:941
+msgid "Could not crop this photo. Please try again."
+msgstr "ছবিটি ক্রপ করা যায়নি। আবার চেষ্টা করুন।"
+
+#: static/js/main.js:815
+msgid "Could not prepare this image. Please choose another file."
+msgstr "ছবিটি প্রস্তুত করা যায়নি। অন্য একটি ছবি বেছে নিন।"
+
+#: static/js/main.js:971
+msgid "Cropped · %(size)s"
+msgstr "ক্রপ করা · %(size)s"
+
+#: static/js/main.js:932
+msgid "Preparing photo…"
+msgstr "ছবিটি প্রস্তুত হচ্ছে…"
+
+#: static/js/main.js:782
+msgid "Profile photo must be 10 MB or smaller."
+msgstr "প্রোফাইল ছবির আকার ১০ MB-এর মধ্যে হতে হবে।"
+
+#: static/js/main.js:790
+msgid "Ready to crop"
+msgstr "ক্রপ করার জন্য প্রস্তুত"
+
+#: static/js/main.js:801
+msgid "This image is too large. Choose an image smaller than 40 megapixels."
+msgstr "ছবিটি অনেক বড়। ৪০ মেগাপিক্সেলের ছোট ছবি বেছে নিন।"
+
+#: static/js/main.js:963
+msgid "Your browser cannot edit this photo. The original image will be used."
+msgstr "আপনার ব্রাউজারে ছবিটি এডিট করা যাচ্ছে না। আসল ছবিটিই ব্যবহার হবে।"
