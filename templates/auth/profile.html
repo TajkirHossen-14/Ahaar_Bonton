@@ -69,8 +69,9 @@
                             <label class="file-upload" for="id_profile_pic">
                                 <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
                                 <span><strong>{% trans "Choose a new profile photo" %}</strong><small>{% trans "JPG, PNG, or WebP · optional" %}</small></span>
-                                <input type="file" id="id_profile_pic" name="profile_pic" accept="image/*" data-preview="profilePhotoPreview" data-placeholder="profilePhotoPlaceholder">
+                                <input type="file" id="id_profile_pic" name="profile_pic" accept="image/jpeg,image/png,image/webp" data-preview="profilePhotoPreview" data-placeholder="profilePhotoPlaceholder" data-profile-crop>
                             </label>
+                            <p class="form-hint">{% trans "Choose a JPG, PNG, or WebP image up to 10 MB. You can crop and position it next." %}</p>
                             {{ form.profile_pic.errors }}
                             {% if request.user.profile_pic %}
                                 <label class="profile-remove mt-2"><input type="checkbox" name="remove_profile_pic" id="id_remove_profile_pic">{% trans "Remove my current photo" %}</label>
