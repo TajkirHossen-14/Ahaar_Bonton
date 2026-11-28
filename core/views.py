@@ -232,7 +232,7 @@ def register_view(request):
                     elif user.role == CustomUser.RoleChoices.VOLUNTEER:
                         VolunteerProfile.objects.get_or_create(user=user)
             except IntegrityError:
-                messages.error(request, _("An account with these details already exists."))
+                form.add_error(None, _("An account with these details already exists."))
             else:
                 login(request, user, backend="users.backends.EmailOrPhoneBackend")
                 messages.success(request, _("Your account is ready. Welcome to AhaarBonton."))
@@ -260,7 +260,7 @@ def login_view(request):
             login(request, user)
             messages.success(request, _("Welcome back. You are now signed in."))
             return redirect(_safe_next_url(request, user.get_dashboard_url()))
-        messages.error(request, _("Invalid email/phone or password."))
+        form.add_error(None, _("Invalid email/phone or password."))
 
     next_url = request.POST.get("next") or request.GET.get("next", "")
     return render(request, "auth/login.html", {"form": form, "next": next_url})
@@ -281,9 +281,11 @@ def dashboard_redirect(request):
 @login_required
 def profile_view(request):
     if request.method == "POST":
-        form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user)
+        profile_user = CustomUser.objects.get(pk=request.user.pk)
+        form = ProfileUpdateForm(request.POST, request.FILES, instance=profile_user)
         if form.is_valid():
             form.save()
+            request.user.refresh_from_db()
             messages.success(request, _("Profile updated successfully."))
             return redirect("profile")
     else:
