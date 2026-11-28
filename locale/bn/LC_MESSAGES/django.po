@@ -4605,3 +4605,111 @@ msgstr "প্ল্যাটফর্মের সঙ্গে সঙ্গে 
 #: templates/terms.html
 msgid "Read the Privacy Policy"
 msgstr "প্রাইভেসি পলিসি পড়ুন"
+
+#: templates/base.html
+msgid "Crop your profile photo"
+msgstr "আপনার প্রোফাইল ছবি ক্রপ করুন"
+
+#: templates/base.html
+msgid "Drag the photo to position it. Use the controls to zoom or rotate."
+msgstr "ছবিটি সঠিক জায়গায় নিতে টেনে আনুন। জুম বা ঘোরানোর জন্য নিচের কন্ট্রোল ব্যবহার করুন।"
+
+#: templates/base.html
+msgid "Close crop editor"
+msgstr "ক্রপ এডিটর বন্ধ করুন"
+
+#: templates/base.html
+msgid "Crop position. Use the arrow keys to move the photo."
+msgstr "ক্রপের অবস্থান। ছবিটি সরাতে অ্যারো কী ব্যবহার করুন।"
+
+#: templates/base.html
+msgid "Drag to reposition · Arrow keys also work"
+msgstr "টেনে ছবি সাজান · অ্যারো কীও কাজ করবে"
+
+#: templates/base.html
+msgid "Zoom"
+msgstr "জুম"
+
+#: templates/base.html
+msgid "Zoom out"
+msgstr "জুম কমান"
+
+#: templates/base.html
+msgid "Zoom in"
+msgstr "জুম বাড়ান"
+
+#: templates/base.html
+msgid "Rotate left"
+msgstr "বাঁ দিকে ঘোরান"
+
+#: templates/base.html
+msgid "Rotate right"
+msgstr "ডান দিকে ঘোরান"
+
+#: templates/base.html
+msgid "Reset"
+msgstr "রিসেট"
+
+#: templates/base.html
+msgid "Use original photo"
+msgstr "আসল ছবিটি ব্যবহার করুন"
+
+#: templates/base.html
+msgid "Use cropped photo"
+msgstr "ক্রপ করা ছবি ব্যবহার করুন"
+
+#: templates/auth/profile.html
+msgid "Choose a JPG, PNG, or WebP image up to 10 MB. You can crop and position it next."
+msgstr "১০ MB-এর মধ্যে JPG, PNG বা WebP ছবি বেছে নিন। পরের ধাপে ছবিটি ক্রপ ও সাজাতে পারবেন।"
+
+#: users/forms.py static/js/main.js
+msgid "Choose a valid JPG, PNG, or WebP image."
+msgstr "সঠিক JPG, PNG বা WebP ছবি বেছে নিন।"
+
+#: users/forms.py static/js/main.js
+msgid "Profile photo must be 10 MB or smaller."
+msgstr "প্রোফাইল ছবির আকার ১০ MB-এর মধ্যে হতে হবে।"
+
+#: users/forms.py static/js/main.js
+msgid "This image is too large. Choose an image smaller than 40 megapixels."
+msgstr "ছবিটি অনেক বড়। ৪০ মেগাপিক্সেলের ছোট ছবি বেছে নিন।"
+
+#: static/js/main.js
+msgid "%(size)s MB"
+msgstr "%(size)s MB"
+
+#: static/js/main.js
+msgid "%(size)s KB"
+msgstr "%(size)s KB"
+
+#: static/js/main.js
+msgid "%(size)s · selected"
+msgstr "%(size)s · সিলেক্ট করা"
+
+#: static/js/main.js
+msgid "Could not preview this image. Choose a valid image file."
+msgstr "ছবিটির প্রিভিউ দেখানো যাচ্ছে না। একটি সঠিক ইমেজ ফাইল বেছে নিন।"
+
+#: static/js/main.js
+msgid "Ready to crop"
+msgstr "ক্রপ করার জন্য প্রস্তুত"
+
+#: static/js/main.js
+msgid "Could not prepare this image. Please choose another file."
+msgstr "ছবিটি প্রস্তুত করা যাচ্ছে না। অন্য একটি ফাইল বেছে নিন।"
+
+#: static/js/main.js
+msgid "Preparing photo…"
+msgstr "ছবি প্রস্তুত হচ্ছে…"
+
+#: static/js/main.js
+msgid "Could not crop this photo. Please try again."
+msgstr "ছবিটি ক্রপ করা যাচ্ছে না। আবার চেষ্টা করুন।"
+
+#: static/js/main.js
+msgid "Cropped · %(size)s"
+msgstr "ক্রপ করা · %(size)s"
+
+#: static/js/main.js
+msgid "Your browser cannot edit this photo. The original image will be used."
+msgstr "আপনার ব্রাউজারে ছবিটি এডিট করা যাচ্ছে না। আসল ছবিটিই ব্যবহার হবে।"
