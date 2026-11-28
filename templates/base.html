@@ -236,6 +236,48 @@
         </div>
     </footer>
     {% endif %}
+        {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'register' %}
+        <dialog id="profilePhotoCropper" class="photo-cropper" aria-labelledby="profilePhotoCropperTitle" aria-describedby="profilePhotoCropperDescription">
+            <div class="photo-cropper-head">
+                <div>
+                    <span class="eyebrow">{% trans "Profile photo" %}</span>
+                    <h2 id="profilePhotoCropperTitle">{% trans "Crop your profile photo" %}</h2>
+                    <p id="profilePhotoCropperDescription">{% trans "Drag the photo to position it. Use the controls to zoom or rotate." %}</p>
+                </div>
+                <button type="button" class="icon-btn" data-crop-close aria-label="{% trans 'Close crop editor' %}">
+                    <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+            </div>
+            <div class="photo-crop-body">
+                <div class="photo-crop-stage">
+                    <canvas id="profilePhotoCropCanvas" width="512" height="512" tabindex="0" role="img" aria-label="{% trans 'Crop position. Use the arrow keys to move the photo.' %}" aria-describedby="profilePhotoCropHint" data-crop-canvas></canvas>
+                    <span class="photo-crop-ring" aria-hidden="true"></span>
+                </div>
+                <p id="profilePhotoCropHint" class="photo-crop-hint">{% trans "Drag to reposition · Arrow keys also work" %}</p>
+                <div class="photo-crop-control">
+                    <div class="photo-crop-control-head">
+                        <label for="profilePhotoZoom">{% trans "Zoom" %}</label>
+                        <output for="profilePhotoZoom" data-crop-zoom-value>100%</output>
+                    </div>
+                    <div class="photo-crop-zoom-control">
+                        <button type="button" class="photo-crop-zoom-button" data-crop-zoom-out aria-controls="profilePhotoZoom" aria-label="{% trans 'Zoom out' %}" title="{% trans 'Zoom out' %}" disabled>−</button>
+                        <input type="range" id="profilePhotoZoom" min="1" max="3" step="0.01" value="1" data-crop-zoom>
+                        <button type="button" class="photo-crop-zoom-button" data-crop-zoom-in aria-controls="profilePhotoZoom" aria-label="{% trans 'Zoom in' %}" title="{% trans 'Zoom in' %}">+</button>
+                    </div>
+                </div>
+                <div class="photo-crop-tools">
+                    <button type="button" class="btn btn-ghost btn-sm" data-crop-rotate="-90"><span aria-hidden="true">↶</span>{% trans "Rotate left" %}</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-crop-rotate="90"><span aria-hidden="true">↷</span>{% trans "Rotate right" %}</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-crop-reset><svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"/></svg>{% trans "Reset" %}</button>
+                </div>
+                <p class="form-error hidden" data-crop-error role="alert"></p>
+            </div>
+            <div class="photo-cropper-actions">
+                <button type="button" class="btn btn-ghost" data-crop-original>{% trans "Use original photo" %}</button>
+                <button type="button" class="btn btn-primary" data-crop-apply>{% trans "Use cropped photo" %}</button>
+            </div>
+        </dialog>
+        {% endif %}
     <script src="{% static 'js/main.js' %}" defer></script>
     {% block extra_js %}{% endblock %}
     <script>
