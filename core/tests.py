@@ -11,6 +11,7 @@ from django.conf import settings
 from django.core import mail
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.db import IntegrityError
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone, translation
@@ -143,6 +144,27 @@ class AhaarBontonTests(TestCase):
             response.context["form"], "email", "An account with this email already exists."
         )
         self.assertEqual(CustomUser.objects.count(), 3)
+
+    def test_registration_integrity_error_stays_inside_form(self):
+        with patch("core.views.CustomRegistrationForm.save", side_effect=IntegrityError):
+            response = self.client.post(
+                reverse("register"),
+                {
+                    "full_name": "Race Condition",
+                    "email": "race-condition@example.com",
+                    "role": CustomUser.RoleChoices.DONOR,
+                    "password1": self.password,
+                    "password2": self.password,
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFormError(
+            response.context["form"],
+            None,
+            "An account with these details already exists.",
+        )
+        self.assertNotContains(response, 'class="container flash-stack"')
 
     def test_registration_rejects_invalid_phone_number(self):
         response = self.client.post(
@@ -663,6 +685,20 @@ class AhaarBontonTests(TestCase):
             self.assertContains(response, "leaflet@1.9.4/dist/leaflet.css")
             self.assertContains(response, "leaflet@1.9.4/dist/leaflet.js")
 
+    def test_location_button_is_connected_to_geolocation(self):
+        self.client.force_login(self.donor)
+        response = self.client.get(reverse("add_food"))
+        self.assertContains(response, 'id="detectLocationBtn"')
+
+        script = (settings.BASE_DIR / "static" / "js" / "main.js").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            "detectLocationButton.addEventListener('click', window.detectLocation);",
+            script,
+        )
+        self.assertIn("window.isSecureContext === false", script)
+
     def test_offline_page_never_contains_personalized_navigation(self):
         self.client.force_login(self.donor)
         response = self.client.get(reverse("offline"))
@@ -698,6 +734,30 @@ class AhaarBontonTests(TestCase):
                 self.assertContains(response, 'class="auth-shell')
                 self.assertEqual(response.content.count(b'href="#i-eye-off"'), eye_count)
                 self.assertNotContains(response, b'href="#i-eye"')
+
+    def test_login_error_stays_inside_form_without_shifting_layout(self):
+        response = self.client.post(
+            reverse("login"),
+            {"identifier": "missing@example.com", "password": "wrong-password"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFormError(
+            response.context["form"], None, "Invalid email/phone or password."
+        )
+        html = response.content.decode(response.charset or "utf-8")
+        login_url = re.escape(reverse("login"))
+        form_match = re.search(
+            rf'<form method="post" action="{login_url}"[^>]*>.*?</form>',
+            html,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(form_match)
+        self.assertIn("Invalid email/phone or password.", form_match.group(0))
+        self.assertIn('value="missing@example.com"', form_match.group(0))
+        self.assertNotIn("wrong-password", form_match.group(0))
+        self.assertNotContains(response, 'class="container flash-stack"')
+
     def test_error_flash_uses_standard_alert_styling(self):
         delivery = self.create_approved_delivery()
         self.client.force_login(self.volunteer)
@@ -833,6 +893,148 @@ class AhaarBontonTests(TestCase):
         self.assertEqual(sum(response.context["status_chart_values"]), 2)
         self.assertEqual(len(response.context["monthly_chart_labels"]), 12)
         self.assertContains(response, "data-chart-fallback")
+
+    def test_profile_photo_cropper_is_available_on_profile_and_registration(self):
+        register = self.client.get(reverse("register"))
+        self.assertContains(register, 'id="profilePhotoCropper"')
+        self.assertContains(register, 'data-profile-crop')
+        self.assertContains(register, 'data-crop-zoom-out')
+        self.assertContains(register, 'data-crop-zoom-in')
+        script = (settings.BASE_DIR / "static" / "js" / "main.js").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("zoomOutButton.addEventListener('click'", script)
+        self.assertIn("zoomInButton.addEventListener('click'", script)
+        self.assertNotContains(self.client.get(reverse("home")), 'id="profilePhotoCropper"')
+
+        self.client.force_login(self.donor)
+        profile = self.client.get(reverse("profile"))
+        self.assertContains(profile, 'id="profilePhotoCropper"')
+        self.assertContains(profile, 'data-profile-crop')
+
+    def test_profile_photo_accepts_cropped_webp_upload(self):
+        buffer = BytesIO()
+        Image.new("RGB", (512, 512), (20, 120, 80)).save(buffer, format="WEBP", quality=85)
+        upload = SimpleUploadedFile(
+            "profile-cropped.webp", buffer.getvalue(), content_type="image/webp"
+        )
+        self.client.force_login(self.donor)
+
+        with TemporaryDirectory() as media_root:
+            with self.settings(MEDIA_ROOT=media_root):
+                response = self.client.post(
+                    reverse("profile"),
+                    {
+                        "full_name": self.donor.full_name,
+                        "phone_number": "",
+                        "profile_pic": upload,
+                    },
+                )
+                self.assertRedirects(response, reverse("profile"))
+                self.donor.refresh_from_db()
+                self.assertTrue(self.donor.profile_pic.name.endswith(".webp"))
+                with self.donor.profile_pic.open("rb") as saved_photo:
+                    with Image.open(saved_photo) as image:
+                        self.assertEqual(image.format, "WEBP")
+                        self.assertEqual(image.size, (512, 512))
+
+    def test_profile_update_allows_blank_phone_when_empty_value_exists(self):
+        self.ngo.phone_number = ""
+        self.ngo.save(update_fields=["phone_number"])
+        self.client.force_login(self.donor)
+
+        response = self.client.post(
+            reverse("profile"),
+            {"full_name": self.donor.full_name, "phone_number": ""},
+        )
+
+        self.assertRedirects(response, reverse("profile"))
+        self.donor.refresh_from_db()
+        self.assertIsNone(self.donor.phone_number)
+
+    def test_invalid_profile_update_keeps_the_current_photo(self):
+        buffer = BytesIO()
+        Image.new("RGB", (128, 128), (20, 120, 80)).save(buffer, format="PNG")
+        new_buffer = BytesIO()
+        Image.new("RGB", (128, 128), (120, 80, 20)).save(new_buffer, format="PNG")
+        upload = SimpleUploadedFile(
+            "new-upload.png", new_buffer.getvalue(), content_type="image/png"
+        )
+        self.client.force_login(self.donor)
+
+        with TemporaryDirectory() as media_root:
+            with self.settings(MEDIA_ROOT=media_root):
+                self.donor.profile_pic.save(
+                    "current.png",
+                    SimpleUploadedFile("current.png", buffer.getvalue()),
+                    save=True,
+                )
+                current_url = self.donor.profile_pic.url
+                response = self.client.post(
+                    reverse("profile"),
+                    {
+                        "full_name": "x",
+                        "phone_number": "",
+                        "profile_pic": upload,
+                    },
+                )
+
+                self.assertEqual(response.status_code, 200)
+                self.assertFormError(
+                    response.context["form"], "full_name", "Enter your full name."
+                )
+                self.assertEqual(
+                    response.wsgi_request.user.profile_pic.name,
+                    self.donor.profile_pic.name,
+                )
+                self.assertContains(response, current_url)
+                self.assertNotContains(response, "new-upload.png")
+
+    def test_profile_photo_rejects_oversized_upload(self):
+        upload = SimpleUploadedFile(
+            "large.jpg", b"x" * (10 * 1024 * 1024 + 1), content_type="image/jpeg"
+        )
+        self.client.force_login(self.donor)
+
+        response = self.client.post(
+            reverse("profile"),
+            {
+                "full_name": self.donor.full_name,
+                "phone_number": "",
+                "profile_pic": upload,
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFormError(
+            response.context["form"],
+            "profile_pic",
+            "Profile photo must be 10 MB or smaller.",
+        )
+
+    def test_profile_photo_rejects_unsupported_format(self):
+        buffer = BytesIO()
+        Image.new("RGB", (128, 128), (20, 120, 80)).save(buffer, format="GIF")
+        upload = SimpleUploadedFile(
+            "profile.gif", buffer.getvalue(), content_type="image/gif"
+        )
+        self.client.force_login(self.donor)
+
+        response = self.client.post(
+            reverse("profile"),
+            {
+                "full_name": self.donor.full_name,
+                "phone_number": "",
+                "profile_pic": upload,
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFormError(
+            response.context["form"],
+            "profile_pic",
+            "Choose a valid JPG, PNG, or WebP image.",
+        )
 
     def test_profile_avatar_endpoint_returns_a_small_webp_image(self):
         buffer = BytesIO()
@@ -1191,6 +1393,19 @@ class LocalizationTests(TestCase):
             ["%(count)s মিনিট পরে সময় শেষ হবে", "%(count)s মিনিট পরে সময় শেষ হবে"]
         )
         self.assertEqual(catalog["Open navigation"], "মেনু খুলুন")
+        self.assertEqual(
+            catalog["Location requires HTTPS or localhost. Open the site securely or enter the address manually."],
+            "লোকেশন ব্যবহার করতে HTTPS বা লোকালহোস্টে সাইট খুলুন, নাহলে ঠিকানা নিজে লিখুন।",
+        )
+        self.assertEqual(
+            catalog["Choose a valid JPG, PNG, or WebP image."],
+            "সঠিক JPG, PNG বা WebP ছবি বেছে নিন।",
+        )
+        self.assertEqual(catalog["Cropped · %(size)s"], "ক্রপ করা · %(size)s")
+        self.assertEqual(
+            catalog["Your browser cannot edit this photo. The original image will be used."],
+            "আপনার ব্রাউজারে ছবিটি এডিট করা যাচ্ছে না। আসল ছবিটিই ব্যবহার হবে।",
+        )
 
     def test_model_choice_values_are_stable_while_labels_translate(self):
         self.assertEqual(CustomUser.RoleChoices.DONOR.value, "donor")
