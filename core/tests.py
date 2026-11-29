@@ -875,6 +875,18 @@ class AhaarBontonTests(TestCase):
         self.assertContains(food_map, "No mapped donations yet")
         self.assertContains(heatmap, "No location data yet")
         self.assertContains(heatmap, 'id="heatmapMessageTitle"')
+        heatmap_html = heatmap.content.decode(heatmap.charset or "utf-8")
+        aside_match = re.search(r'<aside class="heatmap-aside"[\s\S]*?</aside>', heatmap_html)
+        self.assertIsNotNone(aside_match)
+        self.assertEqual(aside_match.group(0).count('class="card"'), 2)
+        self.assertNotIn('heatmap-privacy', aside_match.group(0))
+        self.assertRegex(
+            heatmap_html,
+            r'</aside>\s*</div>\s*<div class="heatmap-privacy" role="note">',
+        )
+        self.assertNotContains(
+            heatmap, '<article class="card">\n                <h2>Privacy first</h2>'
+        )
 
     def test_transparency_chart_data_is_paired_and_accessible(self):
         self.create_food_post()
@@ -905,6 +917,12 @@ class AhaarBontonTests(TestCase):
         )
         self.assertIn("zoomOutButton.addEventListener('click'", script)
         self.assertIn("zoomInButton.addEventListener('click'", script)
+        self.assertIn("restoreImagePreview(cropInput);", script)
+        self.assertIn("markOriginalCropSelection();", script)
+        stylesheet = (settings.BASE_DIR / "static" / "css" / "style.css").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(".photo-cropper:not([open]) { display: none; }", stylesheet)
         self.assertNotContains(self.client.get(reverse("home")), 'id="profilePhotoCropper"')
 
         self.client.force_login(self.donor)
@@ -952,6 +970,125 @@ class AhaarBontonTests(TestCase):
         self.donor.refresh_from_db()
         self.assertIsNone(self.donor.phone_number)
 
+    def test_profile_photo_can_be_removed(self):
+        buffer = BytesIO()
+        Image.new("RGB", (128, 128), (20, 120, 80)).save(buffer, format="PNG")
+        self.client.force_login(self.donor)
+
+        with TemporaryDirectory() as media_root:
+            with self.settings(MEDIA_ROOT=media_root):
+                self.donor.profile_pic.save(
+                    "current.png",
+                    SimpleUploadedFile("current.png", buffer.getvalue()),
+                    save=True,
+                )
+                old_photo_name = self.donor.profile_pic.name
+                cache.set(f"profile-avatar:{old_photo_name}", b"cached-avatar")
+                with self.captureOnCommitCallbacks(execute=True):
+                    response = self.client.post(
+                        reverse("profile"),
+                        {
+                            "full_name": self.donor.full_name,
+                            "phone_number": "",
+                            "remove_profile_pic": "on",
+                        },
+                    )
+
+                self.assertRedirects(response, reverse("profile"))
+                self.donor.refresh_from_db()
+                self.assertFalse(self.donor.profile_pic)
+                self.assertFalse(self.donor.profile_pic.storage.exists(old_photo_name))
+                self.assertIsNone(cache.get(f"profile-avatar:{old_photo_name}"))
+
+    def test_new_profile_photo_takes_precedence_over_remove_checkbox(self):
+        old_buffer = BytesIO()
+        Image.new("RGB", (128, 128), (20, 120, 80)).save(old_buffer, format="PNG")
+        new_buffer = BytesIO()
+        Image.new("RGB", (64, 64), (120, 80, 20)).save(new_buffer, format="PNG")
+        upload = SimpleUploadedFile(
+            "replacement.png", new_buffer.getvalue(), content_type="image/png"
+        )
+        self.client.force_login(self.donor)
+
+        with TemporaryDirectory() as media_root:
+            with self.settings(MEDIA_ROOT=media_root):
+                self.donor.profile_pic.save(
+                    "current.png",
+                    SimpleUploadedFile("current.png", old_buffer.getvalue()),
+                    save=True,
+                )
+                old_photo_name = self.donor.profile_pic.name
+                cache.set(f"profile-avatar:{old_photo_name}", b"cached-avatar")
+                with self.captureOnCommitCallbacks(execute=True):
+                    response = self.client.post(
+                        reverse("profile"),
+                        {
+                            "full_name": self.donor.full_name,
+                            "phone_number": "",
+                            "profile_pic": upload,
+                            "remove_profile_pic": "on",
+                        },
+                    )
+
+                self.assertRedirects(response, reverse("profile"))
+                self.donor.refresh_from_db()
+                self.assertTrue(self.donor.profile_pic)
+                self.assertNotEqual(self.donor.profile_pic.name, old_photo_name)
+                self.assertFalse(self.donor.profile_pic.storage.exists(old_photo_name))
+                self.assertTrue(
+                    self.donor.profile_pic.storage.exists(self.donor.profile_pic.name)
+                )
+                self.assertIsNone(cache.get(f"profile-avatar:{old_photo_name}"))
+                with self.donor.profile_pic.open("rb") as saved_photo:
+                    with Image.open(saved_photo) as image:
+                        self.assertEqual(image.size, (64, 64))
+
+    def test_profile_update_rejects_a_duplicate_phone_number(self):
+        self.ngo.phone_number = "+8801711111111"
+        self.ngo.save(update_fields=["phone_number"])
+        self.client.force_login(self.donor)
+
+        response = self.client.post(
+            reverse("profile"),
+            {
+                "full_name": self.donor.full_name,
+                "phone_number": "+8801711111111",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFormError(
+            response.context["form"],
+            "phone_number",
+            "Custom user with this Phone number already exists.",
+        )
+        self.donor.refresh_from_db()
+        self.assertIsNone(self.donor.phone_number)
+
+    def test_profile_pages_use_the_optimized_avatar_endpoint(self):
+        buffer = BytesIO()
+        Image.new("RGB", (400, 300), (20, 120, 80)).save(buffer, format="PNG")
+
+        with TemporaryDirectory() as media_root:
+            with self.settings(MEDIA_ROOT=media_root):
+                self.donor.profile_pic.save(
+                    "profile.png",
+                    SimpleUploadedFile("profile.png", buffer.getvalue()),
+                    save=True,
+                )
+                self.client.force_login(self.donor)
+                avatar_url = reverse("profile_avatar", args=[self.donor.pk])
+                responses = (
+                    self.client.get(reverse("profile")),
+                    self.client.get(reverse("user_profile", args=[self.donor.pk])),
+                )
+
+                for response in responses:
+                    self.assertContains(response, f'src="{avatar_url}"', count=2)
+                    self.assertNotContains(
+                        response, f'src="{self.donor.profile_pic.url}"'
+                    )
+
     def test_invalid_profile_update_keeps_the_current_photo(self):
         buffer = BytesIO()
         Image.new("RGB", (128, 128), (20, 120, 80)).save(buffer, format="PNG")
@@ -969,7 +1106,9 @@ class AhaarBontonTests(TestCase):
                     SimpleUploadedFile("current.png", buffer.getvalue()),
                     save=True,
                 )
-                current_url = self.donor.profile_pic.url
+                current_avatar_url = reverse(
+                    "profile_avatar", args=[self.donor.pk]
+                )
                 response = self.client.post(
                     reverse("profile"),
                     {
@@ -987,7 +1126,8 @@ class AhaarBontonTests(TestCase):
                     response.wsgi_request.user.profile_pic.name,
                     self.donor.profile_pic.name,
                 )
-                self.assertContains(response, current_url)
+                self.assertContains(response, current_avatar_url)
+                self.assertNotContains(response, self.donor.profile_pic.url)
                 self.assertNotContains(response, "new-upload.png")
 
     def test_profile_photo_rejects_oversized_upload(self):
@@ -1053,6 +1193,7 @@ class AhaarBontonTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "image/webp")
+        self.assertEqual(response["Cache-Control"], "public, no-cache")
         with Image.open(BytesIO(response.content)) as avatar:
             self.assertEqual(avatar.format, "WEBP")
             self.assertLessEqual(max(avatar.size), 96)
