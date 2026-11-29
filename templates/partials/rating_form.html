@@ -1,52 +1,18 @@
-<form method="post"
-      action="{% url 'submit_rating' delivery.pk %}"
-      class="rating-form">
+{% load i18n %}
+<form method="post" action="{% url 'submit_rating' delivery.pk %}" class="rating-form" novalidate data-enhanced-form>
     {% csrf_token %}
-    <input type="hidden"
-           name="rating_type"
-           value="{{ rating_type }}">
-
-    <!-- Star Rating -->
-    <div class="form-group">
-        <label>Rating *</label>
-        <div class="star-selector"
-             id="stars-{{ rating_type }}">
+    <input type="hidden" name="rating_type" value="{{ rating_type }}">
+    <div class="form-summary hidden" data-form-summary role="alert" tabindex="-1"></div>
+    <fieldset class="rating-fieldset">
+        <legend class="rating-legend">{% trans "Your rating" %}</legend>
+        <div class="star-rating">
             {% for i in '12345' %}
-            <span class="star"
-                  data-value="{{ forloop.counter }}"
-                  onclick="selectStar(
-                      this,
-                      'stars-{{ rating_type }}',
-                      'score-{{ rating_type }}'
-                  )">
-                ☆
-            </span>
+                <input type="radio" id="score-{{ rating_type }}-{{ delivery.pk }}-{{ forloop.counter }}" name="score" value="{{ forloop.counter }}" required>
+                <label for="score-{{ rating_type }}-{{ delivery.pk }}-{{ forloop.counter }}" title="{% blocktrans count counter=forloop.counter %}{{ counter }} star{% plural %}{{ counter }} stars{% endblocktrans %}" aria-label="{% blocktrans count counter=forloop.counter %}{{ counter }} star{% plural %}{{ counter }} stars{% endblocktrans %}">★</label>
             {% endfor %}
         </div>
-        <input type="hidden"
-               name="score"
-               id="score-{{ rating_type }}"
-               required>
-        <p class="form-hint">
-            Click a star to rate
-        </p>
-    </div>
-
-    <!-- Comment -->
-    <div class="form-group">
-        <label>Comment
-            <span class="label-optional">
-                (optional)
-            </span>
-        </label>
-        <textarea name="comment"
-                  rows="3"
-                  placeholder="Share your experience...">
-        </textarea>
-    </div>
-
-    <button type="submit"
-            class="btn btn-primary btn-full">
-        Submit Rating
-    </button>
+        <output class="form-hint rating-value" aria-live="polite">0 / 5</output>
+    </fieldset>
+    <textarea class="rating-comment" name="comment" rows="2" maxlength="1000" placeholder="{% trans 'Share your experience (optional)' %}" aria-label="{% trans 'Rating comment' %}"></textarea>
+    <button type="submit" class="btn btn-primary btn-sm">{% trans "Submit rating" %}</button>
 </form>
