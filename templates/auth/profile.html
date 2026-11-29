@@ -18,7 +18,7 @@
             <article class="card settings-card">
                 <div class="settings-photo-row">
                     {% if request.user.profile_pic %}
-                        <img id="profilePhotoPreview" src="{{ request.user.profile_pic.url }}" alt="{% trans "Current profile photo" %}" class="avatar avatar-lg">
+                        <img id="profilePhotoPreview" src="{% url 'profile_avatar' request.user.pk %}" alt="{% trans "Current profile photo" %}" class="avatar avatar-lg" width="96" height="96" decoding="async">
                         <span id="profilePhotoPlaceholder" class="avatar avatar-lg hidden">{{ request.user.full_name|default:request.user.email|slice:":1"|upper }}</span>
                     {% else %}
                         <span id="profilePhotoPlaceholder" class="avatar avatar-lg">{{ request.user.full_name|default:request.user.email|slice:":1"|upper }}</span>
