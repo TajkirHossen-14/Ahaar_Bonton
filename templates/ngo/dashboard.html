@@ -1,19 +1,20 @@
 {% extends 'base.html' %}
-{% block page_title %}NGO dashboard - AhaarBonton{% endblock %}
+{% load i18n %}
+{% block page_title %}{% trans "NGO dashboard" %} - {{ brand_name }}{% endblock %}
 {% block content %}
 <section class="container page-section">
     <div class="dashboard-hero">
         <div>
-            <span class="eyebrow">NGO workspace</span>
-            <h1>Find food. Nourish community.</h1>
-            <p>Welcome, {{ request.user.full_name|truncatechars:30 }}. Browse donations closest to expiry first and request what your community can use.</p>
+            <span class="eyebrow">{% trans "NGO workspace" %}</span>
+            <h1>{% trans "Find food. Nourish community." %}</h1>
+            <p>{% blocktrans with name=request.user.full_name|truncatechars:30 %}Welcome, {{ name }}. Browse donations closest to expiry first and request what your community can use.{% endblocktrans %}</p>
         </div>
         <div class="banner-actions">
             <a href="{% url 'ngo_my_requests' %}" class="btn btn-ghost">
-                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>My requests
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{% trans "My requests" %}
             </a>
             <a href="{% url 'food_map' %}" class="btn btn-primary">
-                <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Food map
+                <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>{% trans "Food map" %}
             </a>
         </div>
     </div>
@@ -21,31 +22,31 @@
     {% if expiring_count %}
     <div class="alert alert-warning" role="status">
         <svg class="icon alert-icon" aria-hidden="true"><use href="#i-clock"/></svg>
-        <span><strong>{{ expiring_count }} donation{{ expiring_count|pluralize }}</strong> will expire within six hours. Prioritize food your team can collect safely.</span>
-        <a href="#available-food-heading">Review donations</a>
+        <span>{% blocktrans count counter=expiring_count %}<strong>{{ counter }} donation</strong> will expire within six hours. Prioritize food your team can collect safely.{% plural %}<strong>{{ counter }} donations</strong> will expire within six hours. Prioritize food your team can collect safely.{% endblocktrans %}</span>
+        <a href="#available-food-heading">{% trans "Review donations" %}</a>
     </div>
     {% endif %}
 
     {% if posts %}
-    <div class="filter-bar" role="group" aria-label="Filter available food posts">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All food</button>
-        <button type="button" class="filter-btn" data-filter="expiring" aria-pressed="false">Expiring soon</button>
-        <button type="button" class="filter-btn" data-filter="cooked" aria-pressed="false">Cooked</button>
-        <button type="button" class="filter-btn" data-filter="raw" aria-pressed="false">Raw</button>
-        <button type="button" class="filter-btn" data-filter="packaged" aria-pressed="false">Packaged</button>
-        <button type="button" class="filter-btn" data-filter="bakery" aria-pressed="false">Bakery</button>
+    <div class="filter-bar" role="group" aria-label="{% trans "Filter available food posts" %}">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">{% trans "All food" %}</button>
+        <button type="button" class="filter-btn" data-filter="expiring" aria-pressed="false">{% trans "Expiring soon" %}</button>
+        <button type="button" class="filter-btn" data-filter="cooked" aria-pressed="false">{% trans "Cooked" %}</button>
+        <button type="button" class="filter-btn" data-filter="raw" aria-pressed="false">{% trans "Raw" %}</button>
+        <button type="button" class="filter-btn" data-filter="packaged" aria-pressed="false">{% trans "Packaged" %}</button>
+        <button type="button" class="filter-btn" data-filter="bakery" aria-pressed="false">{% trans "Bakery" %}</button>
     </div>
     {% endif %}
 
     <section class="workspace-section" aria-labelledby="available-food-heading">
         <div class="section-header">
             <div>
-                <span class="eyebrow">Available now</span>
-                <h2 id="postCount" aria-live="polite">{{ posts|length }} food post{{ posts|length|pluralize }} available</h2>
-                <p class="section-description">Choose donations that fit your community’s needs and collection capacity.</p>
+                <span class="eyebrow">{% trans "Available now" %}</span>
+                <h2 id="postCount" aria-live="polite">{% blocktrans count counter=posts|length %}{{ counter }} food post available{% plural %}{{ counter }} food posts available{% endblocktrans %}</h2>
+                <p class="section-description">{% trans "Choose donations that fit your community’s needs and collection capacity." %}</p>
             </div>
             <a href="{% url 'heatmap' %}" class="btn btn-ghost btn-sm">
-                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>Community heatmap
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-layers"/></svg>{% trans "Community heatmap" %}
             </a>
         </div>
 
@@ -56,7 +57,7 @@
                 <div class="food-media">
                     <span class="category-badge">{{ post.get_category_display }}</span>
                     {% if post.expires_within_six_hours %}
-                    <span class="badge badge-pending category-badge category-badge-urgent">Urgent</span>
+                    <span class="badge badge-pending category-badge category-badge-urgent">{% trans "Urgent" %}</span>
                     {% endif %}
                     {% if post.image %}
                     <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
@@ -67,7 +68,7 @@
                 <div class="food-card-body">
                     <div class="food-card-heading">
                         <h3>{{ post.title }}</h3>
-                        <p class="food-meta">{{ post.quantity }} serving{{ post.quantity|pluralize }} · {{ post.get_category_display }}</p>
+                        <p class="food-meta">{% blocktrans count counter=post.quantity %}{{ counter }} serving{% plural %}{{ counter }} servings{% endblocktrans %} · {{ post.get_category_display }}</p>
                     </div>
                     <p class="food-meta"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-pin"/></svg>{{ post.location|truncatechars:52 }}</p>
                     <p class="food-card-desc">{{ post.description|truncatechars:135 }}</p>
@@ -77,24 +78,24 @@
                             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"/></svg>{{ post.donor.full_name }}
                         </a>
                         {% if post.donor_avg_rating %}
-                        <span aria-label="Rated {{ post.donor_avg_rating|floatformat:1 }} out of 5">★ {{ post.donor_avg_rating|floatformat:1 }}</span>
+                        <span aria-label="{% blocktrans with rating=post.donor_avg_rating|floatformat:1 %}Rated {{ rating }} out of 5{% endblocktrans %}">★ {{ post.donor_avg_rating|floatformat:1 }}</span>
                         {% else %}
-                        <span>New donor</span>
+                        <span>{% trans "New donor" %}</span>
                         {% endif %}
                     </div>
                     <div class="food-card-footer">
                         <div class="food-card-actions">
                             {% if post.pk in requested_post_ids %}
                             <button type="button" class="btn btn-secondary btn-sm" disabled>
-                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Request sent
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>{% trans "Request sent" %}
                             </button>
                             {% else %}
                             <a href="{% url 'request_food' post.pk %}" class="btn btn-primary btn-sm">
-                                Request food<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg>
+                                {% trans "Request food" %}<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg>
                             </a>
                             {% endif %}
-                            <a href="{% url 'report_post' post.pk %}" class="btn btn-ghost btn-sm" aria-label="Report {{ post.title }}">
-                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-flag"/></svg><span aria-hidden="true">Report</span>
+                            <a href="{% url 'report_post' post.pk %}" class="btn btn-ghost btn-sm" aria-label="{% blocktrans with title=post.title %}Report {{ title }}{% endblocktrans %}">
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-flag"/></svg><span aria-hidden="true">{% trans "Report" %}</span>
                             </a>
                         </div>
                     </div>
@@ -104,16 +105,16 @@
         </div>
         <div id="noResults" class="empty-state hidden" role="status">
             <div class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-search"/></svg></div>
-            <h3>No matching donations</h3>
-            <p>Try another category or check back soon for newly shared food.</p>
-            <a href="{% url 'ngo_dashboard' %}" class="btn btn-ghost btn-sm">Reset filters</a>
+            <h3>{% trans "No matching donations" %}</h3>
+            <p>{% trans "Try another category or check back soon for newly shared food." %}</p>
+            <a href="{% url 'ngo_dashboard' %}" class="btn btn-ghost btn-sm">{% trans "Reset filters" %}</a>
         </div>
         {% else %}
         <div class="empty-state">
             <div class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-search"/></svg></div>
-            <h3>No food available right now</h3>
-            <p>New donations appear here as soon as donors share them. You can also check the map for nearby pickup points.</p>
-            <a href="{% url 'food_map' %}" class="btn btn-ghost empty-action-btn">View the food map</a>
+            <h3>{% trans "No food available right now" %}</h3>
+            <p>{% trans "New donations appear here as soon as donors share them. You can also check the map for nearby pickup points." %}</p>
+            <a href="{% url 'food_map' %}" class="btn btn-ghost empty-action-btn">{% trans "View the food map" %}</a>
         </div>
         {% endif %}
     </section>
