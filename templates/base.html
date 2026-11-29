@@ -80,6 +80,11 @@
         <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 17v.1"/></symbol>
         <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></symbol>
         <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14v6Z"/></symbol>
+        <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></symbol>
+        <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6"/></symbol>
+        <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></symbol>
+        <symbol id="i-rotate-left" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6"/></symbol>
+        <symbol id="i-rotate-right" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-2.6 8.4M21 4v6h-6"/></symbol>
         <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
         <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3M5 4h12l-2 4 2 4H5"/></symbol>
         <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
@@ -154,7 +159,7 @@
                     <details class="user-menu">
                         <summary class="user-menu-toggle" aria-label="{% trans 'Open account menu' %}">
                             <span class="avatar avatar-sm">
-                                {% if request.user.profile_pic %}<img src="{{ request.user.profile_pic.url }}" alt="">{% else %}{{ request.user.full_name|default:request.user.email|slice:":1"|upper }}{% endif %}
+                                {% if request.user.profile_pic %}<img src="{% url 'profile_avatar' request.user.pk %}" alt="" width="34" height="34" decoding="async">{% else %}{{ request.user.full_name|default:request.user.email|slice:":1"|upper }}{% endif %}
                             </span>
                         </summary>
                         <div class="user-panel">
@@ -239,35 +244,40 @@
         {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'register' %}
         <dialog id="profilePhotoCropper" class="photo-cropper" aria-labelledby="profilePhotoCropperTitle" aria-describedby="profilePhotoCropperDescription">
             <div class="photo-cropper-head">
-                <div>
-                    <span class="eyebrow">{% trans "Profile photo" %}</span>
-                    <h2 id="profilePhotoCropperTitle">{% trans "Crop your profile photo" %}</h2>
-                    <p id="profilePhotoCropperDescription">{% trans "Drag the photo to position it. Use the controls to zoom or rotate." %}</p>
+                <div class="photo-cropper-heading">
+                    <span class="photo-cropper-head-icon" aria-hidden="true"><svg class="icon"><use href="#i-crop"/></svg></span>
+                    <div>
+                        <span class="eyebrow">{% trans "Profile photo" %}</span>
+                        <h2 id="profilePhotoCropperTitle">{% trans "Crop your profile photo" %}</h2>
+                        <p id="profilePhotoCropperDescription">{% trans "Drag the photo to position it. Use the controls to zoom or rotate." %}</p>
+                    </div>
                 </div>
-                <button type="button" class="icon-btn" data-crop-close aria-label="{% trans 'Close crop editor' %}">
+                <button type="button" class="photo-cropper-close" data-crop-close aria-label="{% trans 'Close crop editor' %}">
                     <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
                 </button>
             </div>
             <div class="photo-crop-body">
-                <div class="photo-crop-stage">
-                    <canvas id="profilePhotoCropCanvas" width="512" height="512" tabindex="0" role="img" aria-label="{% trans 'Crop position. Use the arrow keys to move the photo.' %}" aria-describedby="profilePhotoCropHint" data-crop-canvas></canvas>
-                    <span class="photo-crop-ring" aria-hidden="true"></span>
+                <div class="photo-crop-workspace">
+                    <div class="photo-crop-stage">
+                        <canvas id="profilePhotoCropCanvas" width="512" height="512" tabindex="0" role="img" aria-label="{% trans 'Crop position. Use the arrow keys to move the photo.' %}" aria-describedby="profilePhotoCropHint" data-crop-canvas></canvas>
+                        <span class="photo-crop-ring" aria-hidden="true"></span>
+                    </div>
                 </div>
-                <p id="profilePhotoCropHint" class="photo-crop-hint">{% trans "Drag to reposition · Arrow keys also work" %}</p>
+                <p id="profilePhotoCropHint" class="photo-crop-hint"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-info"/></svg><span>{% trans "Drag to reposition · Arrow keys also work" %}</span></p>
                 <div class="photo-crop-control">
                     <div class="photo-crop-control-head">
                         <label for="profilePhotoZoom">{% trans "Zoom" %}</label>
                         <output for="profilePhotoZoom" data-crop-zoom-value>100%</output>
                     </div>
                     <div class="photo-crop-zoom-control">
-                        <button type="button" class="photo-crop-zoom-button" data-crop-zoom-out aria-controls="profilePhotoZoom" aria-label="{% trans 'Zoom out' %}" title="{% trans 'Zoom out' %}" disabled>−</button>
+                        <button type="button" class="photo-crop-zoom-button" data-crop-zoom-out aria-controls="profilePhotoZoom" aria-label="{% trans 'Zoom out' %}" title="{% trans 'Zoom out' %}" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zoom-out"/></svg></button>
                         <input type="range" id="profilePhotoZoom" min="1" max="3" step="0.01" value="1" data-crop-zoom>
-                        <button type="button" class="photo-crop-zoom-button" data-crop-zoom-in aria-controls="profilePhotoZoom" aria-label="{% trans 'Zoom in' %}" title="{% trans 'Zoom in' %}">+</button>
+                        <button type="button" class="photo-crop-zoom-button" data-crop-zoom-in aria-controls="profilePhotoZoom" aria-label="{% trans 'Zoom in' %}" title="{% trans 'Zoom in' %}"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zoom-in"/></svg></button>
                     </div>
                 </div>
                 <div class="photo-crop-tools">
-                    <button type="button" class="btn btn-ghost btn-sm" data-crop-rotate="-90"><span aria-hidden="true">↶</span>{% trans "Rotate left" %}</button>
-                    <button type="button" class="btn btn-ghost btn-sm" data-crop-rotate="90"><span aria-hidden="true">↷</span>{% trans "Rotate right" %}</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-crop-rotate="-90"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-rotate-left"/></svg>{% trans "Rotate left" %}</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-crop-rotate="90"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-rotate-right"/></svg>{% trans "Rotate right" %}</button>
                     <button type="button" class="btn btn-ghost btn-sm" data-crop-reset><svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"/></svg>{% trans "Reset" %}</button>
                 </div>
                 <p class="form-error hidden" data-crop-error role="alert"></p>
