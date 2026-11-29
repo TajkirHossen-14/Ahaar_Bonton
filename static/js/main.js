@@ -215,7 +215,7 @@
     });
 
     function fieldGroup(field) {
-        return field.closest('.form-group, fieldset, .rating-form');
+        return field.closest('.form-group, fieldset, .rating-form, .profile-photo-fields');
     }
 
     function fieldLabel(field) {
@@ -593,6 +593,29 @@
         if (detailElement && detail) detailElement.textContent = detail;
     }
 
+    function restoreImagePreview(input) {
+        const preview = document.getElementById(input.dataset.preview);
+        const placeholder = document.getElementById(input.dataset.placeholder);
+        if (!preview) return;
+        if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+        delete preview.dataset.objectUrl;
+        preview.onload = null;
+        preview.onerror = null;
+        if (!('originalSrc' in preview.dataset)) {
+            preview.dataset.originalSrc = preview.getAttribute('src') || '';
+        }
+        const originalSrc = preview.dataset.originalSrc;
+        if (originalSrc) {
+            preview.src = originalSrc;
+            preview.classList.remove('hidden');
+            if (placeholder) placeholder.classList.add('hidden');
+        } else {
+            preview.removeAttribute('src');
+            preview.classList.add('hidden');
+            if (placeholder) placeholder.classList.remove('hidden');
+        }
+    }
+
     function showImagePreview(input, file) {
         const preview = document.getElementById(input.dataset.preview);
         const placeholder = document.getElementById(input.dataset.placeholder);
@@ -601,7 +624,6 @@
         if (!('originalSrc' in preview.dataset)) {
             preview.dataset.originalSrc = preview.getAttribute('src') || '';
         }
-        const originalSrc = preview.dataset.originalSrc;
         const url = URL.createObjectURL(file);
         preview.dataset.objectUrl = url;
         preview.src = url;
@@ -612,15 +634,7 @@
             delete preview.dataset.objectUrl;
         };
         preview.onerror = function () {
-            URL.revokeObjectURL(url);
-            delete preview.dataset.objectUrl;
-            if (originalSrc) {
-                preview.src = originalSrc;
-            } else {
-                preview.removeAttribute('src');
-                preview.classList.add('hidden');
-                if (placeholder) placeholder.classList.remove('hidden');
-            }
+            restoreImagePreview(input);
             updateFileLabel(input, null, gettext('Could not preview this image. Choose a valid image file.'));
         };
     }
@@ -766,9 +780,20 @@
             releaseCropUrl();
             state.busy = false;
             cropInput.value = '';
+            restoreImagePreview(cropInput);
             cropInput.setCustomValidity('');
             if (cropNameElement) cropNameElement.textContent = originalCropName;
             updateFileLabel(cropInput, null, message);
+        }
+
+        function markOriginalCropSelection() {
+            const file = cropInput.files && cropInput.files[0];
+            if (!file) return;
+            updateFileLabel(
+                cropInput,
+                file.name,
+                interpolate(gettext('%(size)s · selected'), { size: fileSizeLabel(file.size) })
+            );
         }
 
         function openCropper(file) {
@@ -912,7 +937,10 @@
         });
         cropDialog.querySelector('[data-crop-reset]').addEventListener('click', resetCrop);
         cropDialog.querySelector('[data-crop-close]').addEventListener('click', function () { cropDialog.close(); });
-        originalButton.addEventListener('click', function () { cropDialog.close(); });
+        originalButton.addEventListener('click', function () {
+            markOriginalCropSelection();
+            cropDialog.close();
+        });
 
         cropDialog.addEventListener('close', function () {
             document.body.classList.remove('photo-cropper-open');
@@ -921,19 +949,22 @@
             cropCanvas.classList.remove('is-dragging');
             applyButton.disabled = false;
             applyButton.textContent = originalApplyText;
+            if (!cropInput.dataset.cropApplied) markOriginalCropSelection();
             releaseCropUrl();
             cropInput.focus({ preventScroll: true });
         });
 
         applyButton.addEventListener('click', function () {
             if (!state.image || state.busy) return;
+            const sourceFile = state.sourceFile;
+            const sourceUrl = state.objectUrl;
             state.busy = true;
             applyButton.disabled = true;
             applyButton.textContent = gettext('Preparing photo…');
             setCropError('');
             drawCrop();
             cropCanvas.toBlob(function (blob) {
-                if (!state.sourceFile) return;
+                if (!sourceFile || state.sourceFile !== sourceFile || state.objectUrl !== sourceUrl) return;
                 if (!blob) {
                     state.busy = false;
                     applyButton.disabled = false;
@@ -942,7 +973,7 @@
                     return;
                 }
                 const extension = blob.type === 'image/png' ? 'png' : 'webp';
-                const baseName = (state.sourceFile.name || 'profile-photo')
+                const baseName = (sourceFile.name || 'profile-photo')
                     .replace(/\.[^.]+$/, '')
                     .replace(/[^a-zA-Z0-9_-]+/g, '-')
                     .replace(/^-+|-+$/g, '')
