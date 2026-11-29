@@ -126,7 +126,7 @@ def profile_avatar(request, user_pk):
         cache.set(cache_key, image_data, timeout=60 * 60 * 24)
 
     response = HttpResponse(image_data, content_type="image/webp")
-    response["Cache-Control"] = "public, max-age=86400"
+    response["Cache-Control"] = "public, no-cache"
     response["X-Content-Type-Options"] = "nosniff"
     return response
 
