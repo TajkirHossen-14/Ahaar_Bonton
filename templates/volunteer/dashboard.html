@@ -1,36 +1,37 @@
 {% extends 'base.html' %}
-{% block page_title %}Volunteer dashboard - AhaarBonton{% endblock %}
+{% load i18n %}
+{% block page_title %}{% trans "Volunteer dashboard" %} - {{ brand_name }}{% endblock %}
 {% block content %}
 <section class="container page-section">
     <div class="dashboard-hero">
         <div>
-            <span class="eyebrow">Volunteer workspace</span>
-            <h1>Make the final connection.</h1>
-            <p>Welcome, {{ request.user.full_name|truncatechars:30 }}. Choose a route that fits your schedule and confirm every handover safely.</p>
+            <span class="eyebrow">{% trans "Volunteer workspace" %}</span>
+            <h1>{% trans "Make the final connection." %}</h1>
+            <p>{% blocktrans with name=request.user.full_name|truncatechars:30 %}Welcome, {{ name }}. Choose a route that fits your schedule and confirm every handover safely.{% endblocktrans %}</p>
         </div>
-        <div class="volunteer-stats-mini" aria-label="Volunteer overview">
-            <div class="mini-stat"><strong>{{ available_count }}</strong><small>Available</small></div>
-            <div class="mini-stat"><strong>{{ active_count }}</strong><small>Active</small></div>
-            <div class="mini-stat"><strong>{{ volunteer_trust_score }}</strong><small>Trust score</small></div>
+        <div class="volunteer-stats-mini" aria-label="{% trans "Volunteer overview" %}">
+            <div class="mini-stat"><strong>{{ available_count }}</strong><small>{% trans "Available" %}</small></div>
+            <div class="mini-stat"><strong>{{ active_count }}</strong><small>{% trans "Active" %}</small></div>
+            <div class="mini-stat"><strong>{{ volunteer_trust_score }}</strong><small>{% trans "Trust score" %}</small></div>
         </div>
     </div>
 
     <div data-tab-container>
-        <div class="tab-bar" role="tablist" aria-label="Delivery views">
+        <div class="tab-bar" role="tablist" aria-label="{% trans "Delivery views" %}">
             <button type="button" class="tab-btn active" id="available-tab" role="tab" aria-selected="true" aria-controls="tab-available" data-target="#tab-available">
-                Available deliveries <span class="tab-badge">{{ available_count }}</span>
+                {% trans "Available deliveries" %} <span class="tab-badge">{{ available_count }}</span>
             </button>
             <button type="button" class="tab-btn" id="mine-tab" role="tab" aria-selected="false" aria-controls="tab-mine" data-target="#tab-mine" tabindex="-1">
-                My deliveries <span class="tab-badge">{{ my_count }}</span>
+                {% trans "My deliveries" %} <span class="tab-badge">{{ my_count }}</span>
             </button>
         </div>
 
         <div id="tab-available" class="tab-panel active" role="tabpanel" aria-labelledby="available-tab">
             <div class="section-header">
                 <div>
-                    <span class="eyebrow">Open routes</span>
-                    <h2>Available deliveries</h2>
-                    <p class="section-description">Sorted by expiry. Accept only what you can collect and deliver in time.</p>
+                    <span class="eyebrow">{% trans "Open routes" %}</span>
+                    <h2>{% trans "Available deliveries" %}</h2>
+                    <p class="section-description">{% trans "Sorted by expiry. Accept only what you can collect and deliver in time." %}</p>
                 </div>
             </div>
             {% if available_deliveries %}
@@ -42,40 +43,40 @@
                             <span class="eyebrow">{{ delivery.food_request.food_post.get_category_display }}</span>
                             <h3>{{ delivery.food_request.food_post.title }}</h3>
                         </div>
-                        <span class="badge badge-available">Open</span>
+                        <span class="badge badge-available">{% trans "Open" %}</span>
                     </header>
                     <div class="delivery-route">
                         <div class="route-stop">
-                            <small><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Pickup from</small>
+                            <small><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{% trans "Pickup from" %}</small>
                             <strong>{{ delivery.food_request.food_post.donor.full_name }}</strong>
                             <span>{{ delivery.food_request.food_post.location|truncatechars:48 }}</span>
                         </div>
                         <span class="route-connector" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow"/></svg></span>
                         <div class="route-stop">
-                            <small><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>Deliver to</small>
+                            <small><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>{% trans "Deliver to" %}</small>
                             <strong>{{ delivery.food_request.ngo.full_name }}</strong>
-                            <span>{{ delivery.food_request.food_post.quantity }} serving{{ delivery.food_request.food_post.quantity|pluralize }}</span>
+                            <span>{% blocktrans count counter=delivery.food_request.food_post.quantity %}{{ counter }} serving{% plural %}{{ counter }} servings{% endblocktrans %}</span>
                         </div>
                     </div>
                     <div class="delivery-detail-list">
                         <div class="detail-row">
-                            <strong>Best consumed before</strong>
+                            <strong>{% trans "Best consumed before" %}</strong>
                             <span class="text-danger">{{ delivery.food_request.food_post.expiry_time|date:"d M Y, h:i A" }}</span>
                         </div>
                         <div class="detail-row">
-                            <strong>Time remaining</strong>
+                            <strong>{% trans "Time remaining" %}</strong>
                             <span>{{ delivery.food_request.food_post.time_remaining_display }}</span>
                         </div>
                     </div>
                     <div class="security-callout">
                         <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-                        <span>You will verify pickup with the donor’s OTP and delivery with the NGO’s OTP.</span>
+                        <span>{% trans "You will verify pickup with the donor’s OTP and delivery with the NGO’s OTP." %}</span>
                     </div>
                     <div class="delivery-card-footer">
                         <form method="post" action="{% url 'accept_delivery' delivery.pk %}">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-primary btn-full" data-confirm="Accept this delivery? You will be responsible for both handovers.">
-                                Accept delivery<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            <button type="submit" class="btn btn-primary btn-full" data-confirm="{% trans "Accept this delivery? You will be responsible for both handovers." %}">
+                                {% trans "Accept delivery" %}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
                             </button>
                         </form>
                     </div>
@@ -85,8 +86,8 @@
             {% else %}
             <div class="empty-state">
                 <div class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-truck"/></svg></div>
-                <h3>No open deliveries</h3>
-                <p>Check back soon for a route that fits your schedule. New approved requests appear here first.</p>
+                <h3>{% trans "No open deliveries" %}</h3>
+                <p>{% trans "Check back soon for a route that fits your schedule. New approved requests appear here first." %}</p>
             </div>
             {% endif %}
         </div>
@@ -94,9 +95,9 @@
         <div id="tab-mine" class="tab-panel" role="tabpanel" aria-labelledby="mine-tab" hidden>
             <div class="section-header">
                 <div>
-                    <span class="eyebrow">Your routes</span>
-                    <h2>My deliveries</h2>
-                    <p class="section-description">Use the OTP at each handover. Never share a code before the person collecting is present.</p>
+                    <span class="eyebrow">{% trans "Your routes" %}</span>
+                    <h2>{% trans "My deliveries" %}</h2>
+                    <p class="section-description">{% trans "Use the OTP at each handover. Never share a code before the person collecting is present." %}</p>
                 </div>
             </div>
             {% if my_deliveries %}
@@ -109,103 +110,103 @@
                             <h3>{{ delivery.food_request.food_post.title }}</h3>
                         </div>
                         {% if delivery.is_confirmed %}
-                        <span class="badge badge-delivered">Delivered</span>
+                        <span class="badge badge-delivered">{% trans "Delivered" %}</span>
                         {% elif delivery.pickup_confirmed %}
-                        <span class="badge badge-claimed">In transit</span>
+                        <span class="badge badge-claimed">{% trans "In transit" %}</span>
                         {% else %}
-                        <span class="badge badge-pending">Pickup pending</span>
+                        <span class="badge badge-pending">{% trans "Pickup pending" %}</span>
                         {% endif %}
                     </header>
 
                     <div class="delivery-route">
                         <div class="route-stop">
-                            <small><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Pickup from</small>
+                            <small><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{% trans "Pickup from" %}</small>
                             <strong>{{ delivery.food_request.food_post.donor.full_name }}</strong>
                             <span>{{ delivery.food_request.food_post.location|truncatechars:48 }}</span>
                         </div>
                         <span class="route-connector" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow"/></svg></span>
                         <div class="route-stop">
-                            <small><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>Deliver to</small>
+                            <small><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>{% trans "Deliver to" %}</small>
                             <strong>{{ delivery.food_request.ngo.full_name }}</strong>
-                            <span>{{ delivery.food_request.food_post.quantity }} serving{{ delivery.food_request.food_post.quantity|pluralize }}</span>
+                            <span>{% blocktrans count counter=delivery.food_request.food_post.quantity %}{{ counter }} serving{% plural %}{{ counter }} servings{% endblocktrans %}</span>
                         </div>
                     </div>
 
                     <div class="delivery-detail-list">
                         <div class="delivery-detail-row">
-                            <span>Best consumed before</span>
+                            <span>{% trans "Best consumed before" %}</span>
                             <span>{{ delivery.food_request.food_post.expiry_time|date:"d M Y, h:i A" }}</span>
                         </div>
                         {% if delivery.picked_up_at %}
                         <div class="delivery-detail-row">
-                            <span>Picked up</span>
+                            <span>{% trans "Picked up" %}</span>
                             <span>{{ delivery.picked_up_at|date:"d M Y, h:i A" }}</span>
                         </div>
                         {% endif %}
                         {% if delivery.delivered_at %}
                         <div class="delivery-detail-row">
-                            <span>Delivered</span>
+                            <span>{% trans "Delivered" %}</span>
                             <span>{{ delivery.delivered_at|date:"d M Y, h:i A" }}</span>
                         </div>
                         {% endif %}
                     </div>
 
                     {% if not delivery.is_confirmed %}
-                    <div class="delivery-steps" aria-label="Delivery progress">
-                        <div class="delivery-step step-done"><span class="step-dot">1</span><span>Accepted</span></div>
+                    <div class="delivery-steps" aria-label="{% trans "Delivery progress" %}">
+                        <div class="delivery-step step-done"><span class="step-dot">1</span><span>{% trans "Accepted" %}</span></div>
                         <div class="delivery-step-line" aria-hidden="true"></div>
-                        <div class="delivery-step {% if delivery.pickup_confirmed %}step-done{% else %}step-active{% endif %}"><span class="step-dot">2</span><span>Pickup</span></div>
+                        <div class="delivery-step {% if delivery.pickup_confirmed %}step-done{% else %}step-active{% endif %}"><span class="step-dot">2</span><span>{% trans "Pickup" %}</span></div>
                         <div class="delivery-step-line" aria-hidden="true"></div>
-                        <div class="delivery-step {% if delivery.pickup_confirmed %}step-active{% else %}step-waiting{% endif %}"><span class="step-dot">3</span><span>Delivery</span></div>
+                        <div class="delivery-step {% if delivery.pickup_confirmed %}step-active{% else %}step-waiting{% endif %}"><span class="step-dot">3</span><span>{% trans "Delivery" %}</span></div>
                     </div>
 
                     {% if not delivery.pickup_confirmed %}
                     <div class="otp-section">
-                        <h3>Step 1: Confirm pickup</h3>
-                        <p>Ask the donor for their six-digit pickup OTP when you collect the food.</p>
+                        <h3>{% trans "Step 1: Confirm pickup" %}</h3>
+                        <p>{% trans "Ask the donor for their six-digit pickup OTP when you collect the food." %}</p>
                         <form method="post" action="{% url 'confirm_pickup' delivery.pk %}" novalidate data-enhanced-form>
                             {% csrf_token %}
                             <div class="otp-input-row">
                                 <div class="otp-field">
-                                    <label for="pickup-otp-{{ delivery.pk }}">Pickup OTP</label>
+                                    <label for="pickup-otp-{{ delivery.pk }}">{% trans "Pickup OTP" %}</label>
                                     <input type="text" id="pickup-otp-{{ delivery.pk }}" name="otp" class="otp-input"
                                            inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}"
                                            maxlength="6" minlength="6" placeholder="000000"
                                            aria-describedby="pickup-otp-help-{{ delivery.pk }}" required>
                                 </div>
-                                <button type="submit" class="btn btn-primary">Confirm pickup</button>
+                                <button type="submit" class="btn btn-primary">{% trans "Confirm pickup" %}</button>
                             </div>
-                            <p class="form-hint" id="pickup-otp-help-{{ delivery.pk }}">Enter the six digits exactly as the donor shared them.</p>
+                            <p class="form-hint" id="pickup-otp-help-{{ delivery.pk }}">{% trans "Enter the six digits exactly as the donor shared them." %}</p>
                         </form>
                     </div>
                     {% else %}
                     <div class="alert alert-success">
                         <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                        <span>Pickup confirmed. Collect the delivery OTP from the NGO.</span>
+                        <span>{% trans "Pickup confirmed. Collect the delivery OTP from the NGO." %}</span>
                     </div>
                     <div class="otp-section">
-                        <h3>Step 2: Confirm delivery</h3>
-                        <p>Enter the NGO’s six-digit OTP when the food is handed over.</p>
+                        <h3>{% trans "Step 2: Confirm delivery" %}</h3>
+                        <p>{% trans "Enter the NGO’s six-digit OTP when the food is handed over." %}</p>
                         <form method="post" action="{% url 'confirm_delivery' delivery.pk %}" novalidate data-enhanced-form>
                             {% csrf_token %}
                             <div class="otp-input-row">
                                 <div class="otp-field">
-                                    <label for="delivery-otp-{{ delivery.pk }}">Delivery OTP</label>
+                                    <label for="delivery-otp-{{ delivery.pk }}">{% trans "Delivery OTP" %}</label>
                                     <input type="text" id="delivery-otp-{{ delivery.pk }}" name="otp" class="otp-input"
                                            inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}"
                                            maxlength="6" minlength="6" placeholder="000000"
                                            aria-describedby="delivery-otp-help-{{ delivery.pk }}" required>
                                 </div>
-                                <button type="submit" class="btn btn-primary">Confirm delivery</button>
+                                <button type="submit" class="btn btn-primary">{% trans "Confirm delivery" %}</button>
                             </div>
-                            <p class="form-hint" id="delivery-otp-help-{{ delivery.pk }}">The NGO should provide this code only when you arrive with the food.</p>
+                            <p class="form-hint" id="delivery-otp-help-{{ delivery.pk }}">{% trans "The NGO should provide this code only when you arrive with the food." %}</p>
                         </form>
                     </div>
                     {% endif %}
                     {% else %}
                     <div class="alert alert-success">
                         <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
-                        <span><strong>Delivery complete.</strong><br>Thank you for helping this meal reach its community safely.</span>
+                        <span><strong>{% trans "Delivery complete." %}</strong><br>{% trans "Thank you for helping this meal reach its community safely." %}</span>
                     </div>
                     {% endif %}
                 </article>
@@ -214,8 +215,8 @@
             {% else %}
             <div class="empty-state">
                 <div class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-truck"/></svg></div>
-                <h3>No deliveries accepted yet</h3>
-                <p>Choose an available delivery to get started. Your accepted routes will appear here.</p>
+                <h3>{% trans "No deliveries accepted yet" %}</h3>
+                <p>{% trans "Choose an available delivery to get started. Your accepted routes will appear here." %}</p>
             </div>
             {% endif %}
         </div>
