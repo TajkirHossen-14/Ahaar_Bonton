@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+from django.utils.translation import gettext_lazy as _
 
 from .models import (
     CustomUser,
@@ -23,9 +24,9 @@ class CustomUserAdmin(UserAdmin):
 
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        ("Personal Info", {"fields": ("full_name", "phone_number", "role", "profile_pic")}),
+        (_("Personal Info"), {"fields": ("full_name", "phone_number", "role", "profile_pic")}),
         (
-            "Permissions",
+            _("Permissions"),
             {
                 "fields": (
                     "is_active",
@@ -36,7 +37,7 @@ class CustomUserAdmin(UserAdmin):
                 )
             },
         ),
-        ("Important Dates", {"fields": ("last_login", "date_joined")}),
+        (_("Important Dates"), {"fields": ("last_login", "date_joined")}),
     )
 
     add_fieldsets = (
@@ -66,7 +67,7 @@ class CustomUserAdmin(UserAdmin):
 class DonorProfileAdmin(admin.ModelAdmin):
     list_display = ("user", "trust_score", "score_label")
 
-    @admin.display(description="Score Label")
+    @admin.display(description=_("Score Label"))
     def score_label(self, obj):
         return obj.get_score_label()
 
@@ -76,7 +77,7 @@ class VolunteerProfileAdmin(admin.ModelAdmin):
     list_display = ("user", "trust_score", "score_label")
     search_fields = ("user__full_name", "user__email")
 
-    @admin.display(description="Score Label")
+    @admin.display(description=_("Score Label"))
     def score_label(self, obj):
         return obj.get_score_label()
 
