@@ -4,7 +4,9 @@ from PIL import Image
 
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
 from core.models import CustomUser
@@ -161,6 +163,12 @@ class ProfileUpdateForm(forms.ModelForm):
             ),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        previous_photo = self.instance.profile_pic
+        self.previous_profile_pic_name = previous_photo.name if previous_photo else None
+        self.previous_profile_pic_storage = previous_photo.storage if previous_photo else None
+
     def clean_full_name(self):
         full_name = self.cleaned_data["full_name"].strip()
         if len(full_name) < 2:
@@ -172,10 +180,21 @@ class ProfileUpdateForm(forms.ModelForm):
         return validate_phone_number(value.strip()) if value else None
 
     def save(self, commit=True):
+        previous_photo_name = self.previous_profile_pic_name
+        previous_photo_storage = self.previous_profile_pic_storage
+        has_new_photo = bool(self.files.get("profile_pic"))
+
         user = super().save(commit=False)
-        if self.cleaned_data.get("remove_profile_pic"):
+        if self.cleaned_data.get("remove_profile_pic") and not has_new_photo:
             user.profile_pic = None
         if commit:
             user.save()
+            current_photo_name = user.profile_pic.name if user.profile_pic else None
+            if previous_photo_name and previous_photo_name != current_photo_name:
+                def delete_previous_photo():
+                    previous_photo_storage.delete(previous_photo_name)
+                    cache.delete(f"profile-avatar:{previous_photo_name}")
+
+                transaction.on_commit(delete_previous_photo)
         return user
 
