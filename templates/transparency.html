@@ -1,70 +1,81 @@
 {% extends 'base.html' %}
-{% block page_title %}Impact and transparency - AhaarBonton{% endblock %}
+{% load i18n %}
+{% block page_title %}{% trans "Impact and transparency" %} - {{ brand_name }}{% endblock %}
 
 {% block content %}
 <section class="container page-section">
-    <div class="dashboard-hero">
+    <div class="dashboard-hero impact-hero">
         <div>
-            <span class="eyebrow">Transparency dashboard</span>
-            <h1>Every shared meal makes an impact.</h1>
-            <p>Live numbers, visible progress, and accountable food sharing across the AhaarBonton community.</p>
+            <span class="eyebrow">{% trans "Transparency dashboard" %}</span>
+            <h1>{% trans "Every shared meal makes an impact." %}</h1>
+            <p>{% trans "Live numbers, visible progress, and accountable food sharing across the AhaarBonton community." %}</p>
         </div>
         <div class="banner-actions">
-            <a href="{% url 'heatmap' %}" class="btn btn-ghost"><svg class="icon"><use href="#i-layers"/></svg>Community heatmap</a>
-            <a href="{% url 'food_map' %}" class="btn btn-primary"><svg class="icon"><use href="#i-map"/></svg>Find food</a>
+            <a href="{% url 'heatmap' %}" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>{% trans "Community heatmap" %}</a>
+            <a href="{% url 'food_map' %}" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>{% trans "Find food" %}</a>
         </div>
     </div>
 
     <div class="stats-grid">
-        <article class="stat-card"><div class="stat-card-top"><h4>Meals delivered</h4><span class="stat-icon teal"><svg class="icon"><use href="#i-heart"/></svg></span></div><p data-counter="{{ stats.meals_delivered }}">{{ stats.meals_delivered }}</p></article>
-        <article class="stat-card"><div class="stat-card-top"><h4>Completed deliveries</h4><span class="stat-icon"><svg class="icon"><use href="#i-check"/></svg></span></div><p data-counter="{{ completed_deliveries }}">{{ completed_deliveries }}</p></article>
-        <article class="stat-card"><div class="stat-card-top"><h4>Available donations</h4><span class="stat-icon amber"><svg class="icon"><use href="#i-box"/></svg></span></div><p data-counter="{{ stats.available }}">{{ stats.available }}</p></article>
-        <article class="stat-card"><div class="stat-card-top"><h4>Community members</h4><span class="stat-icon teal"><svg class="icon"><use href="#i-users"/></svg></span></div><p data-counter="{{ total_users }}">{{ total_users }}</p></article>
+        <article class="stat-card"><div class="stat-card-top"><h2>{% trans "Meals delivered" %}</h2><span class="stat-icon teal"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span></div><p data-counter="{{ stats.meals_delivered }}">{{ stats.meals_delivered }}</p><div class="stat-card-note">{% trans "Estimated servings from completed donations" %}</div></article>
+        <article class="stat-card"><div class="stat-card-top"><h2>{% trans "Completed deliveries" %}</h2><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></div><p data-counter="{{ completed_deliveries }}">{{ completed_deliveries }}</p><div class="stat-card-note">{% trans "Confirmed donor-to-NGO food journeys" %}</div></article>
+        <article class="stat-card"><div class="stat-card-top"><h2>{% trans "Available donations" %}</h2><span class="stat-icon amber"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span></div><p data-counter="{{ stats.available }}">{{ stats.available }}</p><div class="stat-card-note">{% trans "Posts ready for NGOs to request" %}</div></article>
+        <article class="stat-card"><div class="stat-card-top"><h2>{% trans "Community members" %}</h2><span class="stat-icon teal"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span></div><p data-counter="{{ total_users }}">{{ total_users }}</p><div class="stat-card-note">{% trans "Donors, NGOs, volunteers, and admins" %}</div></article>
     </div>
 
     <div class="transparency-grid mb-3">
         <article class="card card-pad">
-            <div class="section-header"><h3>The food journey</h3><span class="badge badge-available">Live status</span></div>
-            <div class="bar-row"><small><span>Available now</span><span>{{ stats.available }}</span></small><div class="bar-track"><div class="bar-fill" style="width:{% widthratio stats.available stats.total 100 %}%;"></div></div></div>
-            <div class="bar-row"><small><span>Claimed for delivery</span><span>{{ stats.claimed }}</span></small><div class="bar-track"><div class="bar-fill" style="width:{% widthratio stats.claimed stats.total 100 %}%;background:var(--amber-400);"></div></div></div>
-            <div class="bar-row"><small><span>Delivered</span><span>{{ stats.delivered }}</span></small><div class="bar-track"><div class="bar-fill" style="width:{% widthratio stats.delivered stats.total 100 %}%;background:var(--teal-700);"></div></div></div>
-            <div class="bar-row"><small><span>Expired</span><span>{{ stats.expired }}</span></small><div class="bar-track"><div class="bar-fill" style="width:{% widthratio stats.expired stats.total 100 %}%;background:var(--red-700);"></div></div></div>
-            <p class="form-hint">{{ stats.total }} food post{{ stats.total|pluralize }} tracked in total. Time-expired posts are counted as expired even before the scheduled cleanup runs.</p>
+            <div class="section-header"><h3>{% trans "The food journey" %}</h3><span class="badge badge-available">{% trans "Live status" %}</span></div>
+            <div class="bar-row"><small><span>{% trans "Available now" %}</span><span>{{ stats.available }}</span></small><div class="bar-track"><div class="bar-fill" style="width:{% widthratio stats.available stats.total 100 %}%;"></div></div></div>
+            <div class="bar-row"><small><span>{% trans "Claimed for delivery" %}</span><span>{{ stats.claimed }}</span></small><div class="bar-track"><div class="bar-fill bar-fill-amber" style="width:{% widthratio stats.claimed stats.total 100 %}%;"></div></div></div>
+            <div class="bar-row"><small><span>{% trans "Delivered" %}</span><span>{{ stats.delivered }}</span></small><div class="bar-track"><div class="bar-fill bar-fill-teal" style="width:{% widthratio stats.delivered stats.total 100 %}%;"></div></div></div>
+            <div class="bar-row"><small><span>{% trans "Expired" %}</span><span>{{ stats.expired }}</span></small><div class="bar-track"><div class="bar-fill bar-fill-red" style="width:{% widthratio stats.expired stats.total 100 %}%;"></div></div></div>
+            <p class="form-hint">{% blocktrans count counter=stats.total %}{{ counter }} food post tracked in total. Time-expired posts are counted as expired even before the scheduled cleanup runs.{% plural %}{{ counter }} food posts tracked in total. Time-expired posts are counted as expired even before the scheduled cleanup runs.{% endblocktrans %}</p>
         </article>
 
         <article class="card card-pad">
-            <div class="section-header"><h3>Community network</h3><svg class="icon" style="color:var(--green-600);"><use href="#i-users"/></svg></div>
-            <div class="profile-stat"><span>NGO partners</span><strong>{{ ngo_count }}</strong></div>
-            <div class="profile-stat"><span>Volunteer members</span><strong>{{ volunteer_count }}</strong></div>
-            <div class="profile-stat"><span>Total food posts</span><strong>{{ stats.total }}</strong></div>
-            <div class="profile-stat"><span>Meals shared</span><strong>{{ stats.meals_delivered }}</strong></div>
-            <a href="{% url 'leaderboard' %}" class="btn btn-ghost btn-sm btn-full mt-3"><svg class="icon icon-sm"><use href="#i-trophy"/></svg>Meet the community leaders</a>
+            <div class="section-header"><h2>{% trans "Community network" %}</h2><span class="stat-icon teal"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span></div>
+            <div class="profile-stat"><span>{% trans "NGO partners" %}</span><strong>{{ ngo_count }}</strong></div>
+            <div class="profile-stat"><span>{% trans "Volunteer members" %}</span><strong>{{ volunteer_count }}</strong></div>
+            <div class="profile-stat"><span>{% trans "Total food posts" %}</span><strong>{{ stats.total }}</strong></div>
+            <div class="profile-stat"><span>{% trans "Meals shared" %}</span><strong>{{ stats.meals_delivered }}</strong></div>
+            <a href="{% url 'leaderboard' %}" class="btn btn-ghost btn-sm btn-full mt-3"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-trophy"/></svg>{% trans "Meet the community leaders" %}</a>
         </article>
     </div>
 
     <header class="section-head">
-        <span class="eyebrow">Data insights</span>
-        <h2>Progress you can measure.</h2>
-        <p class="section-sub">Food categories, live post status, and completed delivery trends from the last 12 months.</p>
+        <span class="eyebrow">{% trans "Data insights" %}</span>
+        <h2>{% trans "Progress you can measure." %}</h2>
+        <p class="section-sub">{% trans "Food categories, live post status, and completed delivery trends from the last 12 months." %}</p>
     </header>
 
     <div class="chart-grid">
         <article class="card chart-card">
-            <div class="chart-card-head"><h3>Food category breakdown</h3><p>All shared food posts by category</p></div>
-            <div class="chart-container"><canvas id="foodCategoryBarChart" role="img" aria-label="Bar chart showing food posts by category"></canvas></div>
+            <div class="chart-card-head"><h3>{% trans "Food category breakdown" %}</h3><p>{% trans "All shared food posts by category" %}</p></div>
+            <p class="sr-only" id="categoryChartSummary">{% for label, value in category_chart_data %}{% blocktrans count counter=value %}{{ label }}: {{ counter }} food post.{% plural %}{{ label }}: {{ counter }} food posts.{% endblocktrans %} {% endfor %}</p>
+            <div class="chart-container"><canvas id="foodCategoryBarChart" role="img" aria-label="{% trans "Bar chart showing food posts by category" %}" aria-describedby="categoryChartSummary"></canvas></div>
+            <p class="chart-fallback" data-chart-fallback hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>{% trans "Chart unavailable. Use the category data table below." %}</p>
+            <details class="chart-data-details"><summary>{% trans "View category data" %}</summary><table class="chart-data-table"><thead><tr><th scope="col">{% trans "Category" %}</th><th scope="col">{% trans "Food posts" %}</th></tr></thead><tbody>{% for label, value in category_chart_data %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table></details>
         </article>
         <article class="card chart-card">
-            <div class="chart-card-head"><h3>Post status distribution</h3><p>Current food lifecycle status</p></div>
-            <div class="chart-container"><canvas id="foodStatusDonutChart" role="img" aria-label="Donut chart showing available, claimed, delivered, and expired food posts"></canvas></div>
+            <div class="chart-card-head"><h3>{% trans "Post status distribution" %}</h3><p>{% trans "Current food lifecycle status" %}</p></div>
+            <p class="sr-only" id="statusChartSummary">{% for label, value in status_chart_data %}{% blocktrans count counter=value %}{{ label }}: {{ counter }} food post.{% plural %}{{ label }}: {{ counter }} food posts.{% endblocktrans %} {% endfor %}</p>
+            <div class="chart-container"><canvas id="foodStatusDonutChart" role="img" aria-label="{% trans "Donut chart showing available, claimed, delivered, and expired food posts" %}" aria-describedby="statusChartSummary"></canvas></div>
+            <p class="chart-fallback" data-chart-fallback hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>{% trans "Chart unavailable. Use the status data table below." %}</p>
+            <details class="chart-data-details"><summary>{% trans "View status data" %}</summary><table class="chart-data-table"><thead><tr><th scope="col">{% trans "Status" %}</th><th scope="col">{% trans "Food posts" %}</th></tr></thead><tbody>{% for label, value in status_chart_data %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table></details>
         </article>
         <article class="card chart-card chart-card-wide">
-            <div class="chart-card-head"><h3>Monthly completed deliveries</h3><p>A rolling 12-month view of confirmed community deliveries</p></div>
-            <div class="chart-container"><canvas id="monthlyDeliveriesLineChart" role="img" aria-label="Line chart showing monthly completed deliveries"></canvas></div>
+            <div class="chart-card-head"><h3>{% trans "Monthly completed deliveries" %}</h3><p>{% trans "A rolling 12-month view of confirmed community deliveries" %}</p></div>
+            <p class="sr-only" id="monthlyChartSummary">{% for label, value in monthly_chart_data %}{% blocktrans count counter=value %}{{ label }}: {{ counter }} completed delivery.{% plural %}{{ label }}: {{ counter }} completed deliveries.{% endblocktrans %} {% endfor %}</p>
+            <div class="chart-container"><canvas id="monthlyDeliveriesLineChart" role="img" aria-label="{% trans "Line chart showing monthly completed deliveries" %}" aria-describedby="monthlyChartSummary"></canvas></div>
+            <p class="chart-fallback" data-chart-fallback hidden><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>{% trans "Chart unavailable. Use the monthly data table below." %}</p>
+            <details class="chart-data-details"><summary>{% trans "View monthly data" %}</summary><table class="chart-data-table"><thead><tr><th scope="col">{% trans "Month" %}</th><th scope="col">{% trans "Completed deliveries" %}</th></tr></thead><tbody>{% for label, value in monthly_chart_data %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table></details>
         </article>
     </div>
+    <noscript><p class="alert alert-warning">{% trans "Charts require JavaScript. All chart values remain available in the data tables." %}</p></noscript>
 
     <section class="admin-section" aria-labelledby="recent-deliveries-title">
-        <div class="section-header"><div><h2 id="recent-deliveries-title">Recent deliveries</h2><p class="muted" style="font-size:.85rem;">The latest completed food journeys in the community.</p></div><span class="badge badge-delivered">{{ completed_deliveries }} completed</span></div>
+        <div class="section-header"><div><h2 id="recent-deliveries-title">{% trans "Recent deliveries" %}</h2><p class="muted section-description">{% trans "The latest completed food journeys in the community." %}</p></div><span class="badge badge-delivered">{% blocktrans count counter=completed_deliveries %}{{ counter }} completed{% plural %}{{ counter }} completed{% endblocktrans %}</span></div>
         <article class="card">
             {% if recent_deliveries %}
                 <div class="delivery-timeline">
@@ -77,25 +88,25 @@
                     {% endfor %}
                 </div>
             {% else %}
-                <div class="empty-state"><div class="empty-icon"><svg class="icon icon-lg"><use href="#i-truck"/></svg></div><h3>The first delivery is waiting</h3><p>Completed food journeys will appear here as the community grows.</p></div>
+                <div class="empty-state"><div class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-truck"/></svg></div><h3>{% trans "The first delivery is waiting" %}</h3><p>{% trans "Completed food journeys will appear here as the community grows." %}</p></div>
             {% endif %}
         </article>
     </section>
 
     <section class="admin-section" aria-labelledby="trust-title">
-        <header class="section-head"><span class="eyebrow">Built on trust</span><h2 id="trust-title">Clear steps. Shared accountability.</h2></header>
+        <header class="section-head"><span class="eyebrow">{% trans "Built on trust" %}</span><h2 id="trust-title">{% trans "Clear steps. Shared accountability." %}</h2></header>
         <div class="steps-grid">
-            <article class="step-card"><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div><h3 class="step-title">Live status</h3><p class="step-desc">Every post moves through visible, expiry-aware statuses from available to delivered.</p></article>
-            <article class="step-card"><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div><h3 class="step-title">OTP confirmation</h3><p class="step-desc">Pickup and delivery are verified with one-time codes to prevent false completions.</p></article>
-            <article class="step-card"><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></div><h3 class="step-title">Role accountability</h3><p class="step-desc">Donors, NGOs, and volunteers each have clear responsibilities and ratings.</p></article>
-            <article class="step-card"><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><h3 class="step-title">Admin oversight</h3><p class="step-desc">Reports, expiring donations, and delivery activity are monitored centrally.</p></article>
+            <article class="step-card"><span class="step-number" aria-hidden="true">01</span><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div><h3 class="step-title">{% trans "Live status" %}</h3><p class="step-desc">{% trans "Every post moves through visible, expiry-aware statuses from available to delivered." %}</p></article>
+            <article class="step-card"><span class="step-number" aria-hidden="true">02</span><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div><h3 class="step-title">{% trans "OTP confirmation" %}</h3><p class="step-desc">{% trans "Pickup and delivery are verified with one-time codes to prevent false completions." %}</p></article>
+            <article class="step-card"><span class="step-number" aria-hidden="true">03</span><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></div><h3 class="step-title">{% trans "Role accountability" %}</h3><p class="step-desc">{% trans "Donors, NGOs, and volunteers each have clear responsibilities and ratings." %}</p></article>
+            <article class="step-card"><span class="step-number" aria-hidden="true">04</span><div class="step-circle"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><h3 class="step-title">{% trans "Admin oversight" %}</h3><p class="step-desc">{% trans "Reports, expiring donations, and delivery activity are monitored centrally." %}</p></article>
         </div>
     </section>
 
     {% if not request.user.is_authenticated %}
         <div class="welcome-banner">
-            <div><h2>Be part of the impact.</h2><p>Share food, request support, or deliver a meal. Every role moves the community forward.</p></div>
-            <div class="banner-actions"><a href="{% url 'register' %}" class="btn btn-primary">Create an account <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+            <div><h2>{% trans "Be part of the impact." %}</h2><p>{% trans "Share food, request support, or deliver a meal. Every role moves the community forward." %}</p></div>
+            <div class="banner-actions"><a href="{% url 'register' %}" class="btn btn-primary">{% trans "Create an account" %} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </div>
     {% endif %}
 </section>
@@ -118,15 +129,34 @@
         try { return JSON.parse(node.textContent); } catch (error) { return fallback; }
     }
 
-    if (typeof Chart === 'undefined') return;
+    function numberText(value) {
+        return typeof window.ahaarLocalizeDigits === 'function'
+            ? window.ahaarLocalizeDigits(value)
+            : String(value);
+    }
 
-    const categoryLabels = parseJSON('categoryChartLabels', []);
+    function showChartFallback() {
+        document.querySelectorAll('[data-chart-fallback]').forEach(function (message) {
+            message.hidden = false;
+        });
+        document.querySelectorAll('.chart-container canvas').forEach(function (canvas) {
+            canvas.hidden = true;
+        });
+    }
+
+    if (typeof Chart === 'undefined') {
+        showChartFallback();
+        return;
+    }
+
+    const categoryLabels = parseJSON('categoryChartLabels', []).map(numberText);
     const categoryValues = parseJSON('categoryChartValues', []);
-    const statusLabels = parseJSON('statusChartLabels', []);
+    const statusLabels = parseJSON('statusChartLabels', []).map(numberText);
     const statusValues = parseJSON('statusChartValues', []);
-    const monthlyLabels = parseJSON('monthlyChartLabels', []);
+    const monthlyLabels = parseJSON('monthlyChartLabels', []).map(numberText);
     const monthlyValues = parseJSON('monthlyChartValues', []);
     let charts = [];
+    let chartsUnavailable = false;
 
     function themeColors() {
         const styles = getComputedStyle(document.documentElement);
@@ -162,36 +192,46 @@
                     bodyColor: colors.muted,
                     padding: 11,
                     cornerRadius: 10,
-                    displayColors: true
+                    displayColors: true,
+                    callbacks: {
+                        label: function (context) {
+                            const value = numberText(context.formattedValue ?? context.parsed ?? context.raw);
+                            return context.dataset.label ? context.dataset.label + ': ' + value : value;
+                        }
+                    }
                 }
             }
         };
     }
 
     function renderCharts() {
+        if (chartsUnavailable) return;
         charts.forEach(function (chart) { chart.destroy(); });
         charts = [];
         const barCanvas = document.getElementById('foodCategoryBarChart');
         const donutCanvas = document.getElementById('foodStatusDonutChart');
         const lineCanvas = document.getElementById('monthlyDeliveriesLineChart');
-        if (!barCanvas || !donutCanvas || !lineCanvas) return;
+        if (!barCanvas || !donutCanvas || !lineCanvas) {
+            showChartFallback();
+            return;
+        }
 
         const colors = themeColors();
         const shared = sharedOptions(colors);
-        const axisTicks = { color: colors.muted, font: { family: 'DM Sans', size: 11 } };
+        const axisTicks = { color: colors.muted, font: { family: getComputedStyle(document.body).fontFamily, size: 11 } };
 
         charts.push(new Chart(barCanvas, {
             type: 'bar',
             data: {
                 labels: categoryLabels,
-                datasets: [{ label: 'Food posts', data: categoryValues, backgroundColor: colors.categories, borderRadius: 9, maxBarThickness: 54 }]
+                datasets: [{ label: gettext('Food posts'), data: categoryValues, backgroundColor: colors.categories, borderRadius: 9, maxBarThickness: 54 }]
             },
             options: {
                 ...shared,
                 plugins: { ...shared.plugins, legend: { display: false } },
                 scales: {
                     x: { ticks: axisTicks, grid: { display: false }, border: { display: false } },
-                    y: { beginAtZero: true, ticks: { ...axisTicks, precision: 0 }, grid: { color: colors.grid }, border: { display: false } }
+                    y: { beginAtZero: true, ticks: { ...axisTicks, precision: 0, callback: numberText }, grid: { color: colors.grid }, border: { display: false } }
                 }
             }
         }));
@@ -210,7 +250,7 @@
                     legend: { ...shared.plugins.legend, position: 'bottom' },
                     tooltip: {
                         ...shared.plugins.tooltip,
-                        callbacks: { label: function (context) { return context.label + ': ' + context.formattedValue; } }
+                        callbacks: { label: function (context) { return window.ahaarInterpolate(gettext('%(label)s: %(value)s'), { label: context.label, value: numberText(context.formattedValue) }); } }
                     }
                 }
             }
@@ -224,7 +264,7 @@
             data: {
                 labels: monthlyLabels,
                 datasets: [{
-                    label: 'Completed deliveries',
+                    label: gettext('Completed deliveries'),
                     data: monthlyValues,
                     borderColor: colors.accent,
                     backgroundColor: gradient,
@@ -241,15 +281,29 @@
                 plugins: { ...shared.plugins, legend: { display: false } },
                 scales: {
                     x: { ticks: axisTicks, grid: { color: colors.grid }, border: { display: false } },
-                    y: { beginAtZero: true, ticks: { ...axisTicks, precision: 0 }, grid: { color: colors.grid }, border: { display: false } }
+                    y: { beginAtZero: true, ticks: { ...axisTicks, precision: 0, callback: numberText }, grid: { color: colors.grid }, border: { display: false } }
                 }
             }
         }));
     }
 
-    renderCharts();
+    function handleChartError() {
+        charts.forEach(function (chart) { chart.destroy(); });
+        charts = [];
+        chartsUnavailable = true;
+        showChartFallback();
+    }
+
+    try {
+        renderCharts();
+    } catch (error) {
+        handleChartError();
+        return;
+    }
     new MutationObserver(function (mutations) {
-        if (mutations.some(function (mutation) { return mutation.attributeName === 'data-theme'; })) renderCharts();
+        if (!chartsUnavailable && mutations.some(function (mutation) { return mutation.attributeName === 'data-theme'; })) {
+            try { renderCharts(); } catch (error) { handleChartError(); }
+        }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();
 </script>
