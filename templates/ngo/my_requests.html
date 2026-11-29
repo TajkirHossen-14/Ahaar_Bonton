@@ -1,160 +1,139 @@
 {% extends 'base.html' %}
-
-{% block page_title %}My Requests - AhaarBonton{% endblock %}
-
+{% load i18n %}
+{% block page_title %}{% trans "My food requests" %} - {{ brand_name }}{% endblock %}
 {% block content %}
-<section class="container">
+<section class="container page-section">
     <header class="page-header">
         <div>
-            <h2>My Requests</h2>
-            <p>Track all your food requests in one place.</p>
+            <span class="eyebrow">{% trans "NGO workspace" %}</span>
+            <h1>{% trans "My food requests" %}</h1>
+            <p>{% trans "Follow each request from donor review to a confirmed community delivery." %}</p>
         </div>
-        <a href="{% url 'ngo_dashboard' %}" class="btn btn-ghost btn-sm">Back</a>
+        <a href="{% url 'ngo_dashboard' %}" class="btn btn-primary">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>{% trans "Find food" %}
+        </a>
     </header>
 
     {% if my_requests %}
-        <div class="card">
-            <table class="requests-table ngo-requests-table">
-                <thead>
-                    <tr>
-                        <th>Food</th>
-                        <th>Donor</th>
-                        <th>Location</th>
-                        <th>Requested</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                {% for req in my_requests %}
-                <tr>
-                    <td data-label="Food">
-                        <strong>{{ req.food_post.title }}</strong>
-                        <div style="font-size:0.78rem;
-                                    color:var(--muted);">
-                            {{ req.food_post.quantity }}
+    <div class="request-list">
+        {% for req in my_requests %}
+        <article class="card request-list-card">
+            <header class="request-list-head">
+                <div>
+                    <span class="eyebrow">{% blocktrans with requested=req.requested_at|date:"d M Y, h:i A" %}Requested {{ requested }}{% endblocktrans %}</span>
+                    <h2>{{ req.food_post.title }}</h2>
+                    <p>{{ req.food_post.get_category_display }} · {% blocktrans count counter=req.food_post.quantity %}{{ counter }} serving{% plural %}{{ counter }} servings{% endblocktrans %}</p>
+                </div>
+                <span class="badge badge-{{ req.status }}">{{ req.get_status_display }}</span>
+            </header>
+            <div class="request-list-body">
+                <div class="request-list-main">
+                    <p>{{ req.food_post.description|truncatechars:220 }}</p>
+                    <div class="delivery-route">
+                        <div class="route-stop">
+                            <small><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>{% trans "Donor" %}</small>
+                            <strong><a href="{% url 'user_profile' req.food_post.donor.pk %}">{{ req.food_post.donor.full_name }}</a></strong>
+                            <span>{{ req.food_post.location|truncatechars:50 }}</span>
                         </div>
-                    </td>
-                    <td data-label="Donor" style="font-size:0.875rem;">
-                        {{ req.food_post.donor.full_name }}
-                    </td>
-                    <td data-label="Location" style="font-size:0.82rem;
-                               color:var(--muted);">
-                        {{ req.food_post.location|truncatechars:35 }}
-                    </td>
-                    <td data-label="Requested" style="font-size:0.82rem;
-                               color:var(--muted);">
-                        {{ req.requested_at|date:"M d, Y" }}<br>
-                        <span style="font-size:0.75rem;">
-                            {{ req.requested_at|date:"h:i A" }}
-                        </span>
-                    </td>
-                    <td data-label="Status">
-                        <span class="badge badge-{{ req.status }}">
-                            {{ req.get_status_display }}
-                        </span>
-
-                        {% if req.status == 'approved' and req.delivery %}
-
-                            {% if req.delivery.pickup_confirmed and not req.delivery.delivery_confirmed %}
-
-                            <!-- Volunteer is on the way — show delivery OTP -->
-                            <div style="margin-top:10px;
-                                        padding:12px;
-                                        background:var(--amber-50);
-                                        border:1.5px solid var(--amber-100);
-                                        border-radius:var(--radius-md);">
-                                <p style="font-size:0.78rem;
-                                           font-weight:700;
-                                           color:var(--amber-800);
-                                           margin-bottom:4px;">
-                                    🚚 Volunteer is on the way!
-                                </p>
-                                <p style="font-size:0.78rem;
-                                           color:var(--amber-800);
-                                           margin-bottom:8px;">
-                                    When volunteer arrives,
-                                    give them this OTP:
-                                </p>
-                                <span class="otp-box">
-                                    {{ req.delivery.delivery_otp }}
-                                </span>
-                            </div>
-
-                            {% elif not req.delivery.pickup_confirmed %}
-
-                            <!-- Waiting for pickup -->
-                            <div style="margin-top:6px;
-                                        font-size:0.78rem;
-                                        color:var(--muted);">
-                                ⏳ Waiting for volunteer pickup
-                            </div>
-
-                            {% endif %}
-
-                        {% elif req.status == 'completed' %}
-
-                            <div style="margin-top:6px;
-                                        font-size:0.78rem;
-                                        color:var(--green-700);
-                                        font-weight:600;">
-                                ✅ Successfully delivered
-                                {% if req.delivery.delivered_at %}
-                                <br>
-                                <span style="font-weight:400;
-                                             color:var(--muted);">
-                                    {{ req.delivery.delivered_at|date:"M d, h:i A" }}
-                                </span>
-                                {% endif %}
-                            </div>
-
-                        {% endif %}
-                    </td>
-                </tr>
-
-                {% if req.status == 'completed' and req.delivery and req.delivery.is_confirmed %}
-                <tr>
-                    <td colspan="5" style="padding:0 1rem 1rem;">
-                        <div style="margin-top:0.5rem;">
-                            <p style="font-size:0.82rem;
-                                      font-weight:600;
-                                      color:var(--green-700);
-                                      margin-bottom:0.5rem;">
-                                ⭐ Rate the Donor
-                            </p>
-                            {% with delivery=req.delivery %}
-                            {% with rating_type="ngo_to_donor" %}
-                            {% include 'partials/rating_form.html' %}
-                            {% endwith %}
-                            {% endwith %}
+                        <span class="route-connector" aria-hidden="true"><svg class="icon icon-sm"><use href="#i-arrow"/></svg></span>
+                        <div class="route-stop">
+                            <small><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>{% trans "Your organization" %}</small>
+                            <strong>{{ req.ngo.full_name }}</strong>
+                            <span>{% blocktrans with expiry=req.food_post.expiry_time|date:"d M Y, h:i A" %}Best consumed before {{ expiry }}{% endblocktrans %}</span>
                         </div>
-
+                    </div>
+                    <div class="request-list-meta">
+                        <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>{% blocktrans with remaining=req.food_post.time_remaining_display %}{{ remaining }} remaining{% endblocktrans %}</span>
                         {% if req.delivery.volunteer %}
-                        <div style="margin-top:0.8rem;">
-                            <p style="font-size:0.82rem;
-                                      font-weight:600;
-                                      color:var(--green-700);
-                                      margin-bottom:0.5rem;">
-                                ⭐ Rate the Volunteer
-                            </p>
+                        <span><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>{% blocktrans with name=req.delivery.volunteer.full_name %}Volunteer: {{ name }}{% endblocktrans %}</span>
+                        {% endif %}
+                    </div>
+                    {% if req.message %}
+                    <div class="request-message">
+                        <strong>{% trans "Your note to the donor" %}</strong>
+                        <p>{{ req.message }}</p>
+                    </div>
+                    {% endif %}
+                    {% if req.status != 'rejected' %}
+                    <div class="status-track" aria-hidden="true">
+                        <span class="{% if req.status == 'pending' %}current{% else %}complete{% endif %}"></span>
+                        <span class="{% if req.status == 'approved' %}current{% elif req.status == 'completed' %}complete{% endif %}"></span>
+                        <span class="{% if req.delivery.pickup_confirmed %}complete{% elif req.status == 'approved' %}current{% endif %}"></span>
+                        <span class="{% if req.status == 'completed' %}complete{% elif req.delivery.pickup_confirmed %}current{% endif %}"></span>
+                    </div>
+                    <div class="status-caption" aria-hidden="true"><span>{% trans "Requested" %}</span><span>{% trans "Approved" %}</span><span>{% trans "Pickup" %}</span><span>{% trans "Delivered" %}</span></div>
+                    {% endif %}
+                </div>
+
+                <aside class="request-list-aside">
+                    {% if req.status == 'pending' %}
+                    <h3>{% trans "Waiting for donor review" %}</h3>
+                    {% if req.message %}<p>{% trans "The donor has your request and note. You will see the status change here as soon as they respond." %}</p>{% else %}<p>{% trans "The donor has your request. You will see the status change here as soon as they respond." %}</p>{% endif %}
+                    <span class="badge badge-pending">{% trans "Pending" %}</span>
+                    {% elif req.status == 'approved' %}
+                        {% if not req.delivery %}
+                        <h3>{% trans "Waiting for a volunteer" %}</h3>
+                        <p>{% trans "Your request was approved. A volunteer can now accept the delivery task." %}</p>
+                        <span class="badge badge-claimed">{% trans "Approved" %}</span>
+                        {% elif req.delivery.pickup_confirmed and not req.delivery.delivery_confirmed %}
+                        <h3>{% trans "Volunteer is on the way" %}</h3>
+                        <p>{% trans "Pickup is confirmed. Share this delivery OTP only when the volunteer arrives with your food." %}</p>
+                        <span class="otp-box" aria-label="{% blocktrans with otp=req.delivery.delivery_otp %}Delivery OTP {{ otp }}{% endblocktrans %}">{{ req.delivery.delivery_otp }}</span>
+                        <span class="badge badge-claimed">{% trans "In transit" %}</span>
+                        {% elif not req.delivery.pickup_confirmed %}
+                        <h3>{% trans "Waiting for volunteer pickup" %}</h3>
+                        {% if req.delivery.volunteer %}<p>{% blocktrans with name=req.delivery.volunteer.full_name %}{{ name }} accepted this delivery. Keep the food ready for collection.{% endblocktrans %}</p>{% else %}<p>{% trans "A volunteer has not accepted this delivery yet. Keep the food ready for collection." %}</p>{% endif %}
+                        <span class="badge badge-pending">{% trans "Pickup pending" %}</span>
+                        {% else %}
+                        <h3>{% trans "Delivery confirmed" %}</h3>
+                        <p>{% trans "The volunteer confirmed the handover. This request will move to completed." %}</p>
+                        <span class="badge badge-delivered">{% trans "Delivered" %}</span>
+                        {% endif %}
+                    {% elif req.status == 'completed' %}
+                    <h3>{% if req.delivery.delivered_at %}{% blocktrans with delivered=req.delivery.delivered_at|date:"d M Y, h:i A" %}Delivered {{ delivered }}{% endblocktrans %}{% else %}{% trans "Delivered" %}{% endif %}</h3>
+                    <p>{% trans "This donation reached your organization. Your feedback helps maintain a trusted network." %}</p>
+                    <div class="rating-stack">
+                        {% if req.delivery and req.delivery.is_confirmed and req.delivery.pk not in ngo_donor_rated_delivery_ids %}
+                        <div class="rating-inline">
+                            <h3>{% blocktrans with name=req.food_post.donor.full_name %}Rate donor {{ name }}{% endblocktrans %}</h3>
                             {% with delivery=req.delivery %}
-                            {% with rating_type="ngo_to_volunteer" %}
-                            {% include 'partials/rating_form.html' %}
-                            {% endwith %}
+                                {% with rating_type="ngo_to_donor" %}
+                                    {% include 'partials/rating_form.html' %}
+                                {% endwith %}
                             {% endwith %}
                         </div>
                         {% endif %}
-                    </td>
-                </tr>
-                {% endif %}
-                {% endfor %}
-                </tbody>
-            </table>
-        </div>
+                        {% if req.delivery and req.delivery.is_confirmed and req.delivery.volunteer and req.delivery.pk not in ngo_volunteer_rated_delivery_ids %}
+                        <div class="rating-inline">
+                            <h3>{% blocktrans with name=req.delivery.volunteer.full_name %}Rate volunteer {{ name }}{% endblocktrans %}</h3>
+                            {% with delivery=req.delivery %}
+                                {% with rating_type="ngo_to_volunteer" %}
+                                    {% include 'partials/rating_form.html' %}
+                                {% endwith %}
+                            {% endwith %}
+                        </div>
+                        {% endif %}
+                        {% if req.delivery and req.delivery.is_confirmed and req.delivery.pk in ngo_donor_rated_delivery_ids and req.delivery.volunteer and req.delivery.pk in ngo_volunteer_rated_delivery_ids %}
+                        <span class="badge badge-delivered"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>{% trans "Feedback recorded" %}</span>
+                        {% endif %}
+                    </div>
+                    {% elif req.status == 'rejected' %}
+                    <h3>{% trans "Request not approved" %}</h3>
+                    <p>{% trans "This donation is no longer reserved for your organization. Browse other available food that fits your needs." %}</p>
+                    <a href="{% url 'ngo_dashboard' %}" class="btn btn-ghost btn-sm">{% trans "Browse donations" %}</a>
+                    {% endif %}
+                </aside>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
     {% else %}
-        <div class="empty-state card">
-            <h4>No requests yet</h4>
-            <p>Your submitted food requests will appear here.</p>
-        </div>
+    <div class="empty-state">
+        <div class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-mail"/></svg></div>
+        <h3>{% trans "No requests yet" %}</h3>
+        <p>{% trans "Browse available food and send your first request. You can follow its progress here." %}</p>
+        <a href="{% url 'ngo_dashboard' %}" class="btn btn-primary empty-action-btn">{% trans "Browse donations" %}</a>
+    </div>
     {% endif %}
 </section>
 {% endblock %}
