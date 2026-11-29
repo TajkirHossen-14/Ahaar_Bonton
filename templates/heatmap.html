@@ -80,12 +80,15 @@
                     <div class="profile-stat"><span>{% trans "Expired" %}</span><strong>{{ stats.expired }}</strong></div>
                 </div>
             </article>
-
-            <article class="card">
-                <h2>{% trans "Privacy first" %}</h2>
-                <p class="privacy-note mt-2"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg><span>{% trans "Coordinates are rounded before publication. This view shows community patterns, not exact pickup addresses." %}</span></p>
-            </article>
         </aside>
+    </div>
+
+    <div class="heatmap-privacy" role="note">
+        <span class="heatmap-privacy-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <div>
+            <h2>{% trans "Privacy first" %}</h2>
+            <p>{% trans "Coordinates are rounded before publication. This view shows community patterns, not exact pickup addresses." %}</p>
+        </div>
     </div>
 
     <noscript><p class="alert alert-warning mt-3">{% trans "Enable JavaScript to view the interactive heatmap. The status summary remains available above." %}</p></noscript>
