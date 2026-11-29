@@ -1,19 +1,26 @@
-<div align="center">
+<div align='center'>
+
 <p align="center">
   <img src="Assets/Banner/AhaarBonton Banner 3.png" alt="AhaarBonton Banner" width="100%">
 </p>
 
 # AhaarBonton
-A Surplus Food Redistribution Platform
+### A Surplus Food Redistribution Platform
 
 *Connecting Donors, NGOs, and Volunteers to Reduce Food Waste*
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white">
-  &nbsp; 
+  &nbsp;
   <img src="https://img.shields.io/badge/Django-6.0-092E20?logo=django&logoColor=white">
   <!-- <img src="https://img.shields.io/badge/License-MIT-green.svg">
   <img src="https://img.shields.io/badge/Status-Active-brightgreen"> -->
+</p>
+
+<p align="center">
+  <strong>Language / ভাষা:</strong>
+  <a href="README.bn.md"><b>বাংলা</b></a> |
+  <a href="README.md"><b>English</b></a>
 </p>
 
 </div>
@@ -24,7 +31,7 @@ A Surplus Food Redistribution Platform
 
 - [📑 About the Project](#-about-the-project)
 - [✨ Key Features](#-key-features)
-- [⚙️ How AhaarBonton Works](#️-how-aharbonton-works)
+- [⚙️ How AhaarBonton Works](#️-how-ahaarbonton-works)
 - [🗂️ Project Structure](#️-project-structure)
 - [🛠️ Tech Stack](#️-tech-stack)
 - [🚀 Getting Started](#-getting-started)
@@ -51,14 +58,14 @@ This platform provides a structured, community-driven solution to that contradic
 - 🚴 **Volunteer Delivery System** – Volunteers accept open delivery jobs and manage pickups/drop-offs from their dashboard
 - 👤 **Flexible Authentication** – Register and log in using either **Email or Phone Number**, with full **Forgot Password** support
 - 🔐 **Dual OTP Delivery Verification** – Two separate OTPs (Pickup OTP from Donor, Delivery OTP from NGO) ensure food is verifiably picked up *and* delivered — not just claimed
-- 📍 **GPS Auto-Location** – One-tap location detection auto-fills addresses using the browser's GPS and OpenStreetMap Nominatim
+- 📍 **GPS Auto-Location** – One-tap location detection fills latitude and longitude using the browser's GPS; users can add a nearby landmark manually
 - 🗺️ **Interactive Food Map & Heatmap** – View all available donations on a live map, or see donation density by area (Leaflet.js + OpenStreetMap)
 - ⭐ **Trust Score System** – Both Donors and Volunteers build a 0–100 trust score based on successful, on-time deliveries
 - 🏆 **Community Leaderboard** – Rankings for top Donors & Volunteers by **Activity**, **Rating**, or **Trust Score**
 - 💬 **Ratings & Reviews** – NGOs rate Donors & Volunteers, Donors rate Volunteers — visible on public profiles
 - 🚩 **Report System** – Users can report inappropriate food posts or fraudulent accounts for Admin review
 - 📊 **Transparency Dashboard** – A public-facing impact page with real-time statistics on food saved, deliveries completed, and communities served
-- 🖼️ **Image Uploads** – Food listings and user profiles support photo uploads via Pillow
+- 🖼️ **Image Uploads & Profile Cropping** – Food and profile photo uploads via Pillow, with crop, zoom, rotation, and positioning controls for profile photos
 - 🌐 **Bangla-First Localization** – Switch between Bangla and English, with Bengali digits, a localized brand name, and translated dynamic content
 - 🎨 **Light, Dark, and System Themes** – Choose an appearance manually or follow the device theme
 - 📶 **Basic Offline Support (PWA)** – Service Worker caches static assets and a localized offline fallback for unstable connections
@@ -260,7 +267,8 @@ Ahaar_Bonton/
 ├── manage.py
 ├── requirements.txt
 ├── .gitignore
-└── README.md
+├── README.md                       # English documentation
+└── README.bn.md                    # Bangla documentation
 ```
 
 <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/aqua.png" width="100%"/>
