@@ -12,8 +12,8 @@ msgstr ""
 #: static/js/main.js:404
 msgid "%(count)s food post available"
 msgid_plural "%(count)s food posts available"
-msgstr[0] "%(count)sটি খাবার পোস্ট পাওয়া যাচ্ছে"
-msgstr[1] "%(count)sটি খাবার পোস্ট পাওয়া যাচ্ছে"
+msgstr[0] "%(count)sটি খাবারের পোস্ট আছে"
+msgstr[1] "%(count)sটি খাবারের পোস্ট আছে"
 
 #: static/js/main.js:460
 msgid "%(count)s hour"
@@ -41,7 +41,7 @@ msgstr "%(size)s MB"
 
 #: static/js/main.js:644
 msgid "%(size)s · selected"
-msgstr "%(size)s · সিলেক্ট করা"
+msgstr "%(size)s · বেছে নেওয়া হয়েছে"
 
 #: static/js/main.js:493
 msgid "Accept delivery tasks and help food reach people safely."
@@ -49,7 +49,7 @@ msgstr "ডেলিভারির কাজ নিন আর খাবার �
 
 #: static/js/main.js:126
 msgid "Choose color theme (current: %(mode)s)"
-msgstr "থিম বেছে নিন (বর্তমান: %(mode)s)"
+msgstr "থিম বেছে নিন (এখন: %(mode)s)"
 
 #: static/js/main.js:55
 msgid "Close navigation"
@@ -60,33 +60,34 @@ msgid ""
 "Could not access your location. Allow location permission or enter the "
 "address manually."
 msgstr ""
-"আপনার লোকেশন পাওয়া যায়নি। লোকেশন পারমিশন দিন বা ঠিকানা নিজে লিখুন।"
+"আপনার অবস্থান পাওয়া গেল না। লোকেশন ব্যবহারের অনুমতি দিন, নাহলে ঠিকানা নিজে "
+"লিখুন।"
 
 #: static/js/main.js:567
 msgid "Could not preview this image. Choose a valid image file."
-msgstr "ছবিটা প্রিভিউ করা যায়নি। সঠিক ফরম্যাটের ছবি বেছে নিন।"
+msgstr "ছবিটার প্রিভিউ দেখানো গেল না। সঠিক ফরম্যাটের ছবি বেছে নিন।"
 
 #: static/js/main.js:29
 msgid "Dark"
-msgstr "ডার্ক"
+msgstr "গাঢ়"
 
 #: static/js/main.js:453
 msgid "Expired"
-msgstr "এক্সপায়ার্ড"
+msgstr "মেয়াদোত্তীর্ণ"
 
 #: static/js/main.js:465
 msgid "Expires in %(count)s minute"
 msgid_plural "Expires in %(count)s minutes"
-msgstr[0] "%(count)s মিনিট পরে সময় শেষ হবে"
-msgstr[1] "%(count)s মিনিট পরে সময় শেষ হবে"
+msgstr[0] "%(count)s মিনিটে মেয়াদ শেষ"
+msgstr[1] "%(count)s মিনিটে মেয়াদ শেষ"
 
 #: static/js/main.js:462
 msgid "Expires in %(time)s"
-msgstr "%(time)s পরে সময় শেষ হবে"
+msgstr "%(time)s পরে মেয়াদ শেষ"
 
 #: static/js/main.js:492
 msgid "Find food donations and request support for your community."
-msgstr "আপনার কমিউনিটির জন্য খাবার ডোনেশন খুঁজুন আর সহায়তা রিকোয়েস্ট করুন।"
+msgstr "আপনার কমিউনিটির জন্য খাবার খুঁজুন আর সহায়তার অনুরোধ করুন।"
 
 #: static/js/main.js:480
 msgid "Hide password"
@@ -94,28 +95,32 @@ msgstr "পাসওয়ার্ড লুকান"
 
 #: static/js/main.js:28
 msgid "Light"
-msgstr "লাইট"
+msgstr "হালকা"
 
 #: static/js/main.js:1014
 msgid "Locating…"
-msgstr "লোকেশন খোঁজা হচ্ছে…"
+msgstr "আপনার অবস্থান খোঁজা হচ্ছে…"
 
 #: static/js/main.js:1026
 msgid ""
 "Location captured: %(latitude)s, %(longitude)s. Add a nearby landmark for "
 "volunteers."
 msgstr ""
-"লোকেশন পাওয়া গেছে: %(latitude)s, %(longitude)s। ভলান্টিয়ারদের জন্য কাছের"
-" ল্যান্ডমার্ক যোগ করুন।"
+"অবস্থান পাওয়া গেছে: %(latitude)s, %(longitude)s। ভলান্টিয়ারদের সুবিধায় "
+"কাছের চেনা জায়গার নাম লিখুন।"
 
 #: static/js/main.js:1011
 msgid ""
 "Location is not supported by this browser. Enter your address manually."
-msgstr "এই ব্রাউজারে লোকেশন জানানো যাচ্ছে না। ঠিকানা নিজে লিখুন।"
+msgstr "এই ব্রাউজার অবস্থান জানাতে পারে না। ঠিকানা নিজে লিখুন।"
 
 #: static/js/main.js:1007
-msgid "Location requires HTTPS or localhost. Open the site securely or enter the address manually."
-msgstr "লোকেশন ব্যবহার করতে HTTPS বা লোকালহোস্টে সাইট খুলুন, নাহলে ঠিকানা নিজে লিখুন।"
+msgid ""
+"Location requires HTTPS or localhost. Open the site securely or enter the "
+"address manually."
+msgstr ""
+"অবস্থান ব্যবহার করতে HTTPS বা localhost দিয়ে সাইট খুলুন, নাহলে ঠিকানা নিজে "
+"লিখুন।"
 
 #: static/js/main.js:39 static/js/main.js:55
 msgid "Open navigation"
@@ -123,7 +128,7 @@ msgstr "মেনু খুলুন"
 
 #: static/js/main.js:227
 msgid "Please check the highlighted fields."
-msgstr "চিহ্নিত ফিল্ডগুলো চেক করুন।"
+msgstr "লাল দাগ দেওয়া ঘরগুলো একবার দেখে নিন।"
 
 #: static/js/main.js:353
 msgid "Please wait…"
@@ -131,11 +136,12 @@ msgstr "একটু অপেক্ষা করুন…"
 
 #: static/js/main.js:1015
 msgid "Requesting your location…"
-msgstr "আপনার লোকেশন খোঁজা হচ্ছে…"
+msgstr "আপনার অবস্থান খোঁজা হচ্ছে…"
 
 #: static/js/main.js:491
 msgid "Share surplus food from your home, business, or community event."
-msgstr "বাড়ি, ব্যবসা বা কমিউনিটির অনুষ্ঠানের বাড়তি খাবার ভাগ করুন।"
+msgstr ""
+"বাড়ি, ব্যবসা বা কমিউনিটির অনুষ্ঠান—যেখান থেকেই হোক, বাড়তি খাবার ভাগ করুন।"
 
 #: static/js/main.js:480
 msgid "Show password"
@@ -147,11 +153,11 @@ msgstr "সিস্টেম"
 
 #: static/js/main.js:170
 msgid "This field"
-msgstr "এই ফিল্ড"
+msgstr "এই ঘর"
 
 #: static/js/main.js:1031 static/js/main.js:1035
 msgid "Use my location"
-msgstr "আমার লোকেশন ব্যবহার করুন"
+msgstr "আমার অবস্থান ব্যবহার করুন"
 
 #: static/js/main.js:778
 msgid "Choose a valid JPG, PNG, or WebP image."
@@ -159,32 +165,32 @@ msgstr "সঠিক JPG, PNG বা WebP ছবি বেছে নিন।"
 
 #: static/js/main.js:941
 msgid "Could not crop this photo. Please try again."
-msgstr "ছবিটি ক্রপ করা যায়নি। আবার চেষ্টা করুন।"
+msgstr "ছবিটা ক্রপ করা গেল না। আবার চেষ্টা করুন।"
 
 #: static/js/main.js:815
 msgid "Could not prepare this image. Please choose another file."
-msgstr "ছবিটি প্রস্তুত করা যায়নি। অন্য একটি ছবি বেছে নিন।"
+msgstr "ছবিটা ঠিকভাবে তৈরি করা গেল না। অন্য ছবি বেছে নিন।"
 
 #: static/js/main.js:971
 msgid "Cropped · %(size)s"
-msgstr "ক্রপ করা · %(size)s"
+msgstr "কাটা হয়েছে · %(size)s"
 
 #: static/js/main.js:932
 msgid "Preparing photo…"
-msgstr "ছবিটি প্রস্তুত হচ্ছে…"
+msgstr "ছবিটা তৈরি হচ্ছে…"
 
 #: static/js/main.js:782
 msgid "Profile photo must be 10 MB or smaller."
-msgstr "প্রোফাইল ছবির আকার ১০ MB-এর মধ্যে হতে হবে।"
+msgstr "প্রোফাইল ছবির আকার ১০ MB-এর বেশি হতে পারবে না।"
 
 #: static/js/main.js:790
 msgid "Ready to crop"
-msgstr "ক্রপ করার জন্য প্রস্তুত"
+msgstr "কাটার জন্য তৈরি"
 
 #: static/js/main.js:801
 msgid "This image is too large. Choose an image smaller than 40 megapixels."
-msgstr "ছবিটি অনেক বড়। ৪০ মেগাপিক্সেলের ছোট ছবি বেছে নিন।"
+msgstr "ছবিটা খুব বড়। ৪০ মেগাপিক্সেলের চেয়ে ছোট ছবি বেছে নিন।"
 
 #: static/js/main.js:963
 msgid "Your browser cannot edit this photo. The original image will be used."
-msgstr "আপনার ব্রাউজারে ছবিটি এডিট করা যাচ্ছে না। আসল ছবিটিই ব্যবহার হবে।"
+msgstr "আপনার ব্রাউজারে ছবিটা বদলানো যাচ্ছে না। মূল ছবিটাই ব্যবহার হবে।"
