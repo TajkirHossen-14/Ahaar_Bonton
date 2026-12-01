@@ -1,0 +1,196 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: AhaarBonton\n"
+"Report-Msgid-Bugs-To: EMAIL\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: static/js/main.js:404
+msgid "%(count)s food post available"
+msgid_plural "%(count)s food posts available"
+msgstr[0] "%(count)sটি খাবারের পোস্ট আছে"
+msgstr[1] "%(count)sটি খাবারের পোস্ট আছে"
+
+#: static/js/main.js:460
+msgid "%(count)s hour"
+msgid_plural "%(count)s hours"
+msgstr[0] "%(count)s ঘণ্টা"
+msgstr[1] "%(count)s ঘণ্টা"
+
+#: static/js/main.js:461
+msgid "%(count)s minute"
+msgid_plural "%(count)s minutes"
+msgstr[0] "%(count)s মিনিট"
+msgstr[1] "%(count)s মিনিট"
+
+#: static/js/main.js:232
+msgid "%(field)s: %(error)s"
+msgstr "%(field)s: %(error)s"
+
+#: static/js/main.js:583
+msgid "%(size)s KB"
+msgstr "%(size)s KB"
+
+#: static/js/main.js:583
+msgid "%(size)s MB"
+msgstr "%(size)s MB"
+
+#: static/js/main.js:644
+msgid "%(size)s · selected"
+msgstr "%(size)s · বেছে নেওয়া হয়েছে"
+
+#: static/js/main.js:493
+msgid "Accept delivery tasks and help food reach people safely."
+msgstr "ডেলিভারির কাজ নিন আর খাবার নিরাপদে মানুষের কাছে পৌঁছাতে সাহায্য করুন।"
+
+#: static/js/main.js:126
+msgid "Choose color theme (current: %(mode)s)"
+msgstr "থিম বেছে নিন (এখন: %(mode)s)"
+
+#: static/js/main.js:55
+msgid "Close navigation"
+msgstr "মেনু বন্ধ করুন"
+
+#: static/js/main.js:1036
+msgid ""
+"Could not access your location. Allow location permission or enter the "
+"address manually."
+msgstr ""
+"আপনার অবস্থান পাওয়া গেল না। লোকেশন ব্যবহারের অনুমতি দিন, নাহলে ঠিকানা নিজে "
+"লিখুন।"
+
+#: static/js/main.js:567
+msgid "Could not preview this image. Choose a valid image file."
+msgstr "ছবিটার প্রিভিউ দেখানো গেল না। সঠিক ফরম্যাটের ছবি বেছে নিন।"
+
+#: static/js/main.js:29
+msgid "Dark"
+msgstr "গাঢ়"
+
+#: static/js/main.js:453
+msgid "Expired"
+msgstr "মেয়াদোত্তীর্ণ"
+
+#: static/js/main.js:465
+msgid "Expires in %(count)s minute"
+msgid_plural "Expires in %(count)s minutes"
+msgstr[0] "%(count)s মিনিটে মেয়াদ শেষ"
+msgstr[1] "%(count)s মিনিটে মেয়াদ শেষ"
+
+#: static/js/main.js:462
+msgid "Expires in %(time)s"
+msgstr "%(time)s পরে মেয়াদ শেষ"
+
+#: static/js/main.js:492
+msgid "Find food donations and request support for your community."
+msgstr "আপনার কমিউনিটির জন্য খাবার খুঁজুন আর সহায়তার অনুরোধ করুন।"
+
+#: static/js/main.js:480
+msgid "Hide password"
+msgstr "পাসওয়ার্ড লুকান"
+
+#: static/js/main.js:28
+msgid "Light"
+msgstr "হালকা"
+
+#: static/js/main.js:1014
+msgid "Locating…"
+msgstr "আপনার অবস্থান খোঁজা হচ্ছে…"
+
+#: static/js/main.js:1026
+msgid ""
+"Location captured: %(latitude)s, %(longitude)s. Add a nearby landmark for "
+"volunteers."
+msgstr ""
+"অবস্থান পাওয়া গেছে: %(latitude)s, %(longitude)s। ভলান্টিয়ারদের সুবিধায় "
+"কাছের চেনা জায়গার নাম লিখুন।"
+
+#: static/js/main.js:1011
+msgid ""
+"Location is not supported by this browser. Enter your address manually."
+msgstr "এই ব্রাউজার অবস্থান জানাতে পারে না। ঠিকানা নিজে লিখুন।"
+
+#: static/js/main.js:1007
+msgid ""
+"Location requires HTTPS or localhost. Open the site securely or enter the "
+"address manually."
+msgstr ""
+"অবস্থান ব্যবহার করতে HTTPS বা localhost দিয়ে সাইট খুলুন, নাহলে ঠিকানা নিজে "
+"লিখুন।"
+
+#: static/js/main.js:39 static/js/main.js:55
+msgid "Open navigation"
+msgstr "মেনু খুলুন"
+
+#: static/js/main.js:227
+msgid "Please check the highlighted fields."
+msgstr "লাল দাগ দেওয়া ঘরগুলো একবার দেখে নিন।"
+
+#: static/js/main.js:353
+msgid "Please wait…"
+msgstr "একটু অপেক্ষা করুন…"
+
+#: static/js/main.js:1015
+msgid "Requesting your location…"
+msgstr "আপনার অবস্থান খোঁজা হচ্ছে…"
+
+#: static/js/main.js:491
+msgid "Share surplus food from your home, business, or community event."
+msgstr ""
+"বাড়ি, ব্যবসা বা কমিউনিটির অনুষ্ঠান—যেখান থেকেই হোক, বাড়তি খাবার ভাগ করুন।"
+
+#: static/js/main.js:480
+msgid "Show password"
+msgstr "পাসওয়ার্ড দেখান"
+
+#: static/js/main.js:30
+msgid "System"
+msgstr "সিস্টেম"
+
+#: static/js/main.js:170
+msgid "This field"
+msgstr "এই ঘর"
+
+#: static/js/main.js:1031 static/js/main.js:1035
+msgid "Use my location"
+msgstr "আমার অবস্থান ব্যবহার করুন"
+
+#: static/js/main.js:778
+msgid "Choose a valid JPG, PNG, or WebP image."
+msgstr "সঠিক JPG, PNG বা WebP ছবি বেছে নিন।"
+
+#: static/js/main.js:941
+msgid "Could not crop this photo. Please try again."
+msgstr "ছবিটা ক্রপ করা গেল না। আবার চেষ্টা করুন।"
+
+#: static/js/main.js:815
+msgid "Could not prepare this image. Please choose another file."
+msgstr "ছবিটা ঠিকভাবে তৈরি করা গেল না। অন্য ছবি বেছে নিন।"
+
+#: static/js/main.js:971
+msgid "Cropped · %(size)s"
+msgstr "কাটা হয়েছে · %(size)s"
+
+#: static/js/main.js:932
+msgid "Preparing photo…"
+msgstr "ছবিটা তৈরি হচ্ছে…"
+
+#: static/js/main.js:782
+msgid "Profile photo must be 10 MB or smaller."
+msgstr "প্রোফাইল ছবির আকার ১০ MB-এর বেশি হতে পারবে না।"
+
+#: static/js/main.js:790
+msgid "Ready to crop"
+msgstr "কাটার জন্য তৈরি"
+
+#: static/js/main.js:801
+msgid "This image is too large. Choose an image smaller than 40 megapixels."
+msgstr "ছবিটা খুব বড়। ৪০ মেগাপিক্সেলের চেয়ে ছোট ছবি বেছে নিন।"
+
+#: static/js/main.js:963
+msgid "Your browser cannot edit this photo. The original image will be used."
+msgstr "আপনার ব্রাউজারে ছবিটা বদলানো যাচ্ছে না। মূল ছবিটাই ব্যবহার হবে।"
