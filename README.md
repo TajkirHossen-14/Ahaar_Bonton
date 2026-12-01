@@ -18,9 +18,9 @@
 </p>
 
 <p align="center">
-  <strong>Language / ভাষা:</strong>
-  <a href="README.bn.md"><b>বাংলা</b></a> |
-  <a href="README.md"><b>English</b></a>
+  <strong>Language :</strong>
+  <a href="README.md"><b>English</b></a> |
+  <a href="README.bn.md"><b>বাংলা</b></a>
 </p>
 
 </div>
@@ -159,116 +159,121 @@ AhaarBonton follows a **multi-app Django architecture** — functionality is spl
 ```
 Ahaar_Bonton/
 │
-├── ahaarbonton/                 # Django project package (config)
-│   ├── __init__.py
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   ├── middleware.py
-│   └── wsgi.py
+├── Backend/
+│   ├── ahaarbonton/                 # Django project package (config)
+│   │   ├── __init__.py
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   ├── asgi.py
+│   │   ├── middleware.py
+│   │   └── wsgi.py
+│   │
+│   ├── core/                        # Shared models, views & core logic
+│   │   ├── admin.py
+│   │   ├── backends.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── urls.py
+│   │   ├── views.py
+│   │   ├── tests.py
+│   │   ├── migrations/
+│   │   ├── services/
+│   │   │   ├── matching.py
+│   │   │   └── notification.py
+│   │   └── management/
+│   │       └── commands/
+│   │           └── expire_food.py
+│   │
+│   ├── users/                       # Authentication & account app
+│   │   ├── backends.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   └── services/
+│   │
+│   ├── food/                        # Food listings & donation app
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   └── services/
+│   │       └── matching.py
+│   │
+│   ├── delivery/                    # Delivery & logistics app
+│   │   ├── models.py
+│   │   └── services/
+│   │       └── notification.py
+│   │
+│   ├── locale/                      # Bangla gettext catalogs
+│   │   └── bn/LC_MESSAGES/
+│   │       ├── django.mo
+│   │       ├── django.po
+│   │       ├── djangojs.mo
+│   │       └── djangojs.po
+│   │
+│   ├── media/                       # User-uploaded files (food images, profile pics)
+│   ├── db.sqlite3
+│   ├── manage.py
+│   └── requirements.txt
 │
-├── core/                         # Shared models, views & core logic
-│   ├── admin.py
-│   ├── backends.py
-│   ├── forms.py
-│   ├── models.py
-│   ├── urls.py
-│   ├── views.py
-│   ├── tests.py
-│   ├── migrations/
-│   ├── services/
-│   │   ├── matching.py
-│   │   └── notification.py
-│   └── management/
-│       └── commands/
-│           └── expire_food.py
+├── Frontend/
+│   ├── templates/
+│   │   ├── base.html
+│   │   ├── home.html
+│   │   ├── transparency.html
+│   │   ├── leaderboard.html
+│   │   ├── food_map.html
+│   │   ├── heatmap.html
+│   │   ├── offline.html
+│   │   ├── privacy.html
+│   │   ├── terms.html
+│   │   ├── 403.html
+│   │   ├── 404.html
+│   │   ├── auth/
+│   │   │   ├── login.html
+│   │   │   ├── register.html
+│   │   │   ├── profile.html
+│   │   │   ├── password_reset.html
+│   │   │   ├── password_reset_done.html
+│   │   │   ├── password_reset_confirm.html
+│   │   │   ├── password_reset_complete.html
+│   │   │   ├── password_reset_email.html
+│   │   │   └── password_reset_subject.txt
+│   │   ├── donor/
+│   │   │   ├── dashboard.html
+│   │   │   ├── add_food.html
+│   │   │   ├── edit_food.html
+│   │   │   └── requests.html
+│   │   ├── ngo/
+│   │   │   ├── dashboard.html
+│   │   │   ├── my_requests.html
+│   │   │   └── request_confirm.html
+│   │   ├── volunteer/
+│   │   │   └── dashboard.html
+│   │   ├── admin_panel/
+│   │   │   └── dashboard.html
+│   │   ├── profiles/
+│   │   │   └── user_profile.html
+│   │   ├── reports/
+│   │   │   ├── report_post.html
+│   │   │   └── report_user.html
+│   │   └── partials/
+│   │       ├── language_switcher.html
+│   │       └── rating_form.html
+│   │
+│   └── static/
+│       ├── manifest.json
+│       ├── manifest.en.json
+│       ├── css/
+│       │   └── style.css
+│       ├── js/
+│       │   ├── main.js
+│       │   └── service-worker.js
+│       ├── img/
+│       └── favicon/
 │
-├── users/                        # Authentication & account app
-│   ├── backends.py
-│   ├── forms.py
-│   ├── models.py
-│   └── services/
-│
-├── food/                          # Food listings & donation app
-│   ├── forms.py
-│   ├── models.py
-│   └── services/
-│       └── matching.py
-│
-├── delivery/                      # Delivery & logistics app
-│   ├── models.py
-│   └── services/
-│       └── notification.py
-│
-├── templates/
-│   ├── base.html
-│   ├── home.html
-│   ├── transparency.html
-│   ├── leaderboard.html
-│   ├── food_map.html
-│   ├── heatmap.html
-│   ├── offline.html
-│   ├── 403.html
-│   ├── 404.html
-│   ├── auth/
-│   │   ├── login.html
-│   │   ├── register.html
-│   │   ├── profile.html
-│   │   ├── password_reset.html
-│   │   ├── password_reset_done.html
-│   │   ├── password_reset_confirm.html
-│   │   ├── password_reset_complete.html
-│   │   ├── password_reset_email.html
-│   │   └── password_reset_subject.txt
-│   ├── donor/
-│   │   ├── dashboard.html
-│   │   ├── add_food.html
-│   │   ├── edit_food.html
-│   │   └── requests.html
-│   ├── ngo/
-│   │   ├── dashboard.html
-│   │   ├── my_requests.html
-│   │   └── request_confirm.html
-│   ├── volunteer/
-│   │   └── dashboard.html
-│   ├── admin_panel/
-│   │   └── dashboard.html
-│   ├── profiles/
-│   │   └── user_profile.html
-│   ├── reports/
-│   │   ├── report_post.html
-│   │   └── report_user.html
-│   └── partials/
-│       ├── language_switcher.html
-│       └── rating_form.html
-│
-├── static/
-│   ├── manifest.json
-│   ├── manifest.en.json
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   ├── main.js
-│   │   └── service-worker.js
-│   ├── img/
-│   └── favicon/
-│
-├── locale/                   # Bangla gettext catalogs
-│   └── bn/LC_MESSAGES/
-│       ├── django.mo
-│       ├── django.po
-│       ├── djangojs.mo
-│       └── djangojs.po
-│
-├── media/                    # User-uploaded files (food images, profile pics)
-├── Assets/                   # README banners & screenshots
-│
-├── db.sqlite3
-├── manage.py
-├── requirements.txt
+├── Assets/                          # README banners & screenshots
 ├── .gitignore
-├── README.md                       # English documentation
-└── README.bn.md                    # Bangla documentation
+├── LICENSE
+├── README.md                        # English documentation
+└── README.bn.md                     # Bangla documentation
 ```
 
 <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/aqua.png" width="100%"/>
@@ -318,6 +323,7 @@ source venv/bin/activate
 
 **3. Install dependencies**
 ```bash
+cd Backend
 pip install -r requirements.txt
 ```
 
