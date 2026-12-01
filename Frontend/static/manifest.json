@@ -1,0 +1,24 @@
+{
+  "name": "আহার বণ্টন",
+  "short_name": "আহার বণ্টন",
+  "description": "ডোনার, এনজিও ও ভলান্টিয়ারদের মাধ্যমে বাড়তি খাবার কমিউনিটির মানুষের কাছে পৌঁছে দেওয়ার প্ল্যাটফর্ম।",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f3",
+  "theme_color": "#176b45",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/static/favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/favicon/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
