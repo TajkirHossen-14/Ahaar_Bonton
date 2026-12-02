@@ -18,7 +18,6 @@
 </p>
 
 <p align="center">
-  <strong>Language :</strong>
   <a href="README.md"><b>English</b></a> |
   <a href="README.bn.md"><b>বাংলা</b></a>
 </p>
