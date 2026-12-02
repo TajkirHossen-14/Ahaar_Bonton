@@ -1,12 +1,6 @@
 <div align="center">
 
 <p align="center">
-  <strong>ভাষা / Language:</strong>
-  <a href="README.bn.md"><b>বাংলা</b></a> |
-  <a href="README.md"><b>English</b></a>
-</p>
-
-<p align="center">
   <img src="Assets/Banner/AhaarBonton Banner 3.png" alt="AhaarBonton Banner" width="100%">
 </p>
 
@@ -19,6 +13,11 @@
   <img src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white">
   &nbsp;
   <img src="https://img.shields.io/badge/Django-6.0-092E20?logo=django&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="README.bn.md"><b>বাংলা</b></a> |
+  <a href="README.md"><b>English</b></a>
 </p>
 
 </div>
@@ -148,116 +147,121 @@
 ```text
 Ahaar_Bonton/
 │
-├── ahaarbonton/                 # Django প্রকল্প প্যাকেজ (কনফিগারেশন)
-│   ├── __init__.py
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   ├── middleware.py
-│   └── wsgi.py
+├── Backend/
+│   ├── ahaarbonton/                 # Django প্রকল্প প্যাকেজ (কনফিগারেশন)
+│   │   ├── __init__.py
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   ├── asgi.py
+│   │   ├── middleware.py
+│   │   └── wsgi.py
+│   │
+│   ├── core/                        # শেয়ার্ড মডেল, ভিউ ও মূল লজিক
+│   │   ├── admin.py
+│   │   ├── backends.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── urls.py
+│   │   ├── views.py
+│   │   ├── tests.py
+│   │   ├── migrations/
+│   │   ├── services/
+│   │   │   ├── matching.py
+│   │   │   └── notification.py
+│   │   └── management/
+│   │       └── commands/
+│   │           └── expire_food.py
+│   │
+│   ├── users/                       # অথেন্টিকেশন ও অ্যাকাউন্ট অ্যাপ
+│   │   ├── backends.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   └── services/
+│   │
+│   ├── food/                        # ফুড লিস্টিং ও ডোনেশন অ্যাপ
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   └── services/
+│   │       └── matching.py
+│   │
+│   ├── delivery/                    # ডেলিভারি ও লজিস্টিকস অ্যাপ
+│   │   ├── models.py
+│   │   └── services/
+│   │       └── notification.py
+│   │
+│   ├── locale/                      # বাংলা gettext ক্যাটালগ
+│   │   └── bn/LC_MESSAGES/
+│   │       ├── django.mo
+│   │       ├── django.po
+│   │       ├── djangojs.mo
+│   │       └── djangojs.po
+│   │
+│   ├── media/                       # ইউজার-আপলোডেড ফাইল
+│   ├── db.sqlite3
+│   ├── manage.py
+│   └── requirements.txt
 │
-├── core/                         # শেয়ার্ড মডেল, ভিউ ও মূল লজিক
-│   ├── admin.py
-│   ├── backends.py
-│   ├── forms.py
-│   ├── models.py
-│   ├── urls.py
-│   ├── views.py
-│   ├── tests.py
-│   ├── migrations/
-│   ├── services/
-│   │   ├── matching.py
-│   │   └── notification.py
-│   └── management/
-│       └── commands/
-│           └── expire_food.py
+├── Frontend/
+│   ├── templates/
+│   │   ├── base.html
+│   │   ├── home.html
+│   │   ├── transparency.html
+│   │   ├── leaderboard.html
+│   │   ├── food_map.html
+│   │   ├── heatmap.html
+│   │   ├── offline.html
+│   │   ├── privacy.html
+│   │   ├── terms.html
+│   │   ├── 403.html
+│   │   ├── 404.html
+│   │   ├── auth/
+│   │   │   ├── login.html
+│   │   │   ├── register.html
+│   │   │   ├── profile.html
+│   │   │   ├── password_reset.html
+│   │   │   ├── password_reset_done.html
+│   │   │   ├── password_reset_confirm.html
+│   │   │   ├── password_reset_complete.html
+│   │   │   ├── password_reset_email.html
+│   │   │   └── password_reset_subject.txt
+│   │   ├── donor/
+│   │   │   ├── dashboard.html
+│   │   │   ├── add_food.html
+│   │   │   ├── edit_food.html
+│   │   │   └── requests.html
+│   │   ├── ngo/
+│   │   │   ├── dashboard.html
+│   │   │   ├── my_requests.html
+│   │   │   └── request_confirm.html
+│   │   ├── volunteer/
+│   │   │   └── dashboard.html
+│   │   ├── admin_panel/
+│   │   │   └── dashboard.html
+│   │   ├── profiles/
+│   │   │   └── user_profile.html
+│   │   ├── reports/
+│   │   │   ├── report_post.html
+│   │   │   └── report_user.html
+│   │   └── partials/
+│   │       ├── language_switcher.html
+│   │       └── rating_form.html
+│   │
+│   └── static/
+│       ├── manifest.json
+│       ├── manifest.en.json
+│       ├── css/
+│       │   └── style.css
+│       ├── js/
+│       │   ├── main.js
+│       │   └── service-worker.js
+│       ├── img/
+│       └── favicon/
 │
-├── users/                        # অথেন্টিকেশন ও অ্যাকাউন্ট অ্যাপ
-│   ├── backends.py
-│   ├── forms.py
-│   ├── models.py
-│   └── services/
-│
-├── food/                          # ফুড লিস্টিং ও ডোনেশন অ্যাপ
-│   ├── forms.py
-│   ├── models.py
-│   └── services/
-│       └── matching.py
-│
-├── delivery/                      # ডেলিভারি ও লজিস্টিকস অ্যাপ
-│   ├── models.py
-│   └── services/
-│       └── notification.py
-│
-├── templates/
-│   ├── base.html
-│   ├── home.html
-│   ├── transparency.html
-│   ├── leaderboard.html
-│   ├── food_map.html
-│   ├── heatmap.html
-│   ├── offline.html
-│   ├── 403.html
-│   ├── 404.html
-│   ├── auth/
-│   │   ├── login.html
-│   │   ├── register.html
-│   │   ├── profile.html
-│   │   ├── password_reset.html
-│   │   ├── password_reset_done.html
-│   │   ├── password_reset_confirm.html
-│   │   ├── password_reset_complete.html
-│   │   ├── password_reset_email.html
-│   │   └── password_reset_subject.txt
-│   ├── donor/
-│   │   ├── dashboard.html
-│   │   ├── add_food.html
-│   │   ├── edit_food.html
-│   │   └── requests.html
-│   ├── ngo/
-│   │   ├── dashboard.html
-│   │   ├── my_requests.html
-│   │   └── request_confirm.html
-│   ├── volunteer/
-│   │   └── dashboard.html
-│   ├── admin_panel/
-│   │   └── dashboard.html
-│   ├── profiles/
-│   │   └── user_profile.html
-│   ├── reports/
-│   │   ├── report_post.html
-│   │   └── report_user.html
-│   └── partials/
-│       ├── language_switcher.html
-│       └── rating_form.html
-│
-├── static/
-│   ├── manifest.json
-│   ├── manifest.en.json
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   ├── main.js
-│   │   └── service-worker.js
-│   ├── img/
-│   └── favicon/
-│
-├── locale/                   # বাংলা gettext ক্যাটালগ
-│   └── bn/LC_MESSAGES/
-│       ├── django.mo
-│       ├── django.po
-│       ├── djangojs.mo
-│       └── djangojs.po
-│
-├── media/                    # ইউজার-আপলোডেড ফাইল
-├── Assets/                   # README ব্যানার ও স্ক্রিনশট
-│
-├── db.sqlite3
-├── manage.py
-├── requirements.txt
+├── Assets/                          # README ব্যানার ও স্ক্রিনশট
 ├── .gitignore
-├── README.md                 # ইংরেজি ডকুমেন্টেশন
-└── README.bn.md              # বাংলা ডকুমেন্টেশন
+├── LICENSE
+├── README.md                        # ইংরেজি ডকুমেন্টেশন
+└── README.bn.md                     # বাংলা ডকুমেন্টেশন
 ```
 
 <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/aqua.png" width="100%"/>
@@ -310,6 +314,7 @@ source venv/bin/activate
 **৩. Dependency install করুন**
 
 ```bash
+cd Backend
 pip install -r requirements.txt
 ```
 
