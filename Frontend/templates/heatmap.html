@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block page_title %}{% trans "Community heatmap" %} - {{ brand_name }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous">
+{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">{% trans "Community impact" %}</span>
+            <h1>{% trans "See where sharing happens." %}</h1>
+            <p>{% trans "A privacy-conscious view of food donation activity across the communities AhaarBonton serves." %}</p>
+        </div>
+        <div class="form-actions mt-2">
+            <a href="{% url 'transparency' %}" class="btn btn-secondary">
+                <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>{% trans "Impact dashboard" %}
+            </a>
+            <a href="{% url 'food_map' %}" class="btn btn-primary">
+                <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>{% trans "Find available food" %}
+            </a>
+        </div>
+    </header>
+
+    <div class="stats-grid" aria-label="{% trans "Food donation status" %}">
+        <article class="stat-card">
+            <div class="stat-card-top"><h2>{% trans "Mapped posts" %}</h2><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span></div>
+            <p>{{ stats.total }}</p>
+            <div class="stat-card-note">{% trans "Donations represented in community data" %}</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-card-top"><h2>{% trans "Available now" %}</h2><span class="stat-icon teal"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span></div>
+            <p>{{ stats.available }}</p>
+            <div class="stat-card-note">{% trans "Ready for NGOs to request" %}</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-card-top"><h2>{% trans "In delivery" %}</h2><span class="stat-icon amber"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span></div>
+            <p>{{ stats.claimed }}</p>
+            <div class="stat-card-note">{% trans "Claimed and moving through handover" %}</div>
+        </article>
+        <article class="stat-card">
+            <div class="stat-card-top"><h2>{% trans "Delivered" %}</h2><span class="stat-icon teal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></div>
+            <p>{{ stats.delivered }}</p>
+            <div class="stat-card-note">{% trans "Completed community food journeys" %}</div>
+        </article>
+    </div>
+
+    <div class="heatmap-layout">
+        <article class="card heatmap-map-card">
+            <div id="heatmap" role="region" aria-label="{% trans "Heatmap of food donation activity" %}"></div>
+            <div class="map-message" id="heatmapMessage"{% if heat_data %} hidden{% endif %}>
+                <div class="map-empty-card">
+                    <div class="map-empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-map"/></svg></div>
+                    <h2 id="heatmapMessageTitle">{% trans "No location data yet" %}</h2>
+                    <p id="heatmapMessageText">{% trans "Donations with map coordinates will appear here as the community grows." %}</p>
+                    <a id="heatmapMessageAction" href="{% url 'food_map' %}" class="btn btn-ghost">{% trans "Explore the food map" %}</a>
+                </div>
+            </div>
+        </article>
+
+        <aside class="heatmap-aside" aria-label="{% trans "Heatmap information" %}">
+            <article class="card">
+                <h2>{% trans "How to read the heatmap" %}</h2>
+                <p class="section-description">{% trans "Warmer areas show more donation activity. Completed deliveries carry the strongest signal." %}</p>
+                <div class="legend-gradient" aria-hidden="true"></div>
+                <div class="legend-scale"><span>{% trans "Low" %}</span><span>{% trans "Medium" %}</span><span>{% trans "High" %}</span></div>
+            </article>
+
+            <article class="card">
+                <h2>{% trans "Status snapshot" %}</h2>
+                <div class="mt-2">
+                    <div class="profile-stat"><span>{% trans "Available" %}</span><strong>{{ stats.available }}</strong></div>
+                    <div class="profile-stat"><span>{% trans "Claimed" %}</span><strong>{{ stats.claimed }}</strong></div>
+                    <div class="profile-stat"><span>{% trans "Delivered" %}</span><strong>{{ stats.delivered }}</strong></div>
+                    <div class="profile-stat"><span>{% trans "Expired" %}</span><strong>{{ stats.expired }}</strong></div>
+                </div>
+            </article>
+        </aside>
+    </div>
+
+    <div class="heatmap-privacy" role="note">
+        <span class="heatmap-privacy-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <div>
+            <h2>{% trans "Privacy first" %}</h2>
+            <p>{% trans "Coordinates are rounded before publication. This view shows community patterns, not exact pickup addresses." %}</p>
+        </div>
+    </div>
+
+    <noscript><p class="alert alert-warning mt-3">{% trans "Enable JavaScript to view the interactive heatmap. The status summary remains available above." %}</p></noscript>
+</section>
+
+{{ heat_data|json_script:"heatmap-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+    const dataNode = document.getElementById('heatmap-data');
+    const mapElement = document.getElementById('heatmap');
+    const message = document.getElementById('heatmapMessage');
+    if (!dataNode || !mapElement || !message) return;
+
+    function showMessage(title, text, showAction) {
+        const titleNode = document.getElementById('heatmapMessageTitle');
+        const textNode = document.getElementById('heatmapMessageText');
+        const actionNode = document.getElementById('heatmapMessageAction');
+        if (titleNode) titleNode.textContent = title;
+        if (textNode) textNode.textContent = text;
+        if (actionNode) actionNode.hidden = showAction === false;
+        message.hidden = false;
+    }
+
+    let heatData = [];
+    try {
+        heatData = JSON.parse(dataNode.textContent);
+    } catch (error) {
+        showMessage(gettext('Heatmap data is unavailable.'), gettext('Refresh the page to try again. The status summary is still available.'), false);
+        return;
+    }
+
+    if (typeof L === 'undefined' || typeof L.heatLayer !== 'function') {
+        showMessage(gettext('The heatmap could not be loaded.'), gettext('Check your connection and refresh the page, or explore the status summary.'), false);
+        return;
+    }
+    if (!heatData.length) return;
+
+    const map = L.map('heatmap', { scrollWheelZoom: false }).setView([23.8103, 90.4125], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 18
+    }).addTo(map);
+
+    L.heatLayer(heatData, {
+        radius: 32,
+        blur: 24,
+        maxZoom: 15,
+        max: 1,
+        gradient: {
+            0.2: '#3b82f6',
+            0.4: '#06b6d4',
+            0.6: '#84cc16',
+            0.8: '#facc15',
+            1.0: '#ef4444'
+        }
+    }).addTo(map);
+
+    if (heatData.length === 1) {
+        map.setView([heatData[0][0], heatData[0][1]], 13);
+    } else {
+        map.fitBounds(heatData.map(function (point) { return [point[0], point[1]]; }), {
+            padding: [40, 40], maxZoom: 14
+        });
+    }
+    window.setTimeout(function () { map.invalidateSize(); }, 0);
+})();
+</script>
+{% endblock %}
