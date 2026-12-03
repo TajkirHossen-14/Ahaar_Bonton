@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block page_title %}{% trans "Report food post" %} - {{ brand_name }}{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">{% trans "Community safety" %}</span>
+            <h1>{% trans "Report this food post" %}</h1>
+            <p>{% trans "Share clear, specific details so the moderation team can review this donation." %}</p>
+        </div>
+        <a href="{% url 'ngo_dashboard' %}" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>{% trans "Go back" %}</a>
+    </header>
+
+    <div class="report-layout">
+        <article class="card report-card">
+            <h2>{% trans "What would you like to report?" %}</h2>
+            <p>{% trans "Choose the closest reason and include only information that helps the review." %}</p>
+            <div class="report-target">
+                <span class="report-target-icon">{% if post.image %}<img src="{{ post.image.url }}" alt="" width="44" height="44">{% else %}<svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>{% endif %}</span>
+                <div><strong>{{ post.title }}</strong><small>{% blocktrans with name=post.donor.full_name category=post.get_category_display %}Shared by {{ name }} · {{ category }}{% endblocktrans %}</small></div>
+            </div>
+            <form method="post" novalidate data-enhanced-form>
+                {% csrf_token %}
+                <div class="form-summary hidden" data-form-summary role="alert" tabindex="-1"></div>
+                {% if form.non_field_errors %}<div class="alert alert-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+                <div class="form-group">
+                    <label for="{{ form.reason.id_for_label }}">{% trans "Reason" %}</label>
+                    {{ form.reason }}
+                    {{ form.reason.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="{{ form.description.id_for_label }}">{% trans "Additional details" %} <span class="optional">({% trans "optional" %})</span></label>
+                    {{ form.description }}
+                    <p class="form-hint">{% trans "Describe what you observed, when it happened, and why the content concerns you." %}</p>
+                    {{ form.description.errors }}
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>{% trans "Submit report" %}</button>
+                    <a href="{% url 'ngo_dashboard' %}" class="btn btn-ghost">{% trans "Cancel" %}</a>
+                </div>
+            </form>
+        </article>
+
+        <aside class="card report-safety">
+            <h2>{% trans "Responsible reporting" %}</h2>
+            <p>{% trans "Reports are reviewed by platform administrators. Accurate information helps keep the community safe and fair." %}</p>
+            <ul class="report-safety-list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>{% trans "Focus on the food post and observable details." %}</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>{% trans "Do not include private phone numbers, addresses, or unrelated personal information." %}</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>{% trans "Submitting knowingly inaccurate reports may affect your account standing." %}</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>{% trans "For an immediate emergency, contact local emergency services instead of waiting for a platform review." %}</span></li>
+            </ul>
+        </aside>
+    </div>
+</section>
+{% endblock %}
