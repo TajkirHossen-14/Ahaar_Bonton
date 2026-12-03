@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block page_title %}{% blocktrans with name=profile_user.full_name %}{{ name }} - Community profile{% endblocktrans %}{% endblock %}
+
+{% block content %}
+<section class="container page-section">
+    <article class="public-profile-hero">
+        <span class="avatar avatar-lg">
+            {% if profile_user.profile_pic %}
+                <img src="{% url 'profile_avatar' profile_user.pk %}" alt="" width="96" height="96" decoding="async">
+            {% else %}
+                {{ profile_user.full_name|default:profile_user.email|slice:":1"|upper }}
+            {% endif %}
+        </span>
+        <div class="public-profile-identity">
+            <span class="eyebrow">{% blocktrans with role=profile_user.get_role_display %}{{ role }} profile{% endblocktrans %}</span>
+            <h1>{{ profile_user.full_name }}</h1>
+            <p>{% blocktrans with joined=profile_user.date_joined|date:"F Y" %}Community member since {{ joined }}{% endblocktrans %}</p>
+        </div>
+        <div class="public-profile-actions">
+            {% if trust_profile %}
+                <div class="profile-score-card">
+                    <strong>{{ trust_profile.trust_score }}<span class="muted"> / 100</span></strong>
+                    <span>{% trans "Trust score" %}</span>
+                </div>
+            {% endif %}
+            {% if request.user.is_authenticated and request.user.pk != profile_user.pk %}
+                <a href="{% url 'report_user' profile_user.pk %}" class="btn btn-ghost btn-sm"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flag"/></svg>{% trans "Report user" %}</a>
+            {% endif %}
+        </div>
+    </article>
+
+    <div class="profile-layout">
+        <aside>
+            <article class="card card-pad">
+                <div class="section-header">
+                    <h2>{% trans "Community reputation" %}</h2>
+                    <svg class="icon rating-gold" aria-hidden="true"><use href="#i-star"/></svg>
+                </div>
+                {% if rating_count %}
+                    <div class="rating-overview">
+                        <strong class="rating-big">{{ avg_rating|floatformat:1 }}</strong>
+                        <div class="rating-stars" role="img" aria-label="{% blocktrans with average=avg_rating|floatformat:1 %}{{ average }} out of 5 stars{% endblocktrans %}">
+                            <span aria-hidden="true">★★★★★</span>
+                            <span class="rating-stars-fill" aria-hidden="true" style="width:{{ rating_percentage }}%;">★★★★★</span>
+                        </div>
+                        <p>{{ rating_label }} · {% blocktrans count counter=rating_count %}{{ counter }} verified rating{% plural %}{{ counter }} verified ratings{% endblocktrans %}</p>
+                    </div>
+                    <div class="rating-breakdown">
+                        {% for score, count in score_breakdown.items %}
+                            <div class="bar-row">
+                                <small><span>{{ score }} ★</span><span>{{ count }}</span></small>
+                                <div class="bar-track"><div class="bar-fill bar-fill-amber" style="width:{% widthratio count rating_count 100 %}%;"></div></div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state mt-3">
+                        <div class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-star"/></svg></div>
+                        <h3>{% trans "No ratings yet" %}</h3>
+                        <p>{% trans "Feedback from completed deliveries will build this profile’s reputation." %}</p>
+                    </div>
+                {% endif %}
+            </article>
+
+            <article class="card card-pad mt-3">
+                <h2>{% trans "Profile details" %}</h2>
+                <div class="profile-facts mt-3">
+                    <div><span>{% trans "Role" %}</span><strong>{{ profile_user.get_role_display }}</strong></div>
+                    <div><span>{% trans "Joined" %}</span><strong>{{ profile_user.date_joined|date:"M Y" }}</strong></div>
+                    {% if activity_label %}<div><span>{{ activity_label }}</span><strong>{{ activity_count }}</strong></div>{% endif %}
+                    {% if trust_profile %}<div><span>{% trans "Trust score" %}</span><strong>{{ trust_profile.trust_score }} / 100</strong></div>{% endif %}
+                    <div><span>{% trans "Contact information" %}</span><strong>{% trans "Private" %}</strong></div>
+                </div>
+            </article>
+        </aside>
+
+        <section aria-labelledby="reviews-title">
+            <div class="section-header">
+                <div>
+                    <h2 id="reviews-title">{% trans "Reviews from the community" %}</h2>
+                    <p class="section-description">{% trans "Only people who participated in a completed delivery can leave a rating." %}</p>
+                </div>
+                <span class="badge badge-approved">{% blocktrans count counter=rating_count %}{{ counter }} total{% plural %}{{ counter }} total{% endblocktrans %}</span>
+            </div>
+            <div class="review-list">
+                {% for rating in ratings %}
+                    <article class="card review-card">
+                        <div class="review-head">
+                            <div class="review-author">
+                                <span class="avatar avatar-sm">{{ rating.rater.full_name|default:rating.rater.email|slice:":1"|upper }}</span>
+                                <div><strong>{{ rating.rater.full_name }}</strong><small>{{ rating.created_at|date:"d M Y" }}</small></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="review-stars" role="img" aria-label="{% blocktrans with score=rating.score %}{{ score }} out of 5 stars{% endblocktrans %}">
+                                    <span aria-hidden="true">★★★★★</span>
+                                    <span class="rating-stars-fill" aria-hidden="true" style="width:{% widthratio rating.score 5 100 %}%;">★★★★★</span>
+                                </div>
+                                <span class="badge badge-approved mt-1">{{ rating.score }} / 5</span>
+                            </div>
+                        </div>
+                        {% if rating.comment %}
+                            <p class="review-body">{{ rating.comment|linebreaksbr }}</p>
+                        {% endif %}
+                    </article>
+                {% empty %}
+                    <div class="empty-state">
+                        <div class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-heart"/></svg></div>
+                        <h3>{% trans "No reviews yet" %}</h3>
+                        <p>{% trans "Verified participant feedback will appear here after completed deliveries." %}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</section>
+{% endblock %}
