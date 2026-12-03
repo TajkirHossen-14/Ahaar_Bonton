@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block page_title %}{% trans "Food map" %} - {{ brand_name }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous">
+{% endblock %}
+
+{% block content %}
+<section class="container page-section map-page">
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">{% trans "Find food nearby" %}</span>
+            <h1>{% trans "Good food, mapped." %}</h1>
+            <p>{% blocktrans count counter=total %}Explore {{ counter }} available donation and connect surplus food with the community.{% plural %}Explore {{ counter }} available donations and connect surplus food with the community.{% endblocktrans %}</p>
+        </div>
+        <div class="form-actions mt-2">
+            {% if can_request %}
+                <a href="{% url 'ngo_my_requests' %}" class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{% trans "My requests" %}</a>
+            {% elif request.user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>{% trans "Dashboard" %}</a>
+            {% else %}
+                <a href="{% url 'login' %}?next={{ request.path|urlencode }}" class="btn btn-secondary"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>{% trans "Log in to request" %}</a>
+            {% endif %}
+            <a href="{% url 'heatmap' %}" class="btn btn-ghost"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>{% trans "Community heatmap" %}</a>
+        </div>
+    </header>
+
+    <div class="map-layout">
+        <aside class="map-sidebar" aria-label="{% trans "Available food posts" %}">
+            <h2>{% trans "Available food" %}</h2>
+            <p>{% blocktrans count counter=total %}<span id="mapResultCount" aria-live="polite">{{ counter }} mapped donation</span>, ordered by expiry.{% plural %}<span id="mapResultCount" aria-live="polite">{{ counter }} mapped donations</span>, ordered by expiry.{% endblocktrans %}</p>
+            <label for="mapSearch" class="form-hint">{% trans "Search by food, category, donor, or location" %}</label>
+            <div class="map-search">
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input type="search" id="mapSearch" placeholder="{% trans "Search donations…" %}" autocomplete="off">
+            </div>
+            <div class="map-legend" aria-label="{% trans "Food category legend" %}">
+                <span><i class="legend-dot legend-cooked" aria-hidden="true"></i>{% trans "Cooked" %}</span>
+                <span><i class="legend-dot legend-raw" aria-hidden="true"></i>{% trans "Raw" %}</span>
+                <span><i class="legend-dot legend-packaged" aria-hidden="true"></i>{% trans "Packaged" %}</span>
+                <span><i class="legend-dot legend-bakery" aria-hidden="true"></i>{% trans "Bakery" %}</span>
+            </div>
+            <div class="map-list mt-2" id="mapList">
+                {% for post in posts %}
+                    <button type="button" class="map-list-item" data-map-id="{{ post.pk }}">
+                        <strong>{{ post.title }}</strong>
+                        <span>{% blocktrans count counter=post.quantity %}{{ counter }} serving{% plural %}{{ counter }} servings{% endblocktrans %} · {{ post.get_category_display }}</span>
+                        <small>{{ post.location|truncatechars:48 }}</small>
+                        <span class="{% if post.expires_within_six_hours %}expiry-red{% else %}expiry-green{% endif %}" data-expiry="{{ post.expiry_time|date:'c' }}">{{ post.time_remaining_display }}</span>
+                    </button>
+                {% empty %}
+                    <div class="map-list-empty"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-pin"/></svg><strong>{% trans "No mapped donations yet" %}</strong><span>{% trans "New locations will appear here as donors share food." %}</span></div>
+                {% endfor %}
+            </div>
+            <div class="map-list-empty hidden" id="mapNoResults" role="status">
+                <svg class="icon icon-lg" aria-hidden="true"><use href="#i-search"/></svg>
+                <strong>{% trans "No matching donations" %}</strong>
+                <span>{% trans "Try a different food name, category, donor, or location." %}</span>
+            </div>
+        </aside>
+
+        <div class="map-main">
+            <div id="foodMap" role="region" aria-label="{% trans "Interactive map of available food donations" %}"></div>
+            <div class="map-message" id="mapMessage"{% if posts %} hidden{% endif %}>
+                <div class="map-empty-card">
+                    <div class="map-empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-map"/></svg></div>
+                    <h2 id="mapMessageTitle">{% trans "The map is ready for its first donation." %}</h2>
+                    <p id="mapMessageText">{% trans "No mapped donations are available right now. New locations will appear as soon as donors share food." %}</p>
+                    <a id="mapMessageAction" href="{% url 'transparency' %}" class="btn btn-ghost">{% trans "See community impact" %} <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="privacy-note mt-3">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg>
+        {% trans "Public map pins are rounded for privacy. Pickup addresses and landmarks are shown as donors choose to share them, so include only the detail your community needs." %}
+    </p>
+    <noscript><p class="alert alert-warning mt-3">{% trans "Enable JavaScript to use the interactive map. The donation list remains available above." %}</p></noscript>
+</section>
+
+{{ posts_data|json_script:"food-map-data" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="anonymous"></script>
+<script>
+(function () {
+    const dataNode = document.getElementById('food-map-data');
+    if (!dataNode) return;
+
+    const mapElement = document.getElementById('foodMap');
+    const mapMessage = document.getElementById('mapMessage');
+    const searchInput = document.getElementById('mapSearch');
+    const resultCount = document.getElementById('mapResultCount');
+    const noResults = document.getElementById('mapNoResults');
+    const listItems = new Map(Array.from(document.querySelectorAll('.map-list-item')).map(function (item) {
+        return [item.dataset.mapId, item];
+    }));
+
+    function showMapMessage(title, message, showAction) {
+        if (!mapMessage) return;
+        const titleNode = document.getElementById('mapMessageTitle');
+        const textNode = document.getElementById('mapMessageText');
+        const actionNode = document.getElementById('mapMessageAction');
+        if (titleNode) titleNode.textContent = title;
+        if (textNode) textNode.textContent = message;
+        if (actionNode) actionNode.hidden = showAction === false;
+        mapMessage.hidden = false;
+    }
+
+    function disableMapActions() {
+        listItems.forEach(function (item) {
+            item.disabled = true;
+            item.title = gettext('Interactive map unavailable');
+        });
+        if (searchInput) {
+            searchInput.disabled = true;
+            searchInput.placeholder = gettext('Map search unavailable');
+        }
+    }
+
+    let posts = [];
+    try { posts = JSON.parse(dataNode.textContent); } catch (error) {
+        showMapMessage(gettext('Donation data is unavailable.'), gettext('Refresh the page to try again. The latest server-rendered donation list is still shown.'), false);
+        disableMapActions();
+        return;
+    }
+
+    if (typeof L === 'undefined') {
+        showMapMessage(gettext('The map could not be loaded.'), gettext('Check your connection and refresh. The latest server-rendered donation list is still shown.'), false);
+        disableMapActions();
+        return;
+    }
+
+    const map = L.map('foodMap', { scrollWheelZoom: false }).setView([23.8103, 90.4125], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 18
+    }).addTo(map);
+
+    const categoryColors = {
+        'cooked': '#23865a',
+        'raw': '#167477',
+        'packaged': '#a4660b',
+        'bakery': '#80500b'
+    };
+    const markers = new Map();
+
+    function setActive(id) {
+        document.querySelectorAll('.map-list-item').forEach(function (item) {
+            const active = item.dataset.mapId === String(id);
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-current', String(active));
+        });
+    }
+
+    function addMeta(container, iconId, text) {
+        const row = document.createElement('p');
+        row.className = 'popup-meta';
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'icon icon-sm');
+        svg.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', iconId);
+        svg.appendChild(use);
+        row.appendChild(svg);
+        row.appendChild(document.createTextNode(text));
+        container.appendChild(row);
+    }
+
+    function buildPopup(post) {
+        const content = document.createElement('div');
+        content.className = 'map-popup';
+
+        if (post.image_url) {
+            const image = document.createElement('img');
+            image.src = post.image_url;
+            image.alt = post.title;
+            image.loading = 'lazy';
+            content.appendChild(image);
+        }
+
+        const title = document.createElement('h3');
+        title.textContent = post.title;
+        content.appendChild(title);
+        const servings = window.ahaarInterpolate(ngettext('%(count)s serving', '%(count)s servings', Number(post.quantity)), { count: post.quantity });
+        addMeta(content, '#i-box', servings + ' · ' + post.category_label);
+        addMeta(content, '#i-pin', post.location);
+        const expiry = new Date(post.expiry).toLocaleString(document.documentElement.lang || undefined, {
+            day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'
+        });
+        addMeta(content, '#i-clock', window.ahaarInterpolate(gettext('Expires %(date)s'), { date: expiry }));
+        addMeta(content, '#i-user', window.ahaarInterpolate(gettext('Shared by %(name)s'), { name: post.donor }));
+
+        const actions = document.createElement('div');
+        actions.className = 'popup-actions';
+        const profileLink = document.createElement('a');
+        profileLink.className = 'btn btn-ghost btn-sm';
+        profileLink.href = post.profile_url;
+        profileLink.textContent = gettext('View donor');
+        actions.appendChild(profileLink);
+
+        if (post.request_url) {
+            const requestLink = document.createElement('a');
+            requestLink.className = 'btn btn-primary btn-sm';
+            requestLink.href = post.request_url;
+            requestLink.textContent = gettext('Request food');
+            actions.appendChild(requestLink);
+        }
+        content.appendChild(actions);
+        return content;
+    }
+
+    posts.forEach(function (post) {
+        const color = categoryColors[post.category] || '#23865a';
+        const icon = L.divIcon({
+            className: 'custom-marker',
+            html: '<div class="marker-pin" style="background:' + color + ';"></div>',
+            iconSize: [34, 34],
+            iconAnchor: [17, 34],
+            popupAnchor: [0, -34]
+        });
+        const marker = L.marker([post.lat, post.lng], { icon: icon, title: post.title, alt: post.title }).addTo(map);
+        marker.bindPopup(buildPopup(post), { maxWidth: 290 });
+        marker.on('click', function () {
+            setActive(post.id);
+            const item = listItems.get(String(post.id));
+            if (item) item.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                block: 'nearest'
+            });
+        });
+        markers.set(String(post.id), marker);
+    });
+
+    listItems.forEach(function (item, id) {
+        item.addEventListener('click', function () {
+            const marker = markers.get(id);
+            if (!marker) return;
+            setActive(id);
+            map.setView(marker.getLatLng(), 15, {
+                animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            });
+            marker.openPopup();
+        });
+    });
+
+    function filterList() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        posts.forEach(function (post) {
+            const searchable = [post.title, post.category, post.category_label, post.location, post.donor].join(' ').toLowerCase();
+            const matches = !query || searchable.includes(query);
+            const item = listItems.get(String(post.id));
+            const marker = markers.get(String(post.id));
+            if (item) item.hidden = !matches;
+            if (matches) {
+                if (!map.hasLayer(marker)) marker.addTo(map);
+                visible += 1;
+            } else if (map.hasLayer(marker)) {
+                map.removeLayer(marker);
+            }
+        });
+        resultCount.textContent = window.ahaarInterpolate(ngettext('%(count)s mapped donation', '%(count)s mapped donations', visible), { count: visible });
+        noResults.classList.toggle('hidden', posts.length === 0 || visible !== 0);
+    }
+
+    searchInput.addEventListener('input', filterList);
+    filterList();
+
+    if (posts.length === 1) {
+        map.setView([posts[0].lat, posts[0].lng], 15);
+    } else if (posts.length > 1) {
+        map.fitBounds(posts.map(function (post) { return [post.lat, post.lng]; }), {
+            padding: [45, 45], maxZoom: 15
+        });
+    }
+    window.setTimeout(function () { map.invalidateSize(); }, 200);
+})();
+</script>
+{% endblock %}
