@@ -69,7 +69,7 @@ msgstr "ছবিটার প্রিভিউ দেখানো গেল �
 
 #: static/js/main.js:29
 msgid "Dark"
-msgstr "গাঢ়"
+msgstr "ডার্ক"
 
 #: static/js/main.js:453
 msgid "Expired"
@@ -95,7 +95,7 @@ msgstr "পাসওয়ার্ড লুকান"
 
 #: static/js/main.js:28
 msgid "Light"
-msgstr "হালকা"
+msgstr "লাইট"
 
 #: static/js/main.js:1014
 msgid "Locating…"
@@ -141,7 +141,7 @@ msgstr "আপনার অবস্থান খোঁজা হচ্ছে…
 #: static/js/main.js:491
 msgid "Share surplus food from your home, business, or community event."
 msgstr ""
-"বাড়ি, ব্যবসা বা কমিউনিটির অনুষ্ঠান—যেখান থেকেই হোক, বাড়তি খাবার ভাগ করুন।"
+"বাড়ি, ব্যবসা বা কমিউনিটির অনুষ্ঠান–যেখান থেকেই হোক, বাড়তি খাবার ভাগ করুন।"
 
 #: static/js/main.js:480
 msgid "Show password"
@@ -194,3 +194,8 @@ msgstr "ছবিটা খুব বড়। ৪০ মেগাপিক্�
 #: static/js/main.js:963
 msgid "Your browser cannot edit this photo. The original image will be used."
 msgstr "আপনার ব্রাউজারে ছবিটা বদলানো যাচ্ছে না। মূল ছবিটাই ব্যবহার হবে।"
+
+msgid "%(count)s mapped donation"
+msgid_plural "%(count)s mapped donations"
+msgstr[0] "%(count)sটি ম্যাপ করা ডোনেশন"
+msgstr[1] "%(count)sটি ম্যাপ করা ডোনেশন"
