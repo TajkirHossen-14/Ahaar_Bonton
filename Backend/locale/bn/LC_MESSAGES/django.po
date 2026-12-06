@@ -267,7 +267,8 @@ msgstr "পরিষ্কার ও সাম্প্রতিক ছবি �
 
 #: templates/home.html:164
 msgid "A few things to know before you share, request, or deliver food."
-msgstr "খাবার ভাগ, অনুরোধ বা ডেলিভারির আগে যেসব কথা জেনে রাখা দরকার।"
+msgstr ""
+"খাবার শেয়ার করা, রিকোয়েস্ট পাঠানো বা পৌঁছে দেওয়ার আগে কিছু জরুরি কথা।"
 
 #: templates/auth/profile.html:92
 msgid "A few thoughtful details make every food handover easier and safer."
@@ -275,7 +276,7 @@ msgstr "কয়েকটা ছোট তথ্যই খাবার হস�
 
 #: templates/home.html:178
 msgid "A little surplus. A lot of possibility."
-msgstr "অল্প বাড়তি, অনেক সম্ভাবনা।"
+msgstr "সামান্য বাড়তি খাবার, অনেক বড় সম্ভাবনা।"
 
 #: templates/donor/add_food.html:96 templates/donor/edit_food.html:96
 msgid "A nearby landmark is essential; precise GPS coordinates are optional."
@@ -307,8 +308,8 @@ msgid ""
 "A volunteer accepts the task, collects the food, and confirms pickup with "
 "the donor's OTP."
 msgstr ""
-"ভলান্টিয়ার কাজটা নেন, খাবার সংগ্রহ করেন, তারপর ডোনারের OTP দিয়ে পিকআপ "
-"নিশ্চিত করেন।"
+"স্বেচ্ছাসেবক টাস্কটি গ্রহণ করে খাবার সংগ্রহ করেন এবং ডোনারের ওটিপি দিয়ে "
+"সংগ্রহ নিশ্চিত করেন।"
 
 #: templates/ngo/my_requests.html:85
 msgid ""
@@ -322,8 +323,8 @@ msgstr ""
 msgid "AhaarBonton"
 msgstr "আহার বণ্টন"
 
-#: templates/base.html:105 templates/base.html:218 templates/auth/login.html:12
-#: templates/auth/register.html:12
+#: templates/base.html:105 templates/base.html:218
+#: templates/auth/login.html:12 templates/auth/register.html:12
 msgid "Ahaar<span>Bonton</span>"
 msgstr "আহার <span>বণ্টন</span>"
 
@@ -336,7 +337,8 @@ msgid ""
 "Accept a delivery, confirm pickup, and verify the final handover with an "
 "OTP."
 msgstr ""
-"ডেলিভারি নিন, পিকআপ নিশ্চিত করুন, আর OTP দিয়ে শেষ হস্তান্তরটা যাচাই করুন।"
+"স্বেচ্ছাসেবীরা ডেলিভারির দায়িত্ব গ্রহণ করে নির্ধারিত স্থান থেকে খাবার "
+"সংগ্রহ করেন এবং ওটিপির মাধ্যমে খাবার হস্তান্তর নিশ্চিত করেন।"
 
 #: templates/volunteer/dashboard.html:79
 msgid "Accept delivery"
@@ -361,7 +363,7 @@ msgstr "প্রবেশাধিকার নেই।"
 
 #: templates/home.html:61
 msgid "Accountable handovers"
-msgstr "দায়িত্ব নিয়ে খাবার হস্তান্তর"
+msgstr "প্রতিটি হস্তান্তরে নিশ্চিতকরণ"
 
 #: templates/volunteer/dashboard.html:14
 msgid "Active"
@@ -409,8 +411,8 @@ msgid ""
 "AhaarBonton connects surplus food with communities through donors, NGOs, and"
 " volunteers – quickly, safely, and transparently."
 msgstr ""
-"আহার বণ্টন ডোনার, এনজিও আর ভলান্টিয়ারদের হাত ধরে বাড়তি খাবার মানুষের কাছে "
-"পৌঁছে দেয়—দ্রুত, নিরাপদ আর স্বচ্ছভাবে।"
+"আহার বণ্টন বাড়তি খাবারকে ডোনার, এনজিও আর স্বেচ্ছাসেবকদের মাধ্যমে মানুষের "
+"কাছে পৌঁছে দেয়, দ্রুত, নিরাপদে এবং স্বচ্ছভাবে।"
 
 #: templates/base.html:8
 msgid ""
@@ -439,7 +441,7 @@ msgstr "নিবন্ধিত সব অ্যাকাউন্ট"
 
 #: templates/base.html:200
 msgid "All rights reserved."
-msgstr "সব অধিকার সংরক্ষিত।"
+msgstr "সর্বস্বত্ব সংরক্ষিত।"
 
 #: templates/transparency.html:54
 msgid "All shared food posts by category"
@@ -459,7 +461,7 @@ msgstr "এই ইমেইল দিয়ে একটা অ্যাকা�
 
 #: templates/home.html:175
 msgid "An NGO finds a suitable post and sends a request to the donor."
-msgstr "এনজিও পছন্দের পোস্ট খুঁজে নিয়ে ডোনারের কাছে অনুরোধ পাঠায়।"
+msgstr "উপযুক্ত পোস্ট খুঁজে নিয়ে এনজিও ডোনারের কাছে রিকোয়েস্ট পাঠায়।"
 
 #: templates/base.html:112
 msgid "Appearance"
@@ -544,7 +546,7 @@ msgstr "এখনই পাওয়া যাচ্ছে"
 
 #: templates/home.html:39
 msgid "Available right now"
-msgstr "এখনই পাওয়া যাচ্ছে"
+msgstr "এখন পাওয়া যাচ্ছে"
 
 #: core/models.py:113 core/models.py:157 core/models.py:202
 msgid "Average"
@@ -591,7 +593,7 @@ msgstr "বেকারি"
 
 #: templates/home.html:11
 msgid "Bangladesh’s Surplus Food Redistribution Platform"
-msgstr "বাংলাদেশের বাড়তি খাবার বণ্টনের প্ল্যাটফর্ম"
+msgstr "বাংলাদেশের উদ্বৃত্ত খাবার পুনর্বণ্টন প্ল্যাটফর্ম"
 
 #: templates/transparency.html:56
 msgid "Bar chart showing food posts by category"
@@ -603,15 +605,15 @@ msgstr "এই পরিবর্তনের অংশ হন।"
 
 #: templates/home.html:139
 msgid "Become a donor"
-msgstr "ডোনার হন"
+msgstr "ডোনার হিসেবে যুক্ত হোন"
 
 #: templates/base.html:197
 msgid "Become a member"
-msgstr "সদস্য হন"
+msgstr "সদস্য হোন"
 
 #: templates/home.html:153
 msgid "Become a volunteer"
-msgstr "ভলান্টিয়ার হন"
+msgstr "স্বেচ্ছাসেবক হিসেবে যুক্ত হোন"
 
 #: templates/donor/add_food.html:127 templates/donor/edit_food.html:129
 #: templates/donor/requests.html:65 templates/ngo/request_confirm.html:41
@@ -645,11 +647,11 @@ msgstr "খাবার দেখুন"
 
 #: templates/home.html:145
 msgid "Browse nearby donations"
-msgstr "কাছের খাবার দেখুন"
+msgstr "কাছাকাছি থাকা খাবারের পোস্ট খুঁজুন"
 
 #: templates/home.html:152
 msgid "Build community trust"
-msgstr "মানুষের বিশ্বাস জিতুন"
+msgstr "কমিউনিটির আস্থা অর্জনে ভূমিকা রাখুন"
 
 #: templates/auth/profile.html:96
 msgid "Build trust through actions"
@@ -661,11 +663,11 @@ msgstr "কাজ করে বিশ্বাস গড়ে তুলুন"
 
 #: templates/base.html:194
 msgid "Built for a hunger-free Bangladesh"
-msgstr "ক্ষুধামুক্ত বাংলাদেশ গড়ার প্রত্যয়ে"
+msgstr "ক্ষুধামুক্ত বাংলাদেশ গড়ার লক্ষ্যে"
 
 #: templates/home.html:49
 msgid "Built for the moments that matter."
-msgstr "গুরুত্বপূর্ণ মুহূর্তের জন্য তৈরি।"
+msgstr "প্রয়োজনের মুহূর্তে পাশে থাকার জন্যই তৈরি।"
 
 #: templates/transparency.html:97
 msgid "Built on trust"
@@ -695,7 +697,7 @@ msgstr "বাতিল করুন"
 
 #: templates/home.html:114
 msgid "Careful by design"
-msgstr "শুরু থেকেই যত্নে তৈরি"
+msgstr "শুরু থেকেই সতর্ক"
 
 #: food/forms.py:44 templates/transparency.html:58
 #: templates/admin_panel/dashboard.html:127
@@ -883,7 +885,7 @@ msgstr "কমিউনিটি"
 
 #: templates/home.html:38
 msgid "Community food posts"
-msgstr "খাবারের পোস্ট"
+msgstr "কমিউনিটি ফুড পোস্ট"
 
 #: templates/base.html:98 templates/base.html:196 templates/food_map.html:28
 #: templates/heatmap.html:3 templates/transparency.html:14
@@ -905,7 +907,7 @@ msgstr "%(joined)s থেকে কমিউনিটিতে আছেন"
 
 #: templates/transparency.html:23
 msgid "Community members"
-msgstr "কমিউনিটির সদস্য"
+msgstr "কমিউনিটি সদস্য"
 
 #: templates/home.html:26
 msgid "Community members sharing boxes of surplus food"
@@ -933,7 +935,7 @@ msgstr "কমিউনিটির নিরাপত্তা"
 
 #: templates/home.html:29
 msgid "Community-powered"
-msgstr "মানুষের শক্তিতে"
+msgstr "কমিউনিটি-পাওয়ারড"
 
 #: templates/auth/register.html:33
 msgid "Complete deliveries as a volunteer"
@@ -957,8 +959,8 @@ msgid ""
 "Completed deliveries build trust, inform better decisions, and encourage "
 "more sharing."
 msgstr ""
-"ডেলিভারি সম্পন্ন হলে বিশ্বাস বাড়ে, সিদ্ধান্ত নেওয়া সহজ হয়, আর আরও মানুষ "
-"খাবার ভাগ করতে উৎসাহ পায়।"
+"প্রতিটি সফল ডেলিভারি কমিউনিটির মধ্যে আস্থা বাড়ায়, ভবিষ্যতের কার্যক্রমকে "
+"আরও কার্যকর করে এবং সবাইকে খাবার ভাগ করে নিতে উৎসাহিত করে।"
 
 #: templates/leaderboard.html:40
 msgid "Completed donations will appear here."
@@ -1064,7 +1066,7 @@ msgstr "অ্যাকাউন্ট খুলুন"
 
 #: templates/home.html:138
 msgid "Create clear food posts"
-msgstr "খাবারের পোস্টে স্পষ্ট তথ্য দিন"
+msgstr "ফুড পোস্ট তৈরি করুন"
 
 #: templates/auth/register.html:96
 msgid "Create my account"
@@ -1076,7 +1078,7 @@ msgstr "পাসওয়ার্ড তৈরি করুন"
 
 #: templates/home.html:184
 msgid "Create your account"
-msgstr "আপনার অ্যাকাউন্ট খুলুন"
+msgstr "অ্যাকাউন্ট খুলুন"
 
 #: templates/auth/register.html:43
 msgid "Create your account and help good food reach more people."
@@ -1097,7 +1099,7 @@ msgstr "বর্তমান প্রোফাইল ছবি"
 
 #: templates/base.html:115 templates/base.html:165
 msgid "Dark"
-msgstr "গাঢ়"
+msgstr "ডার্ক"
 
 #: templates/base.html:102 templates/base.html:198 templates/food_map.html:24
 msgid "Dashboard"
@@ -1228,12 +1230,14 @@ msgstr "তথ্য"
 
 #: templates/base.html:196
 msgid "Discover"
-msgstr "ঘুরে দেখুন"
+msgstr "খুঁজে দেখুন"
 
 #: templates/home.html:94
 msgid ""
 "Discover nearby donations and request what your community actually needs."
-msgstr "কাছের খাবার দেখুন, আর আপনার এলাকার আসল দরকার অনুযায়ী অনুরোধ করুন।"
+msgstr ""
+"এনজিওগুলো আশপাশে থাকা খাবারের ডোনেশন খুঁজে দেখে এবং নিজেদের কমিউনিটির "
+"প্রয়োজন অনুযায়ী খাবারের অনুরোধ পাঠায়।"
 
 #: templates/base.html:180
 msgid "Dismiss message"
@@ -1264,7 +1268,7 @@ msgstr "ব্যক্তিগত গোপন তথ্য কোথাও �
 
 #: templates/home.html:170
 msgid "Does it cost anything to participate?"
-msgstr "অংশ নিতে কি টাকা লাগে?"
+msgstr "এই প্ল্যাটফর্মে অংশ নিতে কি কোনো খরচ আছে?"
 
 #: templates/donor/requests.html:217
 msgid "Donation delivered"
@@ -1291,8 +1295,8 @@ msgid ""
 "Donations closest to their safe expiry are surfaced first, helping the right"
 " NGO act before good food is lost."
 msgstr ""
-"যেসব ডোনেশনের মেয়াদ সবচেয়ে আগে শেষ হবে, সেগুলো আগে দেখানো হয়—যাতে এনজিও "
-"ভালো খাবার নষ্ট হওয়ার আগেই ব্যবস্থা নিতে পারে।"
+"যেসব খাবারের নিরাপদ ব্যবহারের সময় দ্রুত শেষ হয়ে আসছে, সেগুলো তালিকায় আগে "
+"দেখানো হয়। ফলে ভালো খাবার নষ্ট হওয়ার আগেই এনজিও সাড়া দিতে পারে।"
 
 #: core/views.py:1172
 msgid "Donations delivered"
@@ -1359,7 +1363,7 @@ msgstr ""
 
 #: templates/home.html:89
 msgid "Donors share food"
-msgstr "ডোনাররা খাবার ভাগ করেন"
+msgstr "ডোনাররা খাবারের তথ্য জানান"
 
 #: templates/home.html:167
 msgid ""
@@ -1478,15 +1482,15 @@ msgstr "সম্পন্ন ডেলিভারি থেকে আনুম
 
 #: templates/home.html:3
 msgid "Every Meal Matters"
-msgstr "প্রতিটি খাবারই গুরুত্বপূর্ণ"
+msgstr "প্রতিটি খাবারই মূল্যবান"
 
 #: templates/home.html:12
 msgid "Every Meal<br><span>Matters.</span>"
-msgstr "প্রতিটি খাবারই<br><span>গুরুত্বপূর্ণ।</span>"
+msgstr "প্রতিটি খাবারই<br><span>মূল্যবান।</span>"
 
 #: templates/auth/login.html:27
 msgid "Every meal matters"
-msgstr "প্রতিটি খাবারই গুরুত্বপূর্ণ"
+msgstr "প্রতিটি খাবারই মূল্যবান"
 
 #: templates/transparency.html:99
 msgid ""
@@ -1556,11 +1560,11 @@ msgstr "মেয়াদ শেষের সময়টা ভবিষ্য
 
 #: templates/home.html:120
 msgid "Expiry-aware"
-msgstr "মেয়াদের খেয়াল রাখে"
+msgstr "মেয়াদ-সচেতন"
 
 #: templates/base.html:95
 msgid "Explore"
-msgstr "আরও দেখুন"
+msgstr "ঘুরে দেখুন"
 
 #: templates/food_map.html:18
 msgid ""
@@ -1586,11 +1590,11 @@ msgstr ""
 
 #: templates/home.html:17 templates/home.html:20
 msgid "Explore food"
-msgstr "খাবার দেখুন"
+msgstr "খাবার খুঁজুন"
 
 #: templates/home.html:63
 msgid "Explore our trust model"
-msgstr "আমরা কীভাবে বিশ্বাস গড়ি দেখুন"
+msgstr "আমাদের ট্রাস্ট মডেল দেখুন"
 
 #: templates/heatmap.html:61 templates/home.html:182
 msgid "Explore the food map"
@@ -1606,7 +1610,7 @@ msgstr "এনজিওদের জন্য"
 
 #: templates/home.html:149
 msgid "FOR VOLUNTEERS"
-msgstr "ভলান্টিয়ারদের জন্য"
+msgstr "স্বেচ্ছাসেবকদের জন্য"
 
 #: core/models.py:629
 msgid "Fake or misleading food info"
@@ -1635,7 +1639,7 @@ msgstr "এখন যে খাবারগুলো আছে, সেগুল�
 
 #: templates/base.html:97
 msgid "Find available donations"
-msgstr "এখন কোথায় খাবার আছে"
+msgstr "এখন কোথায় কী খাবার পাওয়া যাচ্ছে, খুঁজে নিন"
 
 #: templates/heatmap.html:25
 msgid "Find available food"
@@ -1647,7 +1651,7 @@ msgstr "খাবার খুঁজুন"
 
 #: templates/home.html:143
 msgid "Find food for your community."
-msgstr "আপনার কমিউনিটির জন্য খাবার খুঁজে নিন।"
+msgstr "আপনার কমিউনিটির জন্য খাবার খুঁজুন।"
 
 #: templates/food_map.html:16
 msgid "Find food nearby"
@@ -1663,7 +1667,7 @@ msgstr "আপনার জায়গা খুঁজে নিন"
 
 #: templates/home.html:83
 msgid "Find your role"
-msgstr "কোন ভূমিকায় অংশ নেবেন?"
+msgstr "আপনার রোল বেছে নিন"
 
 #: templates/reports/report_post.html:50
 msgid "Focus on the food post and observable details."
@@ -1671,7 +1675,7 @@ msgstr "খাবারের পোস্ট আর চোখে দেখা �
 
 #: templates/home.html:152
 msgid "Follow clear pickup steps"
-msgstr "পিকআপের সহজ ধাপগুলো দেখে চলুন"
+msgstr "সংগ্রহের ধাপগুলো অনুসরণ করুন"
 
 #: templates/ngo/my_requests.html:10
 msgid ""
@@ -1690,7 +1694,7 @@ msgstr "অনুরোধ কোথায় আছে দেখুন, আর 
 
 #: templates/home.html:145
 msgid "Follow request progress"
-msgstr "অনুরোধের খবর দেখুন"
+msgstr "রিকোয়েস্টের অগ্রগতি পর্যবেক্ষণ করুন"
 
 #: templates/admin_panel/dashboard.html:127
 #: templates/admin_panel/dashboard.html:131
@@ -1742,7 +1746,7 @@ msgstr "খাবার রওনা হয়েছে!"
 #: templates/base.html:97 templates/base.html:196 templates/food_map.html:3
 #: templates/ngo/dashboard.html:17
 msgid "Food map"
-msgstr "খাবারের মানচিত্র"
+msgstr "ফুড ম্যাপ"
 
 #: food/forms.py:45
 msgid "Food photo"
@@ -1787,8 +1791,9 @@ msgid ""
 "Food sharing only works when people trust the process. That is why safety "
 "and transparency are built into the platform – not added as an afterthought."
 msgstr ""
-"মানুষ প্রক্রিয়ায় বিশ্বাস না করলে খাবার ভাগ করা টেকে না। তাই নিরাপত্তা আর "
-"স্বচ্ছতা এই প্ল্যাটফর্মের শুরুতেই আছে—পরে জুড়ে দেওয়া নয়।"
+"খাবার ভাগ করে নেওয়ার উদ্যোগ তখনই সফল হয়, যখন এর সঙ্গে যুক্ত সবাই পুরো "
+"প্রক্রিয়ার ওপর আস্থা রাখতে পারেন। তাই নিরাপত্তা আর স্বচ্ছতা আমরা পরে যোগ "
+"করিনি, শুরু থেকেই প্ল্যাটফর্মের অংশ করেছি।"
 
 #: food/forms.py:41 templates/donor/add_food.html:42
 #: templates/donor/edit_food.html:42
@@ -1824,8 +1829,8 @@ msgid ""
 "Four clear steps. One connected community. Each person knows what to do, "
 "what happens next, and how their contribution creates impact."
 msgstr ""
-"চারটি সহজ ধাপ, একটি জোড়া কমিউনিটি। কে কী করবে, এরপর কী হবে, আর নিজের কাজে "
-"কী বদল আসবে—সবাই জানে।"
+"চারটি ধাপ, একটি কমিউনিটি। কার কী করণীয়, এরপর কী হবে এবং তার অবদানে কীভাবে "
+"পরিবর্তন আসে, তা সহজেই জানতে পারে।"
 
 #: core/models.py:626
 msgid "Fraudulent User"
@@ -1837,7 +1842,7 @@ msgstr "প্রতারণামূলক কাজ"
 
 #: templates/home.html:78
 msgid "From surplus to shared meals."
-msgstr "বাড়তি খাবার থেকে সবার পাতে খাবার।"
+msgstr "বাড়তি খাবার পৌঁছে যাক সবার মাঝে।"
 
 #: users/forms.py:32 users/forms.py:118 templates/auth/profile.html:51
 #: templates/auth/register.html:67
@@ -1897,8 +1902,9 @@ msgid ""
 "Good food deserves a second chance. Together, we turn surplus into shared "
 "meals and stronger communities."
 msgstr ""
-"ভালো খাবার নষ্ট হওয়ার নয়। বাড়তি খাবার ভাগ করে আমরা আরও মানুষের পাতে খাবার"
-" তুলে দিই—আর এভাবেই গড়ে ওঠে শক্ত কমিউনিটি।"
+"ভালো খাবার নষ্ট হওয়ার জন্য নয়, কারও মুখে হাসি ফোটানোর জন্য। একসঙ্গে আমরা "
+"উদ্বৃত্ত খাবারকে সবার জন্য খাবারে পরিণত করতে পারি এবং গড়ে তুলতে পারি আরও "
+"শক্তিশালী একটি কমিউনিটি।"
 
 #: templates/auth/login.html:28
 msgid "Good food moves when people connect."
@@ -1910,15 +1916,15 @@ msgstr "ভালো খাবার, মানচিত্রে।"
 
 #: templates/home.html:29
 msgid "Good food. Second chances."
-msgstr "ভালো খাবার। আরেকটা সুযোগ।"
+msgstr "ভালো খাবার, নতুন সুযোগ"
 
 #: templates/home.html:115
 msgid "Good intentions.<br>Strong safeguards."
-msgstr "ভালো উদ্দেশ্য।<br>শক্ত নিরাপত্তা।"
+msgstr "ভালো উদ্দেশ্য।<br>মজবুত সুরক্ষা।"
 
 #: templates/home.html:162
 msgid "Good to know"
-msgstr "জেনে রাখা ভালো"
+msgstr "জেনে নিন"
 
 #: templates/leaderboard.html:10
 msgid "Good work deserves to be seen."
@@ -2004,19 +2010,20 @@ msgstr "হোম"
 
 #: templates/home.html:117
 msgid "How accountability works"
-msgstr "জবাবদিহি কীভাবে কাজ করে"
+msgstr "জবাবদিহি যেভাবে নিশ্চিত হয়"
 
 #: templates/home.html:172
 msgid "How does a donation move from post to delivery?"
-msgstr "খাবার পোস্ট থেকে ডেলিভারি পর্যন্ত পুরো ব্যাপারটা কীভাবে চলে?"
+msgstr ""
+"খাবারের পোস্ট থেকে ডেলিভারি পর্যন্ত পুরো প্রক্রিয়াটি কীভাবে সম্পন্ন হয়?"
 
 #: templates/home.html:168
 msgid "How is food safety handled?"
-msgstr "খাবার নিরাপত্তা কীভাবে নিশ্চিত হয়?"
+msgstr "খাবারের নিরাপত্তা কীভাবে নিশ্চিত করা হয়?"
 
 #: templates/base.html:91 templates/base.html:196
 msgid "How it works"
-msgstr "কীভাবে কাজ করে"
+msgstr "যেভাবে কাজ করে"
 
 #: templates/leaderboard.html:160
 msgid "How rankings work"
@@ -2050,7 +2057,7 @@ msgstr ""
 
 #: templates/base.html:92
 msgid "Impact"
-msgstr "প্রভাব"
+msgstr "ইমপ্যাক্ট"
 
 #: templates/transparency.html:3
 msgid "Impact and transparency"
@@ -2062,7 +2069,7 @@ msgstr "প্রভাবের ড্যাশবোর্ড"
 
 #: templates/home.html:67
 msgid "Impact you can see"
-msgstr "যে প্রভাব নিজেই দেখতে পাবেন"
+msgstr "চোখে পড়ার মতো ইমপ্যাক্ট"
 
 #: core/admin.py:40
 msgid "Important Dates"
@@ -2139,7 +2146,7 @@ msgstr "স্কোরটা ঠিক নেই। ১ থেকে ৫-এর
 
 #: templates/home.html:169
 msgid "Is my exact location public?"
-msgstr "আমার সঠিক অবস্থান কি সবাই দেখতে পায়?"
+msgstr "আমার সঠিক ঠিকানা কি সবাই দেখতে পায়?"
 
 #: templates/auth/profile.html:71 templates/auth/register.html:90
 msgid "JPG, PNG, or WebP · optional"
@@ -2154,12 +2161,13 @@ msgid ""
 "Join a community turning good food into shared meals – one clear, verified "
 "handover at a time."
 msgstr ""
-"ভালো খাবার সবার পাতে পৌঁছে দেওয়ার এই কাজে যোগ দিন—প্রতিটি হস্তান্তর যেন "
-"পরিষ্কার আর যাচাই করা হয়।"
+"ভালো খাবারকে সবার সঙ্গে ভাগ করে নেওয়ার এই উদ্যোগে আপনিও যুক্ত হোন। প্রতিটি "
+"ধাপে নিশ্চিত ও যাচাইকৃত হস্তান্তরের মাধ্যমে গড়ে তুলুন সহযোগিতাপূর্ণ একটি "
+"কমিউনিটি।"
 
 #: templates/home.html:146
 msgid "Join as an NGO"
-msgstr "এনজিও হিসেবে যোগ দিন"
+msgstr "এনজিও হিসেবে যুক্ত হোন"
 
 #: templates/profiles/user_profile.html:70
 msgid "Joined"
@@ -2228,7 +2236,7 @@ msgstr "অক্ষাংশ"
 
 #: templates/base.html:93 templates/base.html:197
 msgid "Leaderboard"
-msgstr "সেরাদের তালিকা"
+msgstr "লিডারবোর্ড"
 
 #: templates/leaderboard.html:15
 msgid "Leaderboard ranking type"
@@ -2236,7 +2244,7 @@ msgstr "তালিকা বাছাইয়ের ধরন"
 
 #: templates/base.html:114 templates/base.html:164
 msgid "Light"
-msgstr "হালকা"
+msgstr "লাইট"
 
 #: templates/transparency.html:70
 msgid "Line chart showing monthly completed deliveries"
@@ -2259,8 +2267,8 @@ msgid ""
 "Live statistics, public delivery records, and community rankings make "
 "progress visible – not just promised."
 msgstr ""
-"লাইভ পরিসংখ্যান, সবার জন্য খোলা ডেলিভারির রেকর্ড আর সেরাদের তালিকা—অগ্রগতি "
-"শুধু কথা নয়, চোখের সামনেই।"
+"লাইভ পরিসংখ্যান, ডেলিভারি রেকর্ড আর কমিউনিটি র‍্যাঙ্কিংয়ের মাধ্যমে অগ্রগতি "
+"সবার সামনেই থাকে, শুধু প্রতিশ্রুতিতে নয়।"
 
 #: templates/transparency.html:28 templates/transparency.html:99
 msgid "Live status"
@@ -2308,7 +2316,7 @@ msgstr "প্রধান মেনু"
 
 #: templates/home.html:150 templates/volunteer/dashboard.html:9
 msgid "Make the final connection."
-msgstr "শেষ ধাপটা আপনার হাতে।"
+msgstr "আপনার হাত ধরেই খাবার পৌঁছাক প্রয়োজনীয় মানুষের কাছে।"
 
 #: templates/admin_panel/dashboard.html:66
 msgid "Manage food posts"
@@ -2436,7 +2444,7 @@ msgstr "এনজিও"
 
 #: templates/home.html:94
 msgid "NGOs request support"
-msgstr "এনজিওরা সাহায্য চায়"
+msgstr "এনজিওগুলো রিকোয়েস্ট পাঠায়"
 
 #: core/models.py:158 core/models.py:203
 msgid "Needs Improvement"
@@ -2601,7 +2609,7 @@ msgstr "এক কমিউনিটি, সাহায্যের অনে�
 
 #: templates/home.html:131
 msgid "One platform. Three ways to help."
-msgstr "এক প্ল্যাটফর্ম, সাহায্যের তিনটি পথ।"
+msgstr "একটি প্ল্যাটফর্ম, সহায়তার তিনটি পথ।"
 
 #: templates/ngo/request_confirm.html:8
 msgid "One step closer"
@@ -2612,8 +2620,8 @@ msgid ""
 "One-time codes confirm pickup and delivery with the people actually "
 "involved."
 msgstr ""
-"পিকআপ আর ডেলিভারি নিশ্চিত হয় একবার ব্যবহারের কোড দিয়ে—শুধু যারা সেই কাজে "
-"জড়িত, তাদের সঙ্গেই।"
+"একবার ব্যবহারযোগ্য ওটিপির মাধ্যমে সংশ্লিষ্ট ব্যক্তিদের দিয়ে খাবার সংগ্রহ ও "
+"পৌঁছে দেওয়ার বিষয়টি নিশ্চিত করা হয়।"
 
 #: core/models.py:361
 msgid "Only pending requests can be approved."
@@ -2690,7 +2698,7 @@ msgstr "আপনার সঙ্গে যারা কাজ করবে, ত
 
 #: templates/base.html:197
 msgid "Our impact"
-msgstr "আমাদের প্রভাব"
+msgstr "আমাদের ইমপ্যাক্ট"
 
 #: core/models.py:211 templates/food_map.html:44
 #: templates/ngo/dashboard.html:36
@@ -2754,8 +2762,8 @@ msgstr "ফোন নম্বর"
 msgid ""
 "Pick up nearby donations and help good food reach the people who need it."
 msgstr ""
-"কাছের খাবার তুলে নিন, আর ভালো খাবার যাদের দরকার তাদের কাছে পৌঁছাতে সাহায্য "
-"করুন।"
+"কাছাকাছি থাকা খাবার সংগ্রহ করে যাদের প্রয়োজন, তাদের কাছে পৌঁছে দিতে "
+"স্বেচ্ছাসেবী হিসেবে এগিয়ে আসুন।"
 
 #: core/models.py:396
 msgid "Picked Up"
@@ -2894,8 +2902,8 @@ msgid ""
 "Post the quantity, pickup details, food condition, and a safe expiry "
 "deadline."
 msgstr ""
-"কতটুকু খাবার, পিকআপের তথ্য, খাবারের অবস্থা আর কতক্ষণ পর্যন্ত নিরাপদে খাওয়া "
-"যাবে—সব লিখে দিন।"
+"ডোনাররা খাবারের পরিমাণ, সংগ্রহের স্থান, খাবারের অবস্থা এবং নিরাপদে ব্যবহারের"
+" শেষ সময় উল্লেখ করে পোস্ট করেন।"
 
 #: templates/transparency.html:22
 msgid "Posts ready for NGOs to request"
@@ -2903,7 +2911,7 @@ msgstr "এনজিওরা অনুরোধ করতে পারে এ�
 
 #: templates/home.html:145
 msgid "Prioritize urgent food"
-msgstr "জরুরি খাবার আগে দিন"
+msgstr "জরুরি খাবারকে অগ্রাধিকার দিন"
 
 #: templates/admin_panel/dashboard.html:149
 msgid "Priority"
@@ -2915,7 +2923,7 @@ msgstr "গোপনীয়তা সবার আগে"
 
 #: templates/home.html:122
 msgid "Privacy-conscious"
-msgstr "গোপনীয়তার কথা মাথায় রেখে"
+msgstr "গোপনীয়তার প্রতি সচেতন"
 
 #: templates/auth/profile.html:106 templates/profiles/user_profile.html:73
 msgid "Private"
@@ -2972,9 +2980,7 @@ msgstr ""
 msgid ""
 "Public map pins are rounded, and donors are guided to share only the pickup "
 "detail their community needs."
-msgstr ""
-"মানচিত্রে পিনগুলো আন্দাজে দেখানো হয়, আর ডোনারদের শুধু পিকআপের দরকারি তথ্য "
-"দেওয়ার কথাই বলা হয়।"
+msgstr "ম্যাপে আনুমানিক পিনের অবস্থান দেখানো হয়।"
 
 #: templates/donor/add_food.html:154
 msgid "Publish food post"
@@ -2991,7 +2997,7 @@ msgstr "পরিমাণ ও ধরন"
 
 #: templates/home.html:163
 msgid "Questions, answered clearly."
-msgstr "সব প্রশ্নের সহজ উত্তর।"
+msgstr "প্রশ্ন, স্পষ্ট উত্তর।"
 
 #: templates/leaderboard.html:31 templates/leaderboard.html:52
 #: templates/leaderboard.html:77 templates/leaderboard.html:97
@@ -3140,7 +3146,8 @@ msgstr "রিপোর্টকারী"
 msgid ""
 "Reporting, ratings, and admin review help keep the network accountable."
 msgstr ""
-"রিপোর্ট, রেটিং আর অ্যাডমিনের যাচাই—এই তিনে ভর করে কমিউনিটি জবাবদিহি থাকে।"
+"রিপোর্ট, রেটিং ও অ্যাডমিনের পর্যালোচনার মাধ্যমে পুরো কার্যক্রমে স্বচ্ছতা ও "
+"জবাবদিহি বজায় রাখা হয়।"
 
 #: templates/reports/report_user.html:54
 msgid "Reports are handled confidentially by the moderation team."
@@ -3212,8 +3219,8 @@ msgid ""
 "Request the donations your organization needs and coordinate delivery in one"
 " place."
 msgstr ""
-"আপনার সংস্থার দরকারি খাবারের অনুরোধ করুন, আর ডেলিভারির ব্যবস্থা করুন একই "
-"জায়গা থেকে।"
+"আপনার সংগঠনের প্রয়োজন অনুযায়ী রিকোয়েস্ট পাঠান এবং ডেলিভারির সমন্বয় করুন,"
+" সবকিছু এক জায়গা থেকেই।"
 
 #: templates/admin_panel/dashboard.html:181
 #: templates/admin_panel/dashboard.html:188 templates/ngo/my_requests.html:64
@@ -3251,7 +3258,7 @@ msgstr "দায়িত্ব নিয়ে রিপোর্ট করু
 
 #: templates/home.html:138
 msgid "Review NGO requests"
-msgstr "এনজিওর অনুরোধ দেখুন"
+msgstr "এনজিওদের রিকোয়েস্ট দেখুন"
 
 #: templates/donor/requests.html:10
 msgid ""
@@ -3338,11 +3345,11 @@ msgstr "কী বদলাচ্ছে দেখুন"
 
 #: templates/home.html:57
 msgid "See how food is prioritized"
-msgstr "খাবার কীভাবে আগে রাখা হয় দেখুন"
+msgstr "খাবার বণ্টনে যেভাবে অগ্রাধিকার দেওয়া হয়"
 
 #: templates/base.html:98
 msgid "See impact across Bangladesh"
-msgstr "সারা দেশে কী বদলাচ্ছে দেখুন"
+msgstr "সারা বাংলাদেশের ইমপ্যাক্ট দেখুন"
 
 #: templates/auth/profile.html:102
 msgid "See what the community sees."
@@ -3389,8 +3396,8 @@ msgid ""
 "Separate pickup and delivery codes keep every transition verified, "
 "traceable, and clear for everyone involved."
 msgstr ""
-"পিকআপ আর ডেলিভারির আলাদা কোড—তাই প্রতিটি ধাপ যাচাই করা যায়, খোঁজ রাখা যায়,"
-" আর সবাই জানে এখন কী হচ্ছে।"
+"খাবার সংগ্রহ ও পৌঁছানোর জন্য আলাদা আলাদা কোড থাকায় প্রতিটি ধাপ যাচাই করা "
+"যায়, খুঁজে দেখা যায় এবং সংশ্লিষ্ট সবার কাছেই স্পষ্ট থাকে।"
 
 #: templates/donor/add_food.html:69 templates/donor/edit_food.html:69
 msgid "Servings or packages"
@@ -3440,7 +3447,9 @@ msgstr ""
 
 #: templates/home.html:137
 msgid "Share safe, usable food from your home, business, or community event."
-msgstr "বাড়ি, ব্যবসা বা অনুষ্ঠান থেকে বাড়তি নিরাপদ খাবার ভাগ করুন।"
+msgstr ""
+"আপনার বাসা, ব্যবসা কিংবা কমিউনিটির অনুষ্ঠানের নিরাপদ ও খাওয়ার উপযোগী খাবার "
+"অন্যদের সঙ্গে ভাগ করে নিন।"
 
 #: templates/auth/register.html:56 templates/donor/add_food.html:3
 #: templates/donor/add_food.html:12 templates/donor/dashboard.html:134
@@ -3479,7 +3488,7 @@ msgstr "পাসওয়ার্ড দেখান"
 
 #: templates/home.html:77
 msgid "Simple by design"
-msgstr "শুরু থেকেই সহজ"
+msgstr "সহজ ও সুসংগঠিত ব্যবস্থা"
 
 #: templates/base.html:36
 msgid "Skip to content"
@@ -3597,7 +3606,7 @@ msgstr "খাবার নিয়ে পৌঁছে এলে এনজি�
 
 #: templates/home.html:104
 msgid "The community sees the impact"
-msgstr "কমিউনিটি নিজেই দেখতে পায় কী বদলাচ্ছে"
+msgstr "সম্মিলিত উদ্যোগে ইতিবাচক পরিবর্তন"
 
 #: templates/donor/edit_food.html:186
 msgid "The current photo stays unless you select a replacement."
@@ -3608,16 +3617,15 @@ msgid ""
 "The donor posts surplus food with its quantity, pickup location, and expiry "
 "time."
 msgstr ""
-"ডোনার খাবারের পোস্ট দেন—কতটুকু, কোথা থেকে নেওয়া যাবে আর কতক্ষণ পর্যন্ত "
-"নিরাপদে খাওয়া যাবে, সব লিখে।"
+"ডোনার বাড়তি খাবারের পরিমাণ, সংগ্রহের স্থান ও মেয়াদ উল্লেখ করে পোস্ট করেন।"
 
 #: templates/home.html:176
 msgid ""
 "The donor approves the request, the food is reserved, and a delivery task "
 "with two OTPs is created."
 msgstr ""
-"ডোনার অনুরোধটা অনুমোদন করলে খাবারটি সেই অনুরোধের জন্য আলাদা করে রাখা হয়, আর"
-" দুটি OTP-সহ ডেলিভারির কাজ তৈরি হয়।"
+"ডোনার রিকোয়েস্টটি অনুমোদন করলে খাবারটি নির্দিষ্ট এনজিওর জন্য বরাদ্দ হয় এবং"
+" দুটি ওটিপিসহ একটি ডেলিভারি টাস্ক তৈরি হয়।"
 
 #: templates/ngo/my_requests.html:71
 msgid ""
@@ -3679,8 +3687,7 @@ msgstr "প্ল্যাটফর্মজুড়ে সাম্প্র�
 msgid ""
 "The link may be outdated, or the page may no longer exist. Let’s get you "
 "back to the community."
-msgstr ""
-"লিংকটি পুরোনো হতে পারে, অথবা পৃষ্ঠাটি আর নেই। কমিউনিটিতে ফিরে যান।"
+msgstr "লিংকটি পুরোনো হতে পারে, অথবা পৃষ্ঠাটি আর নেই। কমিউনিটিতে ফিরে যান।"
 
 #: templates/food_map.html:71
 msgid "The map is ready for its first donation."
@@ -3691,8 +3698,8 @@ msgid ""
 "The request is completed, trust scores increase, and the delivery updates "
 "the leaderboard and transparency dashboard."
 msgstr ""
-"অনুরোধ সম্পন্ন হলে বিশ্বাসের স্কোর বাড়ে, আর ডেলিভারির তথ্য যোগ হয় সেরাদের "
-"তালিকা ও স্বচ্ছতার ড্যাশবোর্ডে।"
+"সবশেষে রিকোয়েস্টটি সম্পন্ন হিসেবে চিহ্নিত হয়, সংশ্লিষ্টদের ট্রাস্ট স্কোর "
+"বাড়ে এবং লিডারবোর্ড ও ট্রান্সপারেন্সি ড্যাশবোর্ড হালনাগাদ হয়।"
 
 #: templates/auth/password_reset_confirm.html:42
 msgid ""
@@ -3711,8 +3718,7 @@ msgid ""
 "The volunteer hands the food to the NGO and confirms delivery with the NGO's"
 " OTP."
 msgstr ""
-"ভলান্টিয়ার খাবারটা এনজিওর হাতে তুলে দেন, তারপর এনজিওর OTP দিয়ে ডেলিভারি "
-"নিশ্চিত করেন।"
+"এরপর খাবার এনজিওর হাতে তুলে দিয়ে এনজিওর ওটিপি দিয়ে ডেলিভারি নিশ্চিত করেন।"
 
 #: templates/403.html:4
 msgid "This area needs a different role."
@@ -3823,8 +3829,8 @@ msgid ""
 "Time-sensitive donations stay prioritized and visible until they are safely "
 "resolved."
 msgstr ""
-"মেয়াদ দ্রুত শেষ হওয়া খাবারগুলো আগেই দেখা যায়, যতক্ষণ না সেগুলো নিরাপদে "
-"পৌঁছে যায়।"
+"যেসব খাবার দ্রুত বিতরণ করা জরুরি, সেগুলোকে অগ্রাধিকার দেওয়া হয় এবং "
+"নিরাপদভাবে ব্যবস্থাপনা সম্পন্ন না হওয়া পর্যন্ত সেগুলো পর্যবেক্ষণে রাখা হয়।"
 
 #: core/views.py:761 core/views.py:834
 msgid "Too many incorrect attempts. Try again in 5 minutes."
@@ -3895,7 +3901,7 @@ msgstr "অন্য ধরন দেখুন, বা একটু পরে �
 
 #: templates/home.html:136
 msgid "Turn surplus into support."
-msgstr "বাড়তি খাবারে কারও পেট ভরুক।"
+msgstr "উদ্বৃত্ত খাবারই হয়ে উঠুক কারও সহায়তা।"
 
 #: templates/admin_panel/dashboard.html:37
 msgid "Unexpired posts ready for requests"
@@ -3921,7 +3927,7 @@ msgstr "কিছু খাবার ইতিমধ্যে দিয়ে �
 
 #: templates/home.html:55
 msgid "Urgency-aware matching"
-msgstr "যত আগে শেষ, তত আগে নজরে"
+msgstr "মেয়াদ বুঝে অগ্রাধিকার"
 
 #: templates/ngo/dashboard.html:60
 msgid "Urgent"
@@ -4009,7 +4015,7 @@ msgstr "সম্পন্ন ডেলিভারির পর অংশগ্
 
 #: templates/home.html:121
 msgid "Verified transitions"
-msgstr "যাচাই করা হস্তান্তর"
+msgstr "প্রতিটি ধাপে যাচাইকরণ"
 
 #: templates/auth/login.html:32
 msgid "Verify handovers with one-time codes"
@@ -4055,7 +4061,7 @@ msgstr "মানচিত্রে দেখুন"
 
 #: templates/home.html:69
 msgid "View the impact dashboard"
-msgstr "প্রভাবের ড্যাশবোর্ড দেখুন"
+msgstr "ইমপ্যাক্ট ড্যাশবোর্ড দেখুন"
 
 #: core/models.py:55 users/forms.py:27 templates/auth/login.html:24
 #: templates/auth/register.html:24 templates/auth/register.html:58
@@ -4100,7 +4106,7 @@ msgstr "ভলান্টিয়ার"
 
 #: templates/home.html:99
 msgid "Volunteers complete the route"
-msgstr "ভলান্টিয়াররা রুটটা শেষ করেন"
+msgstr "স্বেচ্ছাসেবীরা খাবার পৌঁছে দেন"
 
 #: templates/donor/requests.html:164 templates/ngo/my_requests.html:75
 msgid "Waiting for a volunteer"
@@ -4188,7 +4194,7 @@ msgstr "কী রিপোর্ট করতে চান?"
 
 #: templates/home.html:167
 msgid "Who can join AhaarBonton?"
-msgstr "কে আহার বণ্টনে যোগ দিতে পারবেন?"
+msgstr "কারা আহার বণ্টনে যুক্ত হতে পারবেন?"
 
 #: templates/home.html:48
 msgid "Why AhaarBonton"
@@ -4445,7 +4451,7 @@ msgstr "ঐচ্ছিক"
 
 #: templates/base.html
 msgid "FAQ"
-msgstr "সাধারণ প্রশ্ন"
+msgstr "সাধারণ জিজ্ঞাসা"
 
 #: templates/base.html
 msgid "Resources"
@@ -4457,7 +4463,7 @@ msgstr "গোপনীয়তা নীতি"
 
 #: templates/base.html templates/privacy.html templates/terms.html
 msgid "Terms & Conditions"
-msgstr "ব্যবহারের শর্তাবলি"
+msgstr "শর্তাবলি"
 
 #: templates/privacy.html
 msgid "Your privacy"
