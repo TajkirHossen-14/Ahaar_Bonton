@@ -12,6 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    {% if LANGUAGE_CODE == 'bn' %}<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="{% static 'fonts/ador-noirrit-regular.ttf' %}" as="font" type="font/ttf" crossorigin>{% endif %}
     <script>
         (function () {
             var key = "ahaar_theme_preference";
@@ -232,7 +234,7 @@
             <div><h3>{% trans "Your account" %}</h3>{% if request.user.is_authenticated %}<a href="{% url 'dashboard' %}">{% trans "Dashboard" %}</a><a href="{% url 'profile' %}">{% trans "Profile settings" %}</a>{% else %}<a href="{% url 'login' %}">{% trans "Log in" %}</a><a href="{% url 'register' %}">{% trans "Create account" %}</a>{% endif %}<a href="mailto:hello@ahaarbonton.com">{% trans "Contact support" %}</a></div>
         </div>
         <div class="container footer-bottom">
-            <span>&copy; {% now "Y" %} {{ brand_name }}. {% trans "All rights reserved." %}</span>
+            <span>&copy; {% now "Y" %} {{ brand_name }}{% if LANGUAGE_CODE == 'bn' %}।{% else %}.{% endif %} {% trans "All rights reserved." %}</span>
             <nav class="footer-links" aria-label="{% trans 'Resources' %}">
                 <a href="{% url 'home' %}#faq">{% trans "FAQ" %}</a>
                 <a href="{% url 'privacy_policy' %}">{% trans "Privacy Policy" %}</a>
