@@ -1642,11 +1642,11 @@ class LocalizationTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         email = mail.outbox[0]
         self.assertEqual(email.to, [user.email])
-        self.assertEqual(email.subject, "পাসওয়ার্ড রিসেটের অনুরোধ — আহার বণ্টন")
-        self.assertIn("হাই Test User,", email.body)
+        self.assertEqual(email.subject, "পাসওয়ার্ড রিসেটের অনুরোধ – আহার বণ্টন")
+        self.assertIn("প্রিয় Test User,", email.body)
         self.assertIn(user.email, email.body)
-        self.assertIn("নতুন পাসওয়ার্ড নির্ধারণের জন্য নিচের লিংকে ক্লিক করুন:", email.body)
-        self.assertIn("এই লিংক এক ঘণ্টা পরে কাজ করা বন্ধ করবে।", email.body)
+        self.assertIn("নতুন পাসওয়ার্ড দেওয়ার জন্য নিচের লিংকে ক্লিক করুন:", email.body)
+        self.assertIn("লিংকটি এক ঘণ্টা পর আর কাজ করবে না।", email.body)
         self.assertIn("আহার বণ্টন দল", email.body)
         self.assertIn("/reset/", email.body)
 
