@@ -171,7 +171,7 @@ class VolunteerProfile(models.Model):
     )
 
     def __str__(self):
-        return _("%(name)s — Score: %(score)s") % {"name": self.user.full_name, "score": self.trust_score}
+        return _("%(name)s – Score: %(score)s") % {"name": self.user.full_name, "score": self.trust_score}
 
     def update_trust_score(self, delta):
         self.trust_score = max(0, min(100, self.trust_score + delta))
@@ -527,7 +527,7 @@ class Delivery(models.Model):
         return self.delivery_otp
 
     def __str__(self):
-        return _("Delivery — %(title)s (%(status)s)") % {"title": self.food_request.food_post.title, "status": self.get_status_display()}
+        return _("Delivery – %(title)s (%(status)s)") % {"title": self.food_request.food_post.title, "status": self.get_status_display()}
 
     class Meta:
         ordering = ['-created_at']
@@ -682,7 +682,7 @@ class Report(models.Model):
     admin_note = models.TextField(blank=True)
 
     def __str__(self):
-        return _("Report by %(name)s — %(type)s") % {"name": self.reporter.full_name, "type": self.get_report_type_display()}
+        return _("Report by %(name)s – %(type)s") % {"name": self.reporter.full_name, "type": self.get_report_type_display()}
 
     class Meta:
         ordering = ['-created_at']
