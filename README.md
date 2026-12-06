@@ -44,7 +44,7 @@
 
 **AhaarBonton (আহার বণ্টন)** is a web-based surplus food redistribution platform built specifically for the context of Bangladesh. Every day, significant amounts of food go to waste at restaurants, weddings, corporate events, and households, while many people struggle to meet their daily nutritional needs.
 
-This platform provides a structured, community-driven solution to that contradiction. Donors can post surplus food listings, NGOs can claim and coordinate pickups, and volunteers can register to assist with deliveries – all through a single, unified platform designed to work within Bangladesh's existing social and organizational fabric.
+This platform provides a structured, community-driven solution to that contradiction. Donors can post surplus food listings, NGOs can request available food, and volunteers can register to assist with pickups and deliveries – all through a single, unified platform designed to work within Bangladesh's existing social and organizational fabric.
 
 > *"Ahaar" (আহার) means food, and "Bonton" (বণ্টন) means distribution – together, a name that speaks for itself.*
 
@@ -52,16 +52,16 @@ This platform provides a structured, community-driven solution to that contradic
 
 ## ✨ Key Features
 
-- 🥘 **Food Donation Listings** – Donors post surplus food with title, quantity, category, image, and GPS-based pickup location
+- 🥘 **Food Donation Listings** – Donors post surplus food with title, description, quantity, category, image, and a pickup address with optional GPS coordinates
 - 🏢 **Priority-Sorted NGO Dashboard** – NGOs browse available food sorted by expiry urgency, with category filters and live countdowns
 - 🚴 **Volunteer Delivery System** – Volunteers accept open delivery jobs and manage pickups/drop-offs from their dashboard
 - 👤 **Flexible Authentication** – Register and log in using either **Email or Phone Number**, with full **Forgot Password** support
-- 🔐 **Dual OTP Delivery Verification** – Two separate OTPs (Pickup OTP from Donor, Delivery OTP from NGO) ensure food is verifiably picked up *and* delivered — not just claimed
+- 🔐 **Dual OTP Delivery Verification** – Two separate OTPs (Pickup OTP from Donor, Delivery OTP from NGO) ensure food is verifiably picked up *and* delivered – not just claimed
 - 📍 **GPS Auto-Location** – One-tap location detection fills latitude and longitude using the browser's GPS; users can add a nearby landmark manually
-- 🗺️ **Interactive Food Map & Heatmap** – View all available donations on a live map, or see donation density by area (Leaflet.js + OpenStreetMap)
+- 🗺️ **Interactive Food Map & Heatmap** – View available donations with GPS coordinates on a live map, or see donation density by area (Leaflet.js + OpenStreetMap)
 - ⭐ **Trust Score System** – Both Donors and Volunteers build a 0–100 trust score based on successful, on-time deliveries
 - 🏆 **Community Leaderboard** – Rankings for top Donors & Volunteers by **Activity**, **Rating**, or **Trust Score**
-- 💬 **Ratings & Reviews** – NGOs rate Donors & Volunteers, Donors rate Volunteers — visible on public profiles
+- 💬 **Ratings & Reviews** – NGOs rate Donors & Volunteers, Donors rate Volunteers – visible on public profiles
 - 🚩 **Report System** – Users can report inappropriate food posts or fraudulent accounts for Admin review
 - 📊 **Transparency Dashboard** – A public-facing impact page with real-time statistics on food saved, deliveries completed, and communities served
 - 🖼️ **Image Uploads & Profile Cropping** – Food and profile photo uploads via Pillow, with crop, zoom, rotation, and positioning controls for profile photos
@@ -83,7 +83,7 @@ AhaarBonton follows a simple, transparent, and verified flow from food surplus t
 A donor (restaurant, household, or event organizer) logs in and creates a food post with:
 - Food title, description, and quantity
 - Category (Cooked / Raw / Packaged / Bakery)
-- Pickup location (auto-filled via GPS)
+- Pickup address or landmark, with optional GPS coordinates
 - Expiry date and time
 - Optional food image
 
@@ -153,7 +153,7 @@ Once delivery is confirmed, the system automatically updates:
 
 ## 🗂️ Project Structure
 
-AhaarBonton follows a **multi-app Django architecture** — functionality is split into four focused apps (`core`, `users`, `food`, `delivery`) instead of one monolithic app, keeping models and services organized by domain.
+AhaarBonton follows a **multi-app Django architecture** – functionality is split into four focused apps (`core`, `users`, `food`, `delivery`) instead of one monolithic app, keeping models and services organized by domain.
 
 ```
 Ahaar_Bonton/
@@ -186,8 +186,7 @@ Ahaar_Bonton/
 │   ├── users/                       # Authentication & account app
 │   │   ├── backends.py
 │   │   ├── forms.py
-│   │   ├── models.py
-│   │   └── services/
+│   │   └── models.py
 │   │
 │   ├── food/                        # Food listings & donation app
 │   │   ├── forms.py
@@ -265,6 +264,7 @@ Ahaar_Bonton/
 │       ├── js/
 │       │   ├── main.js
 │       │   └── service-worker.js
+│       ├── fonts/
 │       ├── img/
 │       └── favicon/
 │
@@ -288,6 +288,7 @@ Ahaar_Bonton/
 | Maps | OpenStreetMap + Leaflet.js (Free, no API key) |
 | Charts | Chart.js |
 | Localization | Django i18n + gettext (Bangla and English) |
+| Typography | Ador Noirrit (Bangla headings, self-hosted) + Hind Siliguri (Bangla body) + Manrope / DM Sans (English) |
 | Image Handling | Pillow |
 | Templating | Django Templates |
 | Offline Support | Service Worker (PWA) |
@@ -350,7 +351,7 @@ Use this fixed port for local development and QA. Open your browser and visit **
 | Role | Description |
 |------|-------------|
 | 👤 **Donor** | Individuals, restaurants, or businesses that post surplus food |
-| 🏢 **NGO** | Organizations that claim food donations and manage distribution |
+| 🏢 **NGO** | Organizations that request food donations and coordinate distribution |
 | 🚴 **Volunteer** | Individuals who help with pickup and delivery of food |
 | 🛠️ **Admin** | Manages users, monitors food posts, and oversees platform activity |
 
