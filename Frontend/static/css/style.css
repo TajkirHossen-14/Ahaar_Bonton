@@ -703,9 +703,9 @@ html[lang="bn"] .home-hero .hero-title { font-size: clamp(3.2rem, 5.3vw, 5.1rem)
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .hero-art { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 .hero-art::before { content: ''; position: absolute; z-index: 0; inset: 5% 0 10%; border-radius: 50%; background: radial-gradient(circle, rgba(99, 189, 142, .2), transparent 68%); filter: blur(12px); pointer-events: none; }
-.hero-illustration { position: relative; z-index: 1; width: 100%; height: auto; max-height: 540px; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(23, 60, 43, .22)); transition: transform .45s var(--ease-out); }
+.hero-illustration { position: relative; z-index: 1; width: 100%; height: auto; max-height: 630px; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(23, 60, 43, .22)); transition: transform .45s var(--ease-out); }
 @media (min-width: 901px) {
-    .hero-illustration { width: 114%; max-height: 560px; margin-left: -7%; }
+    .hero-illustration { width: 124%; max-height: 650px; margin-left: -4%; }
     .hero-note { top: 2%; }
 }
 .hero-art:hover .hero-illustration { transform: translateY(-5px); }
@@ -1357,7 +1357,7 @@ body.photo-cropper-open { overflow: hidden; }
     .hero-title { max-width: 720px; font-size: clamp(3.2rem, 8vw, 4.7rem); }
     html[lang="bn"] .home-hero .hero-title { font-size: clamp(3rem, 7.4vw, 4.4rem); }
     .hero-art { width: min(660px, 100%); min-height: 0; margin-inline: auto; }
-    .hero-illustration { max-height: 420px; }
+    .hero-illustration { max-height: 485px; }
     .home-section { padding-block: 72px; }
     .home-section-head { align-items: flex-start; flex-direction: column; gap: 16px; }
     .home-section-head > p { max-width: 620px; }
@@ -1448,7 +1448,7 @@ body.photo-cropper-open { overflow: hidden; }
     .hero-note-secondary { top: auto; right: auto; bottom: -10px; left: -8px; }
     .hero-note-secondary strong { font-size: .54rem; }
     .hero-art { width: calc(100% + 24px); min-height: 0; margin: 5px -12px 0; }
-    .hero-illustration { max-height: 330px; }
+    .hero-illustration { max-height: 380px; }
     .home-impact-section { margin-top: 18px; }
     .home-impact { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 350px; margin-inline: auto; gap: 14px; }
     .impact-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; aspect-ratio: 1; padding: 14px; border-radius: 22px; text-align: center; }
