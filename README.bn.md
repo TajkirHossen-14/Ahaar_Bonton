@@ -257,7 +257,7 @@ Ahaar_Bonton/
 │       ├── img/
 │       └── favicon/
 │
-├── Assets/                          # README ব্যানার ও স্ক্রিনশট
+├── Assets/                          # README ব্যানার
 ├── .gitignore
 ├── LICENSE
 ├── README.md                        # ইংরেজি ডকুমেন্টেশন
