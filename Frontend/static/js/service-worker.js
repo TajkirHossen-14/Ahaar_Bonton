@@ -1,6 +1,6 @@
-const CACHE_NAME = 'ahaarbonton-v88';
+const CACHE_NAME = 'ahaarbonton-v89';
 const OFFLINE_PATH = '/offline/';
-const OFFLINE_CACHE_PREFIX = 'ahaarbonton-offline-v88-';
+const OFFLINE_CACHE_PREFIX = 'ahaarbonton-offline-v89-';
 const SUPPORTED_LANGUAGES = ['bn', 'en'];
 const FONT_ASSETS = ['/static/fonts/ador-noirrit-regular.ttf', '/static/fonts/ador-noirrit-semibold.ttf', '/static/fonts/ador-noirrit-bold.ttf'];
 const STATIC_ASSETS = ['/static/css/style.css', '/static/js/main.js', ...FONT_ASSETS];
