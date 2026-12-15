@@ -268,7 +268,7 @@ Ahaar_Bonton/
 │       ├── img/
 │       └── favicon/
 │
-├── Assets/                          # README banners & screenshots
+├── Assets/                          # README banners
 ├── .gitignore
 ├── LICENSE
 ├── README.md                        # English documentation
