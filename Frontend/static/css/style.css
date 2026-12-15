@@ -887,6 +887,20 @@ html[data-theme="dark"] .feature-card:hover { box-shadow: 0 20px 44px rgba(0, 0,
 .role-choice small { font-size: .68rem; }
 .password-toggle[aria-pressed="true"] { color: var(--green-700); background: var(--green-50); }
 
+/* Register: fixed visual panel on the left, scrolling form on the right */
+@media (min-width: 901px) {
+    .auth-page { height: 100vh; min-height: 0; overflow: hidden; }
+    .auth-page .main-content { height: 100%; min-height: 0; overflow: hidden; }
+    .auth-page .auth-wrapper { height: 100%; min-height: 0; overflow: hidden; }
+    .auth-page .auth-shell { height: 100%; min-height: 0; align-items: stretch; }
+    .auth-page .auth-story { position: sticky; top: 0; height: 100vh; min-height: 0; overflow: hidden; }
+    .auth-page .auth-shell:not(.auth-shell-login) > .auth-card { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(46, 156, 105, .35) transparent; }
+    .auth-page .auth-shell:not(.auth-shell-login) > .auth-card::-webkit-scrollbar { width: 8px; }
+    .auth-page .auth-shell:not(.auth-shell-login) > .auth-card::-webkit-scrollbar-track { background: transparent; }
+    .auth-page .auth-shell:not(.auth-shell-login) > .auth-card::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: rgba(46, 156, 105, .32); background-clip: padding-box; }
+    .auth-page .auth-shell:not(.auth-shell-login) > .auth-card::-webkit-scrollbar-thumb:hover { background: rgba(46, 156, 105, .5); background-clip: padding-box; }
+}
+
 /* Dashboards and shared workspace components */
 .dashboard-hero, .welcome-banner { padding: 35px 39px; background: linear-gradient(120deg, #123c2c, #176b45); }
 .dashboard-hero::before { content: ''; position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(to left, #000, transparent 72%); }
